@@ -79,6 +79,45 @@
     }
     .icon-btn:hover { background: #f8fafc; border-color: #cbd5e1; }
 
+    /* ================= PANEL ================= */
+    .panel {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* ================= TEACHER PIN LOCK ================= */
+    .lock-shell {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .lock-card {
+      width: min(420px, 100%); padding: 34px 28px; text-align: center;
+    }
+    .lock-icon {
+      width: 60px; height: 60px; margin: 0 auto 14px; border-radius: 18px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 28px; display: flex; align-items: center; justify-content: center;
+    }
+    .lock-title { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+    .lock-sub { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .pin-input-big {
+      width: 220px; text-align: center; font-size: 36px; font-weight: 900;
+      letter-spacing: 8px; padding: 12px; border-radius: 16px;
+      border: 2px solid #cbd5e1; outline: none; background: #fff;
+    }
+    .pin-input-big:focus { border-color: var(--accent); }
+    .remember-row {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 14px;
+      font-size: 14px; font-weight: 600; color: #475569; cursor: pointer;
+    }
+    .remember-row input { width: 16px; height: 16px; accent-color: var(--accent); }
+    .lock-divider { margin: 22px 0 14px; border-top: 1px solid var(--border); }
+    .link-ghost { font-size: 14px; font-weight: 700; color: var(--accent); padding: 6px 10px; border-radius: 8px; }
+    .link-ghost:hover { background: var(--accent-soft); }
+
     /* ================= TOPBAR ================= */
     .topbar {
       position: sticky; top: 0; z-index: 40;
@@ -112,7 +151,7 @@
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
     }
 
-    /* ================= CLASS HUB (CHỌN NHIỀU LỚP) ================= */
+    /* ================= CLASS HUB ================= */
     .hub-shell { max-width: 1120px; margin: 28px auto; padding: 0 22px 40px; }
     .hub-header {
       display: flex; align-items: center; justify-content: space-between;
@@ -122,7 +161,7 @@
     .hub-sync { font-size: 13px; font-weight: 700; color: var(--teal); margin-top: 3px; }
     .hub-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .hub-search {
-      width: 240px; padding: 10px 14px; border-radius: 12px;
+      width: 230px; padding: 10px 14px; border-radius: 12px;
       border: 1.5px solid #cbd5e1; background: #fff; font-size: 14px; outline: none;
     }
     .hub-search:focus { border-color: var(--accent); }
@@ -155,7 +194,11 @@
     }
     .class-card.current { border-color: var(--accent); background: #f8fbff; }
     .class-card-name { font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 6px; padding-right: 32px; }
-    .class-card-meta { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .class-card-meta { font-size: 14px; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .saved-dot {
+      font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      background: var(--teal-soft); color: var(--teal);
+    }
     .class-card-edit {
       position: absolute; top: 12px; right: 12px;
       width: 32px; height: 32px; border-radius: 9px;
@@ -166,13 +209,6 @@
 
     /* ================= MAIN CONTAINER ================= */
     .container { max-width: 1380px; margin: 0 auto; padding: 18px 22px 34px; }
-    .panel {
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
 
     .subbar {
       display: flex; align-items: center; justify-content: space-between;
@@ -469,13 +505,23 @@
 
     .attendance-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 7px; max-height: 240px; overflow-y: auto; padding: 8px;
+      gap: 7px; max-height: 210px; overflow-y: auto; padding: 8px;
       background: #f8fafc; border-radius: 12px; border: 1px solid var(--border);
     }
     .att-item {
       display: flex; align-items: center; gap: 8px; padding: 6px 8px;
       background: #fff; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
+
+    .pin-change-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; background: #f8fafc; border-radius: 12px; flex-wrap: wrap;
+    }
+    .pin-mini-input {
+      width: 100px; text-align: center; font-size: 16px; font-weight: 800; letter-spacing: 3px;
+      padding: 6px 8px; border-radius: 9px; border: 1.5px solid #cbd5e1; outline: none;
+    }
+    .pin-mini-input:focus { border-color: var(--accent); }
 
     .data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
     .data-table th, .data-table td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
@@ -486,12 +532,6 @@
     .student-card { padding: 28px; }
     .student-title { font-size: 22px; font-weight: 900; color: var(--text); text-align: center; margin-bottom: 6px; }
     .student-sub { font-size: 15px; color: var(--muted); text-align: center; margin-bottom: 22px; }
-    .pin-input-big {
-      width: 220px; text-align: center; font-size: 36px; font-weight: 900;
-      letter-spacing: 8px; padding: 12px; border-radius: 16px;
-      border: 2px solid #cbd5e1; outline: none;
-    }
-    .pin-input-big:focus { border-color: var(--accent); }
     .st-pick-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
       gap: 10px; margin-top: 14px;
@@ -527,6 +567,31 @@
 <canvas id="confettiCanvas"></canvas>
 
 <!-- =========================================================
+     0. MÀN HÌNH KHÓA PIN GIÁO VIÊN
+========================================================= -->
+<div id="teacherLockView" class="lock-shell hidden">
+  <div class="panel lock-card">
+    <div class="lock-icon">🔒</div>
+    <h1 class="lock-title">Khu vực Giáo viên</h1>
+    <p class="lock-sub">Nhập mã PIN 4 số để mở danh sách lớp và điều hành tiết học</p>
+    <input id="teacherPinInput" type="password" class="pin-input-big" maxlength="4" placeholder="••••" inputmode="numeric" />
+    <div>
+      <label class="remember-row">
+        <input type="checkbox" id="rememberTeacherChk" checked />
+        <span>Ghi nhớ trên máy tính này</span>
+      </label>
+    </div>
+    <div style="margin-top:18px;">
+      <button id="btnUnlockTeacher" class="btn-primary" style="width:220px;padding:12px 20px;font-size:16px;">Mở khóa</button>
+    </div>
+    <div id="teacherPinError" style="margin-top:12px;color:var(--danger);font-weight:700;font-size:14px;min-height:20px;"></div>
+
+    <div class="lock-divider"></div>
+    <button id="btnGoStudentFromLock" class="link-ghost">🎓 Học sinh vào chọn nhóm →</button>
+  </div>
+</div>
+
+<!-- =========================================================
      1. MÀN HÌNH CHỌN NHIỀU LỚP (CLASS HUB)
 ========================================================= -->
 <div id="classHubView" class="hub-shell hidden">
@@ -538,6 +603,7 @@
     <div class="hub-controls">
       <input id="hubSearchInput" class="hub-search" placeholder="Tìm nhanh tên lớp..." />
       <button id="btnHubRefresh" class="btn-outline" title="Tải lại danh sách từ Firebase">↻ Đồng bộ</button>
+      <button id="btnHubLock" class="btn-outline" title="Khóa trang giáo viên">🔒 Khóa</button>
       <button id="btnHubAddClass" class="btn-primary">+ Thêm lớp mới</button>
     </div>
   </div>
@@ -646,7 +712,6 @@
           </div>
         </div>
 
-        <!-- Khung mã phòng Live gọn + nút mở danh sách chờ -->
         <div id="liveBanner" class="live-card hidden">
           <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
             <div>
@@ -668,7 +733,6 @@
           </div>
         </div>
 
-        <!-- Ngăn kéo danh sách chờ (mặc định ẨN để các cột nhóm hiển thị trọn vẹn) -->
         <div id="waitlistBox" class="panel waitlist-box hidden">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
             <strong id="waitlistTitle" style="font-size:14px;">Bấm tên để xếp tay cho học sinh gặp lỗi máy:</strong>
@@ -687,7 +751,10 @@
             <button id="btnBackToSetup" class="btn-outline">← Đổi nhóm</button>
             <button id="btnTriggerPriv" class="btn-amber">👑 Đặc quyền chỉ định</button>
           </div>
-          <button id="btnOpenExport" class="btn-primary">📊 Xuất điểm</button>
+          <div class="subbar-group">
+            <button id="btnResetScores" class="btn-outline" title="Đặt điểm nhóm & cá nhân về 0 cho tiết mới">↺ Điểm về 0</button>
+            <button id="btnOpenExport" class="btn-primary">📊 Xuất điểm</button>
+          </div>
         </div>
 
         <div id="privBanner" class="priv-banner hidden">
@@ -709,7 +776,7 @@
 </div>
 
 <!-- =========================================================
-     3. MÀN HÌNH HỌC SINH (ĐỘC LẬP, CHỈ CHỌN PHÒNG & NHÓM)
+     3. MÀN HÌNH HỌC SINH (ĐỘC LẬP, KHÔNG CẦN PIN GIÁO VIÊN)
 ========================================================= -->
 <div id="studentApp" class="student-shell hidden">
   <div class="panel student-card">
@@ -889,7 +956,7 @@
   </div>
 </div>
 
-<!-- Modal Cài đặt gọn (Điểm danh, Âm thanh, Sao lưu) -->
+<!-- Modal Cài đặt (Điểm danh, PIN Giáo viên, Âm thanh, Sao lưu) -->
 <div id="settingsModal" class="modal-backdrop hidden">
   <div class="modal-box">
     <div class="modal-head">
@@ -897,24 +964,41 @@
       <button class="close-btn" onclick="closeModal('settingsModal')">×</button>
     </div>
 
-    <div class="field" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#f8fafc;border-radius:12px;">
-      <span style="font-weight:700;">Âm thanh hiệu ứng</span>
-      <input type="checkbox" id="soundToggleChk" style="width:20px;height:20px;accent-color:var(--accent);" />
+    <div class="field" style="display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:#f8fafc;border-radius:12px;">
+      <span style="font-weight:700;font-size:14px;">Âm thanh hiệu ứng</span>
+      <input type="checkbox" id="soundToggleChk" style="width:19px;height:19px;accent-color:var(--accent);" />
     </div>
 
     <div class="field">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+      <div class="pin-change-row">
+        <div>
+          <div style="font-size:14px;font-weight:700;">🔒 Mã PIN Giáo viên (4 số)</div>
+          <div style="font-size:12px;color:var(--muted);">Chặn học sinh vào sửa danh sách lớp</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;">
+          <input id="newTeacherPinInput" class="pin-mini-input" maxlength="4" placeholder="2026" inputmode="numeric" />
+          <button id="btnSaveTeacherPin" class="btn-mini">Đổi PIN</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
         <label id="attSummaryLabel" style="margin:0;">Điểm danh nhanh:</label>
-        <button id="btnQuickEditClass" class="btn-mini">✏️ Sửa danh sách lớp</button>
+        <div style="display:flex;gap:6px;">
+          <button id="btnMarkAllPresent" class="btn-mini" style="background:var(--teal-soft);color:var(--teal);">✓ Có mặt tất cả</button>
+          <button id="btnQuickEditClass" class="btn-mini">✏️ Sửa danh sách</button>
+        </div>
       </div>
       <div id="attendanceGrid" class="attendance-grid"></div>
     </div>
 
-    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:10px;border-top:1px solid var(--border);">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:12px;border-top:1px solid var(--border);">
       <span id="fbSettingStatus" style="font-size:13px;font-weight:700;color:var(--teal);">☁️ Đã nối Firebase</span>
-      <div style="display:flex;gap:8px;">
-        <button id="btnExportJson" class="btn-outline" style="padding:7px 12px;font-size:13px;">Xuất .JSON</button>
-        <label class="btn-outline" style="padding:7px 12px;font-size:13px;cursor:pointer;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="btnLockFromSettings" class="btn-outline" style="padding:7px 11px;font-size:13px;">🔒 Khóa máy</button>
+        <button id="btnExportJson" class="btn-outline" style="padding:7px 11px;font-size:13px;">Xuất .JSON</button>
+        <label class="btn-outline" style="padding:7px 11px;font-size:13px;cursor:pointer;">
           Nhập .JSON
           <input id="importJsonInput" type="file" accept=".json" class="hidden" />
         </label>
@@ -954,7 +1038,7 @@
 
 <script>
 /* =========================================================================
-   🔥 CẤU HÌNH FIREBASE ĐÃ ĐƯỢC CHÈN SẴN
+   🔥 CẤU HÌNH FIREBASE & MÃ PIN GIÁO VIÊN MẶC ĐỊNH
    ========================================================================= */
 const USER_FIREBASE_CONFIG = {
   apiKey: "AIzaSyCn8gp53nrrRlsSrYmQJPGykO8vfjfe44Q",
@@ -964,18 +1048,49 @@ const USER_FIREBASE_CONFIG = {
   messagingSenderId: "980219897779",
   appId: "1:980219897779:web:c84fc86467e68603a6cdc6"
 };
+const DEFAULT_TEACHER_PIN = "2026";
 /* ========================================================================= */
 
-const STORAGE_KEY = "lop_hoc_random_v4";
+const STORAGE_KEY = "lop_hoc_random_v5";
+const UNLOCK_KEY = "lop_hoc_teacher_unlock_v5";
 const CLOUD_CLASSES_DOC = "__classes_sync__";
 const GRADE_ORDER = ["Khối 6", "Khối 7", "Khối 8", "Khối 9", "Khác"];
+
+const DEFAULT_CLASSES = [
+  {
+    id: "c6a1",
+    name: "Lớp 6A1",
+    grade: "Khối 6",
+    students: [
+      "Nguyễn Minh Anh", "Trần Quốc Bảo", "Lê Ngọc Châu", "Phạm Gia Dũng",
+      "Hoàng Thảo Đan", "Bùi Hải Đăng", "Vũ Đức Anh", "Đặng Khánh Hà",
+      "Đỗ Phương Hằng", "Ngô Gia Hân", "Vũ Gia Huy", "Nguyễn Khả Hân",
+      "Hồ Tuấn Kiệt", "Đặng Trung Kiên", "Dương Hoàng Lâm", "Lê Thùy Linh",
+      "Trần Thanh Mai", "Nguyễn Nhật Minh", "Vũ Minh Ngọc", "Bùi Yến Nhi"
+    ]
+  },
+  {
+    id: "c8a2",
+    name: "Lớp 8A2",
+    grade: "Khối 8",
+    students: [
+      "Lê Hoàng An", "Nguyễn Bảo Bình", "Trần Minh Cương", "Phạm Diệu Linh",
+      "Võ Quốc Đạt", "Huỳnh Gia Hân", "Đặng Ngọc Hậu", "Bùi Gia Hưng",
+      "Nguyễn Thanh Khoa", "Trương Mỹ Kỳ", "Lâm Tấn Lộc", "Đoàn Phương Mai",
+      "Ngô Hoàng Nam", "Phan Thảo Ngân", "Vũ Thành Nhân", "Lý Minh Phát"
+    ]
+  }
+];
 
 let state = {
   classes: [],
   classesUpdatedAt: 0,
+  teacherPin: DEFAULT_TEACHER_PIN,
   currentClassId: "",
-  absentMap: {},
-  calledMap: {},
+  lastView: "hub",        // "hub" | "class" (tự khôi phục đúng màn hình khi F5)
+  absentMap: {},          // { classId: { name: true } }
+  calledMap: {},          // { classId: [name, ...] }
+  sessionsMap: {},        // { classId: { groups, indScores, shields, groupStage, activeTab, pickMode, pickQty, groupSetupMode, groupCount, livePin } }
   soundOn: true,
   activeTab: "pick",
   pickMode: "grid",
@@ -999,6 +1114,7 @@ let editingStudentCtx = null;
 let editingClassId = null;
 let db = null;
 let fbConnected = false;
+let cloudPullPromise = null;
 let stPortal = { pin: null, roomData: null, selectedName: null, unsub: null };
 
 /* ----------------- AUDIO ----------------- */
@@ -1104,7 +1220,7 @@ function setAbsent(name, val) {
   if (!state.absentMap[id]) state.absentMap[id] = {};
   if (val) state.absentMap[id][name] = true;
   else delete state.absentMap[id][name];
-  saveLocalState();
+  saveCurrentSession();
 }
 const getPresentStudents = () => (getCurrentClass()?.students || []).filter((s) => !isAbsent(s));
 function getCalledList() {
@@ -1113,14 +1229,63 @@ function getCalledList() {
   return state.calledMap[id];
 }
 
+/* ----------------- AUTO-SAVE PHIÊN DẠY (CHỐNG MẤT KHI F5) ----------------- */
+function saveCurrentSession() {
+  if (state.currentClassId) {
+    state.sessionsMap[state.currentClassId] = {
+      groups: state.groups,
+      indScores: state.indScores,
+      shields: state.shields,
+      groupStage: state.groupStage,
+      activeTab: state.activeTab,
+      pickMode: state.pickMode,
+      pickQty: state.pickQty,
+      groupSetupMode: state.groupSetupMode,
+      groupCount: parseInt($("groupCountInput")?.value, 10) || 4,
+      livePin: state.liveRoom.active ? state.liveRoom.pin : null,
+      liveMaxPerGroup: state.liveRoom.active ? state.liveRoom.maxPerGroup : 10,
+      savedAt: Date.now()
+    };
+  }
+  saveLocalState();
+}
+
+function loadSessionForClass(classId) {
+  const s = state.sessionsMap[classId];
+  if (s) {
+    state.groups = Array.isArray(s.groups) ? JSON.parse(JSON.stringify(s.groups)) : [];
+    state.indScores = s.indScores ? { ...s.indScores } : {};
+    state.shields = s.shields ? { ...s.shields } : {};
+    state.groupStage = s.groupStage === 2 && state.groups.length ? 2 : 1;
+    state.activeTab = s.activeTab === "group" ? "group" : "pick";
+    state.pickMode = s.pickMode === "reel" ? "reel" : "grid";
+    state.pickQty = s.pickQty === 2 ? 2 : 1;
+    state.groupSetupMode = s.groupSetupMode === "live" ? "live" : "random";
+    if (s.groupCount) $("groupCountInput").value = s.groupCount;
+    return s;
+  }
+  state.groups = [];
+  state.indScores = {};
+  state.shields = {};
+  state.groupStage = 1;
+  state.activeTab = "pick";
+  state.pickMode = "grid";
+  state.pickQty = 1;
+  state.groupSetupMode = "random";
+  return null;
+}
+
 function saveLocalState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       classes: state.classes,
       classesUpdatedAt: state.classesUpdatedAt,
+      teacherPin: state.teacherPin,
       currentClassId: state.currentClassId,
+      lastView: state.lastView,
       absentMap: state.absentMap,
       calledMap: state.calledMap,
+      sessionsMap: state.sessionsMap,
       soundOn: state.soundOn
     }));
   } catch (e) {}
@@ -1128,16 +1293,23 @@ function saveLocalState() {
 
 function loadLocalState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("lop_hoc_random_v3") || localStorage.getItem("lop_hoc_random_v2");
+    const raw =
+      localStorage.getItem(STORAGE_KEY) ||
+      localStorage.getItem("lop_hoc_random_v4") ||
+      localStorage.getItem("lop_hoc_random_v3") ||
+      localStorage.getItem("lop_hoc_random_v2");
     if (raw) {
       const p = JSON.parse(raw);
       if (Array.isArray(p.classes) && p.classes.length) {
         state.classes = p.classes.map((c) => ({ ...c, grade: c.grade || inferGrade(c.name) }));
       }
       if (p.classesUpdatedAt) state.classesUpdatedAt = p.classesUpdatedAt;
+      if (p.teacherPin && /^\d{4}$/.test(p.teacherPin)) state.teacherPin = p.teacherPin;
       if (p.currentClassId) state.currentClassId = p.currentClassId;
+      if (p.lastView) state.lastView = p.lastView;
       if (p.absentMap) state.absentMap = p.absentMap;
       if (p.calledMap) state.calledMap = p.calledMap;
+      if (p.sessionsMap) state.sessionsMap = p.sessionsMap;
       if (typeof p.soundOn === "boolean") state.soundOn = p.soundOn;
     }
   } catch (e) {}
@@ -1145,7 +1317,61 @@ function loadLocalState() {
   if (!state.classes.some((c) => c.id === state.currentClassId)) state.currentClassId = state.classes[0].id;
 }
 
-/* ----------------- FIREBASE & CLOUD CLASS SYNC ----------------- */
+/* ----------------- KHÓA PIN GIÁO VIÊN ----------------- */
+function isTeacherUnlocked() {
+  const token = localStorage.getItem(UNLOCK_KEY) || sessionStorage.getItem(UNLOCK_KEY);
+  return token === state.teacherPin;
+}
+
+function setTeacherUnlocked(remember) {
+  sessionStorage.setItem(UNLOCK_KEY, state.teacherPin);
+  if (remember) localStorage.setItem(UNLOCK_KEY, state.teacherPin);
+  else localStorage.removeItem(UNLOCK_KEY);
+}
+
+function lockTeacherApp() {
+  localStorage.removeItem(UNLOCK_KEY);
+  sessionStorage.removeItem(UNLOCK_KEY);
+  closeModal("settingsModal");
+  $("classHubView").classList.add("hidden");
+  $("teacherApp").classList.add("hidden");
+  $("teacherLockView").classList.remove("hidden");
+  $("teacherPinInput").value = "";
+  $("teacherPinError").textContent = "";
+  $("teacherPinInput").focus();
+}
+
+async function tryUnlockTeacher() {
+  const entered = $("teacherPinInput").value.trim();
+  if (!/^\d{4}$/.test(entered)) {
+    $("teacherPinError").textContent = "Vui lòng nhập đủ 4 chữ số.";
+    return;
+  }
+  $("teacherPinError").textContent = "Đang kiểm tra...";
+  if (cloudPullPromise) {
+    try { await cloudPullPromise; } catch (e) {}
+  }
+  if (entered !== state.teacherPin) {
+    $("teacherPinError").textContent = "Mã PIN không đúng!";
+    $("teacherPinInput").value = "";
+    $("teacherPinInput").focus();
+    return;
+  }
+  setTeacherUnlocked($("rememberTeacherChk").checked);
+  $("teacherPinError").textContent = "";
+  $("teacherLockView").classList.add("hidden");
+  enterSavedTeacherView();
+}
+
+function enterSavedTeacherView() {
+  if (state.lastView === "class" && state.classes.some((c) => c.id === state.currentClassId)) {
+    enterClass(state.currentClassId, true);
+  } else {
+    openClassHub();
+  }
+}
+
+/* ----------------- FIREBASE & CLOUD SYNC ----------------- */
 function initFirebase() {
   try {
     if (!firebase.apps.length) firebase.initializeApp(USER_FIREBASE_CONFIG);
@@ -1170,6 +1396,11 @@ async function pullClassesFromCloud(force = false) {
     const doc = await db.collection("rooms").doc(CLOUD_CLASSES_DOC).get();
     if (doc.exists) {
       const data = doc.data();
+      let pinChanged = false;
+      if (data.teacherPin && /^\d{4}$/.test(data.teacherPin) && data.teacherPin !== state.teacherPin) {
+        state.teacherPin = data.teacherPin;
+        pinChanged = true;
+      }
       if (Array.isArray(data.classes) && data.classes.length) {
         if (force || (data.updatedAt || 0) >= (state.classesUpdatedAt || 0)) {
           state.classes = data.classes.map((c) => ({ ...c, grade: c.grade || inferGrade(c.name) }));
@@ -1177,14 +1408,18 @@ async function pullClassesFromCloud(force = false) {
           if (!state.classes.some((c) => c.id === state.currentClassId)) {
             state.currentClassId = state.classes[0].id;
           }
-          saveLocalState();
-          renderClassHub();
-          if (!$("teacherApp").classList.contains("hidden")) refreshActiveClassUI();
         }
       }
+      saveLocalState();
+      if (pinChanged && !isTeacherUnlocked() && $("studentApp").classList.contains("hidden")) {
+        lockTeacherApp();
+        return;
+      }
+      if (!$("classHubView").classList.contains("hidden")) renderClassHub();
+      if (!$("teacherApp").classList.contains("hidden")) refreshActiveClassUI();
       st.textContent = "☁️ Đã đồng bộ tất cả lớp qua Firebase";
+      st.style.color = "#0d9488";
     } else {
-      // Lần đầu tiên: đẩy danh sách hiện có lên Firebase
       await pushClassesToCloud();
     }
   } catch (err) {
@@ -1202,6 +1437,7 @@ async function pushClassesToCloud() {
   try {
     await db.collection("rooms").doc(CLOUD_CLASSES_DOC).set({
       classes: state.classes,
+      teacherPin: state.teacherPin,
       updatedAt: state.classesUpdatedAt
     });
     st.textContent = "☁️ Đã đồng bộ tất cả lớp qua Firebase";
@@ -1214,28 +1450,62 @@ async function pushClassesToCloud() {
 
 /* ----------------- CLASS HUB UI ----------------- */
 function openClassHub() {
+  if (state.liveRoom.active) {
+    // Giữ nguyên phòng trên Firebase, chỉ ngắt lắng nghe khi về Hub
+    state.liveRoom.unsub?.();
+    state.liveRoom.unsub = null;
+  }
+  state.lastView = "hub";
+  saveLocalState();
   $("teacherApp").classList.add("hidden");
   $("classHubView").classList.remove("hidden");
   renderClassHub();
 }
 
-function enterClass(classId) {
-  const changed = state.currentClassId !== classId;
-  state.currentClassId = classId;
-  if (changed) {
-    if (state.liveRoom.active) closeLiveRoom(false);
-    state.groups = [];
-    state.indScores = {};
-    state.shields = {};
-    state.groupStage = 1;
-    $("groupStage1").classList.remove("hidden");
-    $("groupStage2").classList.add("hidden");
-    $("btnStartSession").classList.add("hidden");
+function enterClass(classId, isRestore = false) {
+  if (!isRestore && state.currentClassId && state.currentClassId !== classId) {
+    saveCurrentSession();
+    state.liveRoom.unsub?.();
+    state.liveRoom = { active: false, pin: null, unsub: null, maxPerGroup: 10 };
   }
+  state.currentClassId = classId;
+  state.lastView = "class";
+  const saved = loadSessionForClass(classId);
   saveLocalState();
+
   $("classHubView").classList.add("hidden");
   $("teacherApp").classList.remove("hidden");
+  applyViewControlsFromState();
   refreshActiveClassUI();
+
+  // Nếu trước khi F5 đang mở phòng Live ở lớp này, tự nối lại phòng nếu còn mở
+  if (saved?.livePin && state.groupStage === 1 && fbConnected && db) {
+    reconnectLiveRoomIfOpen(saved.livePin, saved.liveMaxPerGroup || 10);
+  }
+}
+
+function applyViewControlsFromState() {
+  // Main Tab
+  $("navPick").classList.toggle("active", state.activeTab === "pick");
+  $("navGroup").classList.toggle("active", state.activeTab === "group");
+  $("viewPick").classList.toggle("hidden", state.activeTab !== "pick");
+  $("viewGroup").classList.toggle("hidden", state.activeTab !== "group");
+
+  // Picker modes
+  $("modeGridBtn").classList.toggle("active", state.pickMode === "grid");
+  $("modeReelBtn").classList.toggle("active", state.pickMode === "reel");
+  $("gridArena").classList.toggle("hidden", state.pickMode !== "grid");
+  $("reelArena").classList.toggle("hidden", state.pickMode !== "reel");
+  $("qty1Btn").classList.toggle("active", state.pickQty === 1);
+  $("qty2Btn").classList.toggle("active", state.pickQty === 2);
+
+  // Group stage & setup mode
+  setGroupSetupMode(state.groupSetupMode, false);
+  $("groupStage1").classList.toggle("hidden", state.groupStage !== 1);
+  $("groupStage2").classList.toggle("hidden", state.groupStage !== 2);
+  $("btnStartSession").classList.toggle("hidden", !state.groups.length);
+  $("liveBanner").classList.toggle("hidden", !state.liveRoom.active);
+  $("waitlistBox").classList.add("hidden");
 }
 
 function renderClassHub() {
@@ -1268,13 +1538,19 @@ function renderClassHub() {
       <div class="grade-section">
         <div class="grade-label">${esc(grade)} (${list.length} lớp)</div>
         <div class="class-cards-grid">
-          ${list.map((c) => `
-            <div class="class-card ${c.id === state.currentClassId ? "current" : ""}" data-open-class="${esc(c.id)}">
-              <button class="class-card-edit" data-edit-class="${esc(c.id)}" title="Sửa lớp">✏️</button>
-              <div class="class-card-name">${esc(c.name)}</div>
-              <div class="class-card-meta">${c.students.length} học sinh</div>
-            </div>
-          `).join("")}
+          ${list.map((c) => {
+            const sess = state.sessionsMap[c.id];
+            const hasSavedBoard = sess && sess.groups && sess.groups.length > 0;
+            return `
+              <div class="class-card ${c.id === state.currentClassId ? "current" : ""}" data-open-class="${esc(c.id)}">
+                <button class="class-card-edit" data-edit-class="${esc(c.id)}" title="Sửa lớp">✏️</button>
+                <div class="class-card-name">${esc(c.name)}</div>
+                <div class="class-card-meta">
+                  <span>${c.students.length} HS</span>
+                  ${hasSavedBoard ? `<span class="saved-dot">Đang lưu ${sess.groups.length} nhóm</span>` : ""}
+                </div>
+              </div>`;
+          }).join("")}
         </div>
       </div>`;
   }
@@ -1329,6 +1605,9 @@ async function deleteEditingClass() {
   const cls = state.classes.find((c) => c.id === editingClassId);
   if (!confirm(`Xóa "${cls?.name}" khỏi danh sách?`)) return;
   state.classes = state.classes.filter((c) => c.id !== editingClassId);
+  delete state.sessionsMap[editingClassId];
+  delete state.absentMap[editingClassId];
+  delete state.calledMap[editingClassId];
   if (state.currentClassId === editingClassId) state.currentClassId = state.classes[0].id;
   closeModal("classEditorModal");
   renderClassHub();
@@ -1357,7 +1636,7 @@ function renderPickStage() {
         const isCalled = noRep && called.includes(name);
         return `<div class="st-card ${isCalled ? "called" : ""}" data-name="${esc(name)}">${esc(name)}</div>`;
       }).join("")
-    : `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);">Lớp chưa có học sinh. Bấm <strong>⚙️ → Sửa danh sách lớp</strong> để dán tên học sinh.</div>`;
+    : `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);">Chưa có học sinh có mặt. Bấm <strong>⚙️ → Có mặt tất cả</strong> hoặc <strong>Sửa danh sách</strong>.</div>`;
 
   const eligible = noRep ? present.filter((n) => !called.includes(n)) : present;
   const list = eligible.length ? eligible : present;
@@ -1379,7 +1658,7 @@ async function runSpin() {
     if (present.length >= state.pickQty && noRep) {
       if (confirm("Đã gọi hết cả lớp! Làm mới lượt gọi để quay tiếp?")) {
         state.calledMap[getCurrentClass().id] = [];
-        saveLocalState();
+        saveCurrentSession();
         renderPickStage();
         pool = [...present];
       } else return;
@@ -1403,7 +1682,7 @@ async function runSpin() {
   const clsId = getCurrentClass().id;
   if (!state.calledMap[clsId]) state.calledMap[clsId] = [];
   winners.forEach((w) => { if (!state.calledMap[clsId].includes(w)) state.calledMap[clsId].push(w); });
-  saveLocalState();
+  saveCurrentSession();
 
   playWin();
   fireConfetti();
@@ -1550,12 +1829,13 @@ function showPickResultModal(winners) {
 }
 
 /* ----------------- TAB 2: CHIA NHÓM & LIVE ----------------- */
-function setGroupSetupMode(mode) {
+function setGroupSetupMode(mode, persist = true) {
   state.groupSetupMode = mode;
   $("gModeRandomBtn").classList.toggle("active", mode === "random");
   $("gModeLiveBtn").classList.toggle("active", mode === "live");
   $("btnRandomGroups").classList.toggle("hidden", mode !== "random");
   $("btnOpenLiveRoom").classList.toggle("hidden", mode !== "live" || state.liveRoom.active);
+  if (persist) saveCurrentSession();
 }
 
 function initEmptyGroups(count) {
@@ -1583,6 +1863,7 @@ async function generateRandomGroups() {
   });
   playWin();
   $("btnStartSession").classList.remove("hidden");
+  saveCurrentSession();
   renderGroupPreview();
 }
 
@@ -1636,9 +1917,45 @@ function handlePreviewSwap(groupId, name) {
       if (g1.leader === prev.name) g1.leader = name;
       if (g2.leader === name) g2.leader = prev.name;
       playTick();
+      saveCurrentSession();
     }
   }
   renderGroupPreview();
+}
+
+async function reconnectLiveRoomIfOpen(pin, fallbackMax) {
+  try {
+    const ref = db.collection("rooms").doc(pin);
+    const doc = await ref.get();
+    if (!doc.exists || doc.data().status !== "open") {
+      if (state.sessionsMap[state.currentClassId]) {
+        state.sessionsMap[state.currentClassId].livePin = null;
+        saveLocalState();
+      }
+      return;
+    }
+    const data = doc.data();
+    initEmptyGroups(data.groupCount || 4);
+    state.liveRoom = {
+      active: true, pin, maxPerGroup: data.maxPerGroup || fallbackMax,
+      unsub: ref.onSnapshot((snap) => { if (snap.exists) applyLiveRoomSnapshot(snap.data()); })
+    };
+    showLiveBannerUI(pin);
+    applyLiveRoomSnapshot(data);
+  } catch (e) {}
+}
+
+function showLiveBannerUI(pin) {
+  state.waitlistOpen = false;
+  $("waitlistBox").classList.add("hidden");
+  $("livePinDisplay").textContent = pin;
+  const baseUrl = window.location.href.split("?")[0];
+  $("liveLinkText").textContent = `${baseUrl}?pin=${pin}`;
+  $("liveLinkText").dataset.url = `${baseUrl}?pin=${pin}`;
+  $("liveBanner").classList.remove("hidden");
+  $("btnOpenLiveRoom").classList.add("hidden");
+  $("btnStartSession").classList.remove("hidden");
+  $("manualTargetGroup").innerHTML = state.groups.map((g, idx) => `<option value="${idx}">Xếp vào ${esc(g.name)}</option>`).join("");
 }
 
 async function openLiveRoom() {
@@ -1669,18 +1986,8 @@ async function openLiveRoom() {
     return;
   }
 
-  state.waitlistOpen = false;
-  $("waitlistBox").classList.add("hidden");
-
-  $("livePinDisplay").textContent = pin;
-  const baseUrl = window.location.href.split("?")[0];
-  $("liveLinkText").textContent = `${baseUrl}?pin=${pin}`;
-  $("liveLinkText").dataset.url = `${baseUrl}?pin=${pin}`;
-
-  $("liveBanner").classList.remove("hidden");
-  $("btnOpenLiveRoom").classList.add("hidden");
-  $("btnStartSession").classList.remove("hidden");
-  $("manualTargetGroup").innerHTML = state.groups.map((g, idx) => `<option value="${idx}">Xếp vào ${esc(g.name)}</option>`).join("");
+  showLiveBannerUI(pin);
+  saveCurrentSession();
   applyLiveRoomSnapshot(roomDoc);
 }
 
@@ -1699,6 +2006,7 @@ function applyLiveRoomSnapshot(data) {
   $("waitlistChips").innerHTML = unassigned.length
     ? unassigned.map((n) => `<button class="wait-chip" data-assign="${esc(n)}">+ ${esc(n)}</button>`).join("")
     : `<span style="color:var(--teal);font-weight:700;font-size:14px;">Cả lớp đã vào nhóm đầy đủ!</span>`;
+  saveCurrentSession();
   renderGroupPreview();
 }
 
@@ -1741,6 +2049,7 @@ async function closeLiveRoom(markMissingAbsent = false) {
   $("liveBanner").classList.add("hidden");
   $("waitlistBox").classList.add("hidden");
   if (state.groupSetupMode === "live") $("btnOpenLiveRoom").classList.remove("hidden");
+  saveCurrentSession();
 }
 
 /* ----------------- STAGE 2: BẢNG ĐIỀU HÀNH ----------------- */
@@ -1757,6 +2066,7 @@ async function enterGroupBoard() {
   state.privMode = { active: false, chooserGroupId: null };
   $("groupStage1").classList.add("hidden");
   $("groupStage2").classList.remove("hidden");
+  saveCurrentSession();
   renderGroupBoard();
 }
 
@@ -1915,6 +2225,7 @@ function adjustActionScore(type, delta) {
     if (g) g.score += delta;
   }
   playTick();
+  saveCurrentSession();
   syncActionModalScores();
   renderGroupBoard();
 }
@@ -1951,6 +2262,7 @@ function editAdjustScore(type, delta) {
     if (g) g.score += delta;
   }
   playTick();
+  saveCurrentSession();
   syncEditModal();
   renderGroupBoard();
 }
@@ -1983,6 +2295,7 @@ function openExportModal() {
 
 /* ----------------- STUDENT PORTAL ----------------- */
 function showStudentPortal(autoPin = "") {
+  $("teacherLockView").classList.add("hidden");
   $("classHubView").classList.add("hidden");
   $("teacherApp").classList.add("hidden");
   $("studentApp").classList.remove("hidden");
@@ -2104,6 +2417,7 @@ function renderSettingsModal() {
   const cls = getCurrentClass();
   $("settingsClassTitle").textContent = `Cài đặt — ${cls.name}`;
   $("soundToggleChk").checked = state.soundOn;
+  $("newTeacherPinInput").value = state.teacherPin;
   $("attSummaryLabel").textContent = `Điểm danh nhanh (${getPresentStudents().length}/${cls.students.length} có mặt):`;
   $("attendanceGrid").innerHTML = cls.students.map((n) => `
     <label class="att-item">
@@ -2114,6 +2428,13 @@ function renderSettingsModal() {
 
 /* ----------------- EVENTS ----------------- */
 function bindEvents() {
+  // Teacher PIN Lock events
+  $("btnUnlockTeacher").onclick = () => tryUnlockTeacher();
+  $("teacherPinInput").onkeydown = (e) => { if (e.key === "Enter") tryUnlockTeacher(); };
+  $("btnGoStudentFromLock").onclick = () => showStudentPortal("");
+  $("btnHubLock").onclick = () => lockTeacherApp();
+  $("btnLockFromSettings").onclick = () => lockTeacherApp();
+
   // Class Hub events
   $("hubSearchInput").oninput = () => renderClassHub();
   $("btnHubAddClass").onclick = () => openClassEditor(null);
@@ -2135,11 +2456,13 @@ function bindEvents() {
     state.activeTab = "pick";
     $("navPick").classList.add("active"); $("navGroup").classList.remove("active");
     $("viewPick").classList.remove("hidden"); $("viewGroup").classList.add("hidden");
+    saveCurrentSession();
   };
   $("navGroup").onclick = () => {
     state.activeTab = "group";
     $("navGroup").classList.add("active"); $("navPick").classList.remove("active");
     $("viewGroup").classList.remove("hidden"); $("viewPick").classList.add("hidden");
+    saveCurrentSession();
   };
   $("btnFullscreen").onclick = () => {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
@@ -2157,19 +2480,21 @@ function bindEvents() {
     state.pickMode = "grid";
     $("modeGridBtn").classList.add("active"); $("modeReelBtn").classList.remove("active");
     $("gridArena").classList.remove("hidden"); $("reelArena").classList.add("hidden");
+    saveCurrentSession();
   };
   $("modeReelBtn").onclick = () => {
     state.pickMode = "reel";
     $("modeReelBtn").classList.add("active"); $("modeGridBtn").classList.remove("active");
     $("reelArena").classList.remove("hidden"); $("gridArena").classList.add("hidden");
+    saveCurrentSession();
   };
-  $("qty1Btn").onclick = () => { state.pickQty = 1; $("qty1Btn").classList.add("active"); $("qty2Btn").classList.remove("active"); };
-  $("qty2Btn").onclick = () => { state.pickQty = 2; $("qty2Btn").classList.add("active"); $("qty1Btn").classList.remove("active"); };
+  $("qty1Btn").onclick = () => { state.pickQty = 1; $("qty1Btn").classList.add("active"); $("qty2Btn").classList.remove("active"); saveCurrentSession(); };
+  $("qty2Btn").onclick = () => { state.pickQty = 2; $("qty2Btn").classList.add("active"); $("qty1Btn").classList.remove("active"); saveCurrentSession(); };
   $("noRepeatToggle").onchange = () => renderPickStage();
   $("btnSpin").onclick = () => runSpin();
   $("btnSkip").onclick = () => { skipRequested = true; };
   $("btnResetHistory").onclick = () => {
-    state.calledMap[getCurrentClass().id] = []; saveLocalState(); renderPickStage();
+    state.calledMap[getCurrentClass().id] = []; saveCurrentSession(); renderPickStage();
     $("pickOptionsMenu").classList.add("hidden");
   };
 
@@ -2182,12 +2507,13 @@ function bindEvents() {
       setAbsent(w, true);
       const i = called.indexOf(w); if (i > -1) called.splice(i, 1);
     });
-    saveLocalState(); closeModal("resultModal"); renderPickStage();
+    saveCurrentSession(); closeModal("resultModal"); renderPickStage();
   };
 
   // Group Stage 1
   $("gModeRandomBtn").onclick = () => setGroupSetupMode("random");
   $("gModeLiveBtn").onclick = () => setGroupSetupMode("live");
+  $("groupCountInput").onchange = () => saveCurrentSession();
   $("btnRandomGroups").onclick = () => generateRandomGroups();
   $("btnOpenLiveRoom").onclick = () => openLiveRoom();
   $("btnCloseLiveRoom").onclick = () => closeLiveRoom(false);
@@ -2219,19 +2545,29 @@ function bindEvents() {
   $("btnBackToSetup").onclick = () => {
     state.groupStage = 1; state.privMode.active = false;
     $("groupStage2").classList.add("hidden"); $("groupStage1").classList.remove("hidden");
+    saveCurrentSession();
     renderGroupPreview();
   };
   $("btnTriggerPriv").onclick = () => activatePrivilegeMode();
   $("btnCancelPriv").onclick = () => { state.privMode.active = false; renderGroupBoard(); };
   $("privChooserSelect").onchange = (e) => { state.privMode.chooserGroupId = e.target.value; renderGroupBoard(); };
   $("ignoreShieldChk").onchange = () => renderGroupBoard();
-  $("btnResetShields").onclick = () => { state.shields = {}; playTick(); renderGroupBoard(); };
+  $("btnResetShields").onclick = () => { state.shields = {}; playTick(); saveCurrentSession(); renderGroupBoard(); };
+  $("btnResetScores").onclick = () => {
+    if (!confirm("Đặt toàn bộ Điểm nhóm, Điểm cá nhân và Khiên bảo vệ về 0 cho tiết học mới?")) return;
+    state.groups.forEach((g) => (g.score = 0));
+    state.indScores = {};
+    state.shields = {};
+    playTick();
+    saveCurrentSession();
+    renderGroupBoard();
+  };
 
   $("groupBoardGrid").onclick = (e) => {
     const scBtn = e.target.closest("[data-gscore]");
     if (scBtn) {
       const g = state.groups.find((x) => x.id === scBtn.dataset.gscore);
-      if (g) { g.score += Number(scBtn.dataset.delta); playTick(); renderGroupBoard(); }
+      if (g) { g.score += Number(scBtn.dataset.delta); playTick(); saveCurrentSession(); renderGroupBoard(); }
       return;
     }
     const pickBtn = e.target.closest("[data-gpick]");
@@ -2243,6 +2579,7 @@ function bindEvents() {
   // Action & Edit modals
   $("btnActDone").onclick = () => {
     if (activeActionCtx) state.shields[activeActionCtx.name] = true;
+    saveCurrentSession();
     closeModal("actionModal"); renderGroupBoard();
   };
   $("btnActAbsent").onclick = () => {
@@ -2264,6 +2601,7 @@ function bindEvents() {
     toG.members.push(name);
     editingStudentCtx.groupId = toId;
     $("editStGroup").textContent = toG.name;
+    saveCurrentSession();
     syncEditModal(); renderGroupBoard();
   };
   $("btnEditToggleAbsent").onclick = () => {
@@ -2275,12 +2613,14 @@ function bindEvents() {
     if (!editingStudentCtx) return;
     const g = state.groups.find((x) => x.id === editingStudentCtx.groupId);
     if (g) g.leader = g.leader === editingStudentCtx.name ? "" : editingStudentCtx.name;
+    saveCurrentSession();
     syncEditModal(); renderGroupBoard();
   };
   $("btnEditToggleShield").onclick = () => {
     if (!editingStudentCtx) return;
     const n = editingStudentCtx.name;
     if (state.shields[n]) delete state.shields[n]; else state.shields[n] = true;
+    saveCurrentSession();
     syncEditModal(); renderGroupBoard();
   };
 
@@ -2308,6 +2648,21 @@ function bindEvents() {
   $("btnSettings").onclick = () => { renderSettingsModal(); openModal("settingsModal"); };
   $("btnQuickEditClass").onclick = () => { closeModal("settingsModal"); openClassEditor(getCurrentClass().id); };
   $("soundToggleChk").onchange = (e) => { state.soundOn = e.target.checked; saveLocalState(); };
+  $("btnSaveTeacherPin").onclick = async () => {
+    const newPin = $("newTeacherPinInput").value.trim();
+    if (!/^\d{4}$/.test(newPin)) { alert("Mã PIN phải gồm đúng 4 chữ số!"); return; }
+    state.teacherPin = newPin;
+    setTeacherUnlocked(!!localStorage.getItem(UNLOCK_KEY));
+    await pushClassesToCloud();
+    alert(`Đã đổi mã PIN Giáo viên thành ${newPin} và đồng bộ lên Firebase!`);
+  };
+  $("btnMarkAllPresent").onclick = () => {
+    state.absentMap[getCurrentClass().id] = {};
+    saveCurrentSession();
+    renderSettingsModal();
+    renderPickStage();
+    if (state.groupStage === 2) renderGroupBoard();
+  };
   $("attendanceGrid").onchange = (e) => {
     const cb = e.target.closest("[data-att]");
     if (!cb) return;
@@ -2376,18 +2731,18 @@ function bindEvents() {
 
   const params = new URLSearchParams(window.location.search);
   const pin = params.get("pin");
-  if (pin) {
-    showStudentPortal(pin);
-    return;
-  }
-  if (params.has("hs")) {
-    showStudentPortal("");
-    return;
-  }
+  if (pin) { showStudentPortal(pin); return; }
+  if (params.has("hs")) { showStudentPortal(""); return; }
 
-  // Mặc định mở thẳng Bảng chọn nhiều lớp (Class Hub)
-  openClassHub();
-  await pullClassesFromCloud(false);
+  // Bắt đầu tải dữ liệu lớp + PIN từ Firebase
+  cloudPullPromise = pullClassesFromCloud(false);
+
+  if (isTeacherUnlocked()) {
+    enterSavedTeacherView();
+  } else {
+    $("teacherLockView").classList.remove("hidden");
+    $("teacherPinInput").focus();
+  }
 })();
 </script>
 </body>
