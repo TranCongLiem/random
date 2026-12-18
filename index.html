@@ -3,17 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gọi Tên & Điều Hành Nhóm Học Sinh</title>
-  <!-- Firebase Compat SDK (chạy trực tiếp trong 1 file HTML duy nhất) -->
+  <title>Gọi Tên & Chia Nhóm</title>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --bg-grad: radial-gradient(circle at 12% 10%, #e0edff 0%, transparent 40%),
-                 radial-gradient(circle at 88% 12%, #e6f7f5 0%, transparent 38%),
-                 #f4f7fb;
-      --glass: rgba(255, 255, 255, 0.84);
+      --bg: #f5f7fb;
+      --bg-grad: radial-gradient(circle at 10% 8%, #e4efff 0%, transparent 42%),
+                 radial-gradient(circle at 90% 10%, #e7f7f5 0%, transparent 40%),
+                 #f5f7fb;
+      --glass: rgba(255, 255, 255, 0.86);
       --glass-strong: rgba(255, 255, 255, 0.96);
       --border: rgba(15, 23, 42, 0.09);
       --text: #0f172a;
@@ -29,13 +28,13 @@
       --danger-soft: #fef2f2;
       --success: #16a34a;
       --success-soft: #f0fdf4;
-      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.1);
-      --radius: 16px;
+      --shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.09);
+      --radius: 18px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg-grad);
       color: var(--text);
       min-height: 100vh;
@@ -43,83 +42,75 @@
       -webkit-font-smoothing: antialiased;
     }
     button, input, select, textarea { font-family: inherit; }
-    button { cursor: pointer; border: none; background: none; transition: all 0.16s ease; }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button { cursor: pointer; border: none; background: none; transition: all 0.15s ease; }
+    button:disabled { opacity: 0.42; cursor: not-allowed; }
     .hidden { display: none !important; }
 
-    /* Top Navigation */
+    /* ================= TOPBAR (4 MỤC TỐI GIẢN) ================= */
     .topbar {
       position: sticky; top: 0; z-index: 40;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 20px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+      padding: 12px 22px;
       background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
-    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .topbar-left { justify-self: start; display: flex; align-items: center; }
+    .topbar-center { justify-self: center; }
+    .topbar-right { justify-self: end; display: flex; align-items: center; gap: 8px; }
+
     .class-select {
       font-size: 16px; font-weight: 700; color: var(--text);
       padding: 8px 14px; border-radius: 12px;
-      background: #fff; border: 1px solid var(--border);
-      outline: none;
+      background: #fff; border: 1px solid var(--border); outline: none;
     }
-    .badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 5px 10px; border-radius: 999px;
-      font-size: 13px; font-weight: 600;
-      background: var(--accent-soft); color: var(--accent);
-    }
-    .badge-teal { background: var(--teal-soft); color: var(--teal); }
-    .badge-amber { background: var(--amber-soft); color: var(--amber); }
-    .badge-muted { background: #f1f5f9; color: var(--muted); }
-
     .seg-control {
       display: inline-flex; padding: 4px; border-radius: 14px;
       background: #e2e8f0; gap: 4px;
     }
     .seg-btn {
-      padding: 8px 18px; border-radius: 10px; font-size: 15px; font-weight: 700;
-      color: #475569;
+      padding: 8px 22px; border-radius: 10px; font-size: 15px; font-weight: 700; color: #475569;
     }
     .seg-btn.active {
       background: #fff; color: var(--accent);
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
     }
-
     .icon-btn {
-      height: 40px; padding: 0 13px; border-radius: 12px;
+      width: 40px; height: 40px; border-radius: 12px;
       background: #fff; border: 1px solid var(--border);
-      color: var(--text); font-size: 14px; font-weight: 600;
-      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--text); font-size: 18px;
+      display: inline-flex; align-items: center; justify-content: center;
     }
     .icon-btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+
+    /* Buttons */
     .btn-primary {
       background: var(--accent); color: #fff; font-weight: 700;
       padding: 10px 20px; border-radius: 12px; font-size: 15px;
-      box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.35);
+      box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.32);
     }
     .btn-primary:hover:not(:disabled) { background: var(--accent-dark); transform: translateY(-1px); }
     .btn-teal {
       background: var(--teal); color: #fff; font-weight: 700;
-      padding: 10px 18px; border-radius: 12px; font-size: 15px;
+      padding: 10px 20px; border-radius: 12px; font-size: 15px;
     }
-    .btn-teal:hover:not(:disabled) { filter: brightness(0.95); }
     .btn-amber {
       background: var(--amber); color: #fff; font-weight: 700;
       padding: 10px 18px; border-radius: 12px; font-size: 15px;
     }
-    .btn-danger {
-      background: var(--danger); color: #fff; font-weight: 700;
-      padding: 10px 18px; border-radius: 12px; font-size: 15px;
-    }
     .btn-outline {
       background: #fff; color: var(--text); border: 1px solid #cbd5e1;
-      font-weight: 600; padding: 9px 16px; border-radius: 12px; font-size: 14px;
+      font-weight: 600; padding: 9px 15px; border-radius: 12px; font-size: 14px;
     }
     .btn-outline:hover:not(:disabled) { background: #f8fafc; }
+    .btn-mini {
+      padding: 6px 12px; border-radius: 9px; font-size: 13px; font-weight: 700;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .btn-mini:hover { background: var(--accent); color: #fff; }
 
-    /* Main container */
-    .container { max-width: 1400px; margin: 0 auto; padding: 18px 20px 36px; }
+    /* Main Container */
+    .container { max-width: 1380px; margin: 0 auto; padding: 18px 22px 34px; }
     .panel {
       background: var(--glass);
       backdrop-filter: blur(14px);
@@ -128,68 +119,80 @@
       box-shadow: var(--shadow);
     }
 
-    /* Toolbar */
-    .toolbar {
+    /* Compact Bar */
+    .subbar {
       display: flex; align-items: center; justify-content: space-between;
       flex-wrap: wrap; gap: 12px;
-      padding: 12px 16px; margin-bottom: 16px;
+      margin-bottom: 16px; position: relative;
     }
-    .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .pill-group { display: inline-flex; background: #eef2f7; padding: 3px; border-radius: 11px; gap: 3px; }
+    .subbar-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill-group {
+      display: inline-flex; background: rgba(226, 232, 240, 0.85);
+      padding: 3px; border-radius: 12px; gap: 3px;
+    }
     .pill {
-      padding: 6px 13px; border-radius: 8px; font-size: 14px; font-weight: 600; color: #475569;
+      padding: 7px 14px; border-radius: 9px; font-size: 14px; font-weight: 700; color: #475569;
     }
     .pill.active { background: #fff; color: var(--accent); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
-    .toggle-label {
-      display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600;
-      color: var(--text); cursor: pointer; padding: 6px 10px; border-radius: 10px;
-      background: #fff; border: 1px solid var(--border);
-    }
-    .toggle-label input { width: 16px; height: 16px; accent-color: var(--accent); }
 
-    /* ================= TAB 1: NAME PICKER ================= */
+    /* Popover Options */
+    .popover-wrap { position: relative; }
+    .popover-menu {
+      position: absolute; right: 0; top: calc(100% + 8px); z-index: 50;
+      width: 270px; padding: 14px; border-radius: 16px;
+      background: #fff; border: 1px solid var(--border);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .pop-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 14px; font-weight: 600; color: var(--text);
+    }
+    .pop-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--accent); }
+
+    /* ================= TAB 1: GỌI TÊN ================= */
     .pick-stage {
-      padding: 20px; min-height: 460px;
+      padding: 22px; min-height: 490px;
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .grid-arena {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 11px;
     }
     .st-card {
       background: #fff; border: 2px solid #e2e8f0; border-radius: 14px;
-      padding: 14px 10px; text-align: center;
-      font-size: 18px; font-weight: 700; color: var(--text);
-      transition: transform 0.14s, background 0.14s, border-color 0.14s, opacity 0.25s;
+      padding: 15px 10px; text-align: center;
+      font-size: 19px; font-weight: 700; color: var(--text);
+      transition: transform 0.13s, background 0.13s, border-color 0.13s, opacity 0.25s;
       user-select: none;
     }
-    .st-card.eliminated { opacity: 0.16; transform: scale(0.95); background: #f1f5f9; border-color: transparent; }
-    .st-card.called { opacity: 0.35; text-decoration: line-through; background: #f8fafc; }
+    .st-card.eliminated { opacity: 0.14; transform: scale(0.95); background: #f1f5f9; border-color: transparent; }
+    .st-card.called { opacity: 0.34; text-decoration: line-through; background: #f8fafc; }
+    .st-card.finalist { border-color: #93c5fd; background: #eff6ff; }
     .st-card.spotlight {
       background: var(--accent); color: #fff; border-color: var(--accent-dark);
       transform: scale(1.07);
-      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.35);
       z-index: 2;
     }
-    .st-card.finalist { border-color: #93c5fd; background: #eff6ff; }
     .st-card.winner-lock {
-      background: #0f172a; color: #fff; border-color: #2563eb;
+      background: #0f172a; color: #fff; border-color: var(--accent);
       transform: scale(1.1);
-      box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.28);
+      box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.26);
     }
 
     /* Slot Reel */
     .reel-wrap {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      min-height: 410px; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 400px;
     }
     .reel-viewport {
-      width: min(720px, 100%); height: 340px; overflow: hidden;
+      width: min(740px, 100%); height: 340px; overflow: hidden;
       position: relative; border-radius: 22px;
       background: #fff; border: 2px solid #dbeafe;
-      box-shadow: inset 0 24px 36px -12px rgba(244,247,251,0.95),
-                  inset 0 -24px 36px -12px rgba(244,247,251,0.95);
+      box-shadow: inset 0 28px 38px -12px rgba(245,247,251,0.96),
+                  inset 0 -28px 38px -12px rgba(245,247,251,0.96);
     }
     .reel-center-bar {
       position: absolute; left: 16px; right: 16px; top: 50%; height: 74px;
@@ -198,71 +201,67 @@
       background: rgba(37, 99, 235, 0.08);
       pointer-events: none; z-index: 3;
     }
-    .reel-track {
-      position: absolute; left: 0; right: 0; top: 0;
-      will-change: transform;
-    }
+    .reel-track { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
     .reel-item {
       height: 68px; display: flex; align-items: center; justify-content: center;
-      font-size: 30px; font-weight: 800; color: #334155;
-      letter-spacing: -0.01em;
+      font-size: 31px; font-weight: 800; color: #334155;
     }
-    .reel-item.active-center { color: var(--accent-dark); font-size: 34px; }
+    .reel-item.active-center { color: var(--accent-dark); font-size: 35px; }
 
     .pick-actions {
       display: flex; align-items: center; justify-content: center; gap: 12px;
-      margin-top: 20px; flex-wrap: wrap;
+      margin-top: 22px;
     }
     .btn-spin-big {
-      padding: 15px 40px; font-size: 19px; font-weight: 800; border-radius: 16px;
+      padding: 15px 46px; font-size: 19px; font-weight: 800; border-radius: 16px;
       background: var(--accent); color: #fff;
-      box-shadow: 0 12px 26px -6px rgba(37, 99, 235, 0.45);
+      box-shadow: 0 12px 26px -6px rgba(37, 99, 235, 0.42);
     }
     .btn-spin-big:hover:not(:disabled) { background: var(--accent-dark); transform: translateY(-2px); }
 
-    .history-bar {
-      margin-top: 14px; padding: 10px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      font-size: 14px; color: var(--muted);
+    /* ================= TAB 2: CHIA NHÓM ================= */
+    .num-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 12px;
+      background: #fff; border: 1px solid var(--border);
+      font-size: 14px; font-weight: 700;
     }
-    .history-chips { display: flex; gap: 6px; flex-wrap: wrap; }
-    .chip {
-      background: #fff; border: 1px solid var(--border); border-radius: 999px;
-      padding: 4px 10px; font-size: 13px; font-weight: 600; color: var(--text);
+    .num-pill input {
+      width: 48px; text-align: center; border: 1px solid #cbd5e1;
+      border-radius: 7px; padding: 3px; font-weight: 800; font-size: 15px;
     }
 
-    /* ================= TAB 2: GROUP MANAGEMENT ================= */
-    .live-banner {
+    .live-card {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
       padding: 18px 22px; margin-bottom: 16px;
       background: linear-gradient(135deg, #eff6ff, #f0fdfa);
       border: 2px solid #93c5fd; border-radius: var(--radius);
     }
     .pin-box {
-      font-size: 38px; font-weight: 900; letter-spacing: 6px;
+      font-size: 40px; font-weight: 900; letter-spacing: 6px;
       color: var(--accent-dark); background: #fff;
-      padding: 6px 20px; border-radius: 14px; border: 2px dashed var(--accent);
+      padding: 6px 22px; border-radius: 14px; border: 2px dashed var(--accent);
     }
-    .link-copy-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .link-input {
-      width: 320px; max-width: 100%; padding: 9px 12px; border-radius: 10px;
-      border: 1px solid #cbd5e1; background: #fff; font-size: 13px; color: var(--text);
+    .live-link-line {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px;
+    }
+    .live-link-text {
+      font-size: 14px; font-weight: 700; color: #334155;
+      background: #fff; padding: 7px 12px; border-radius: 10px;
+      border: 1px solid #cbd5e1; max-width: 380px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
 
-    .waitlist-box {
-      padding: 14px 16px; margin-bottom: 16px;
-    }
-    .waitlist-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .waitlist-box { padding: 14px 16px; margin-bottom: 16px; }
+    .waitlist-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
     .wait-chip {
-      padding: 7px 12px; border-radius: 10px; background: #fff;
+      padding: 6px 11px; border-radius: 9px; background: #fff;
       border: 1px solid #cbd5e1; font-size: 14px; font-weight: 600;
-      display: inline-flex; align-items: center; gap: 6px;
     }
     .wait-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
 
     .groups-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px;
     }
     .group-col {
@@ -271,20 +270,24 @@
       border-radius: 18px;
       padding: 14px;
       display: flex; flex-direction: column; gap: 10px;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
     .group-col.leading {
       border-color: #f59e0b;
-      box-shadow: 0 10px 28px -10px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 10px 26px -10px rgba(245, 158, 11, 0.32);
     }
-    .group-col.priv-locked { opacity: 0.38; pointer-events: none; filter: grayscale(0.4); }
+    .group-col.priv-locked { opacity: 0.35; pointer-events: none; filter: grayscale(0.4); }
+
     .group-header {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding-bottom: 10px; border-bottom: 1px solid var(--border);
     }
-    .group-title-wrap { display: flex; align-items: center; gap: 8px; }
     .group-title { font-size: 20px; font-weight: 800; color: var(--accent-dark); }
     .group-col.leading .group-title { color: #b45309; }
+    .count-tag {
+      font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: #f1f5f9; color: #475569;
+    }
 
     .score-ctrl {
       display: inline-flex; align-items: center; gap: 6px;
@@ -296,14 +299,7 @@
       box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     }
     .score-btn:hover { background: var(--accent); color: #fff; }
-    .score-val { min-width: 34px; text-align: center; font-size: 20px; font-weight: 900; color: var(--text); }
-
-    .group-tools { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .btn-mini {
-      padding: 6px 11px; border-radius: 9px; font-size: 13px; font-weight: 700;
-      background: var(--accent-soft); color: var(--accent);
-    }
-    .btn-mini:hover { background: var(--accent); color: #fff; }
+    .score-val { min-width: 32px; text-align: center; font-size: 20px; font-weight: 900; }
 
     .member-list { display: flex; flex-direction: column; gap: 7px; }
     .member-row {
@@ -313,8 +309,8 @@
       cursor: pointer; transition: all 0.14s ease;
     }
     .member-row:hover { background: #fff; border-color: #93c5fd; }
-    .member-row.swap-selected { background: #eff6ff; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.18); }
-    .member-row.absent { opacity: 0.42; background: #f1f5f9; }
+    .member-row.swap-selected { background: #eff6ff; border-color: var(--accent); }
+    .member-row.absent { opacity: 0.4; background: #f1f5f9; }
     .member-row.absent .member-name { text-decoration: line-through; }
     .member-row.scan-active {
       background: var(--accent); color: #fff; transform: scale(1.03);
@@ -326,133 +322,86 @@
       border-color: #f59e0b; background: #fffbeb;
       animation: pulseTarget 1.4s infinite;
     }
-    .member-row.target-selectable:hover { background: #fef3c7; transform: translateX(3px); }
-    .member-row.shielded-lock { opacity: 0.45; }
+    .member-row.shielded-lock { opacity: 0.42; }
 
     @keyframes pulseTarget {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.28); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.25); }
       50% { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0); }
     }
 
     .member-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
-    .member-name { font-size: 16px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .leader-tag {
-      font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
-      background: #fef3c7; color: #b45309; flex-shrink: 0;
-    }
-    .shield-tag { font-size: 14px; flex-shrink: 0; }
-    .member-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .member-name { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .leader-dot { font-size: 13px; flex-shrink: 0; }
     .ind-score {
       font-size: 13px; font-weight: 800; padding: 3px 8px; border-radius: 8px;
-      background: #e2e8f0; color: #334155;
+      background: #e2e8f0; color: #334155; flex-shrink: 0;
     }
     .ind-score.pos { background: var(--success-soft); color: var(--success); }
     .ind-score.neg { background: var(--danger-soft); color: var(--danger); }
     .kick-btn {
-      font-size: 12px; font-weight: 700; color: var(--danger);
+      font-size: 12px; font-weight: 800; color: var(--danger);
       padding: 3px 7px; border-radius: 7px; background: var(--danger-soft);
     }
 
-    /* Privilege Banner */
     .priv-banner {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      padding: 14px 20px; margin-bottom: 16px;
-      background: linear-gradient(90deg, #fffbeb, #fef3c7);
-      border: 2px solid #f59e0b; border-radius: 16px;
-      font-size: 16px; font-weight: 700; color: #92400e;
+      padding: 13px 18px; margin-bottom: 16px;
+      background: #fffbeb; border: 2px solid #f59e0b; border-radius: 16px;
+      font-size: 15px; font-weight: 700; color: #92400e;
     }
-
-    /* Timer Widget */
-    .timer-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 12px; border-radius: 12px;
-      background: #fff; border: 1.5px solid #cbd5e1;
-      font-weight: 800; font-size: 16px;
-    }
-    .timer-pill.running { border-color: var(--accent); color: var(--accent-dark); }
-    .timer-pill.danger { border-color: var(--danger); color: var(--danger); background: var(--danger-soft); }
 
     /* ================= MODALS ================= */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 100;
-      background: rgba(15, 23, 42, 0.48);
+      background: rgba(15, 23, 42, 0.45);
       backdrop-filter: blur(8px);
       display: flex; align-items: center; justify-content: center;
       padding: 18px;
     }
     .modal-box {
-      width: min(680px, 100%); max-height: 90vh; overflow-y: auto;
+      width: min(620px, 100%); max-height: 90vh; overflow-y: auto;
       background: #fff; border-radius: 24px; padding: 26px;
-      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.28);
-      animation: popIn 0.2s ease;
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.25);
+      animation: popIn 0.18s ease;
     }
-    .modal-wide { width: min(860px, 100%); }
+    .modal-wide { width: min(820px, 100%); }
     @keyframes popIn {
-      from { opacity: 0; transform: scale(0.93) translateY(10px); }
+      from { opacity: 0; transform: scale(0.94) translateY(8px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
     .modal-head {
       display: flex; align-items: center; justify-content: space-between;
       margin-bottom: 18px;
     }
-    .modal-title { font-size: 21px; font-weight: 800; }
+    .modal-title { font-size: 20px; font-weight: 800; }
     .close-btn {
-      width: 36px; height: 36px; border-radius: 10px; background: #f1f5f9;
+      width: 34px; height: 34px; border-radius: 10px; background: #f1f5f9;
       font-size: 20px; font-weight: 700; color: #475569;
     }
 
-    /* Winner Spotlight */
-    .winner-center { text-align: center; padding: 8px 0; }
+    .winner-center { text-align: center; padding: 6px 0; }
     .winner-tag {
       display: inline-block; padding: 6px 14px; border-radius: 999px;
-      font-size: 14px; font-weight: 800; margin-bottom: 12px;
+      font-size: 14px; font-weight: 800; margin-bottom: 10px;
       background: var(--accent-soft); color: var(--accent);
     }
     .winner-name {
-      font-size: clamp(32px, 5vw, 50px); font-weight: 900;
-      color: var(--text); line-height: 1.2; margin: 8px 0 18px;
+      font-size: clamp(32px, 5vw, 48px); font-weight: 900;
+      color: var(--text); line-height: 1.25; margin: 8px 0 20px;
     }
     .pair-vs {
-      display: inline-block; margin: 0 12px; padding: 4px 14px; border-radius: 12px;
+      display: inline-block; margin: 0 10px; padding: 4px 13px; border-radius: 12px;
       font-size: 22px; font-weight: 900; vertical-align: middle;
     }
     .pair-coop { background: var(--teal-soft); color: var(--teal); }
     .pair-versus { background: var(--danger-soft); color: var(--danger); }
 
-    /* 3D Privilege Card */
-    .priv-card-scene { perspective: 1000px; width: 320px; max-width: 100%; height: 128px; margin: 12px auto 20px; cursor: pointer; }
-    .priv-card-inner {
-      width: 100%; height: 100%; position: relative;
-      transition: transform 0.6s cubic-bezier(.2,.8,.2,1);
-      transform-style: preserve-3d;
-    }
-    .priv-card-scene.flipped .priv-card-inner { transform: rotateY(180deg); }
-    .priv-face {
-      position: absolute; inset: 0; backface-visibility: hidden;
-      border-radius: 18px; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; padding: 14px; text-align: center;
-    }
-    .priv-front {
-      background: linear-gradient(135deg, #2563eb, #0d9488);
-      color: #fff; font-weight: 800; font-size: 18px;
-      box-shadow: 0 10px 25px rgba(37,99,235,0.28);
-    }
-    .priv-back {
-      background: #fffbeb; border: 2px solid #f59e0b; color: #92400e;
-      transform: rotateY(180deg);
-    }
-    .priv-back-title { font-size: 18px; font-weight: 900; margin-bottom: 4px; }
-    .priv-back-desc { font-size: 13px; color: #78350f; }
-
-    /* Dual Scoring Box */
-    .dual-score-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0;
-    }
+    .dual-score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0 20px; }
     .score-card {
       background: #f8fafc; border: 1.5px solid var(--border);
       border-radius: 16px; padding: 14px; text-align: center;
     }
-    .score-card-label { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .score-card-label { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
     .score-card-big { font-size: 32px; font-weight: 900; margin: 6px 0 10px; }
     .score-card-btns { display: flex; justify-content: center; gap: 8px; }
     .sc-btn {
@@ -462,7 +411,7 @@
     .sc-btn.plus { background: var(--success-soft); color: var(--success); border-color: #bbf7d0; }
     .sc-btn.minus { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
 
-    /* Form Controls in Modals */
+    /* Form Controls */
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #334155; }
     .input-box, .textarea-box {
@@ -470,14 +419,14 @@
       border: 1.5px solid #cbd5e1; font-size: 14px; outline: none;
     }
     .input-box:focus, .textarea-box:focus { border-color: var(--accent); }
-    .textarea-box { min-height: 160px; resize: vertical; line-height: 1.5; }
-    .tabs-bar { display: flex; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .tab-btn { padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 14px; color: var(--muted); }
+    .textarea-box { min-height: 150px; resize: vertical; line-height: 1.5; }
+    .tabs-bar { display: flex; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn { padding: 8px 13px; border-radius: 10px; font-weight: 700; font-size: 14px; color: var(--muted); }
     .tab-btn.active { background: var(--accent-soft); color: var(--accent); }
 
     .attendance-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 8px; max-height: 220px; overflow-y: auto; padding: 6px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 7px; max-height: 210px; overflow-y: auto; padding: 8px;
       background: #f8fafc; border-radius: 12px; border: 1px solid var(--border);
     }
     .att-item {
@@ -485,52 +434,50 @@
       background: #fff; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
 
-    /* Export Table */
     .data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    .data-table th, .data-table td {
-      padding: 9px 10px; border-bottom: 1px solid #e2e8f0; text-align: left;
-    }
-    .data-table th { background: #f8fafc; font-weight: 800; color: #334155; position: sticky; top: 0; }
+    .data-table th, .data-table td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    .data-table th { background: #f8fafc; font-weight: 800; position: sticky; top: 0; }
 
-    /* ================= STUDENT PORTAL VIEW ================= */
+    /* ================= MÀN HÌNH HỌC SINH (ĐỘC LẬP, SẠCH TUYỆT ĐỐI) ================= */
     .student-shell {
-      max-width: 760px; margin: 28px auto; padding: 0 16px;
+      max-width: 720px; margin: 36px auto; padding: 0 16px;
     }
-    .student-card { padding: 26px; }
+    .student-card { padding: 28px; }
+    .student-title { font-size: 22px; font-weight: 900; color: var(--text); text-align: center; margin-bottom: 6px; }
+    .student-sub { font-size: 15px; color: var(--muted); text-align: center; margin-bottom: 22px; }
     .pin-input-big {
-      width: 220px; text-align: center; font-size: 34px; font-weight: 900;
+      width: 220px; text-align: center; font-size: 36px; font-weight: 900;
       letter-spacing: 8px; padding: 12px; border-radius: 16px;
       border: 2px solid #cbd5e1; outline: none;
     }
     .pin-input-big:focus { border-color: var(--accent); }
     .st-pick-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
       gap: 10px; margin-top: 14px;
     }
     .st-name-btn {
-      padding: 12px 10px; border-radius: 12px; background: #fff;
+      padding: 13px 10px; border-radius: 12px; background: #fff;
       border: 1.5px solid #cbd5e1; font-size: 15px; font-weight: 700; color: var(--text);
-      text-align: center;
     }
     .st-name-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
     .st-name-btn.taken { background: #f1f5f9; color: #94a3b8; text-decoration: line-through; }
 
     .st-group-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px; margin-top: 16px;
     }
     .st-group-card {
-      background: #fff; border: 2px solid #e2e8f0; border-radius: 16px; padding: 14px;
+      background: #fff; border: 2px solid #e2e8f0; border-radius: 16px; padding: 15px;
       display: flex; flex-direction: column; gap: 10px;
     }
-    .st-group-card.full { opacity: 0.55; background: #f8fafc; }
+    .st-group-card.full { opacity: 0.52; background: #f8fafc; }
 
     #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 200; }
 
     @media (max-width: 680px) {
+      .topbar { grid-template-columns: auto 1fr auto; padding: 10px 12px; }
       .dual-score-grid { grid-template-columns: 1fr; }
-      .topbar { padding: 10px 12px; }
-      .st-card { font-size: 15px; padding: 10px 8px; }
+      .st-card { font-size: 15px; padding: 11px 8px; }
     }
   </style>
 </head>
@@ -538,58 +485,59 @@
 <canvas id="confettiCanvas"></canvas>
 
 <!-- =========================================================
-     GIAO DIỆN GIÁO VIÊN (Mặc định)
+     GIAO DIỆN GIÁO VIÊN (TỐI GIẢN)
 ========================================================= -->
 <div id="teacherApp">
   <header class="topbar">
     <div class="topbar-left">
       <select id="classSelect" class="class-select" title="Chọn lớp"></select>
-      <span id="classCountBadge" class="badge">0/0 có mặt</span>
-      <span id="fbStatusBadge" class="badge badge-muted">Chưa nối Firebase</span>
     </div>
 
-    <div class="seg-control">
-      <button id="navPick" class="seg-btn active">Gọi tên</button>
-      <button id="navGroup" class="seg-btn">Chia nhóm</button>
+    <div class="topbar-center">
+      <div class="seg-control">
+        <button id="navPick" class="seg-btn active">Gọi tên</button>
+        <button id="navGroup" class="seg-btn">Chia nhóm</button>
+      </div>
     </div>
 
     <div class="topbar-right">
-      <button id="btnStudentSwitch" class="icon-btn" title="Chuyển sang màn hình nhập mã PIN của học sinh">🎓 Màn hình HS</button>
-      <button id="btnSettings" class="icon-btn">⚙️ Danh sách & Cài đặt</button>
-      <button id="btnSound" class="icon-btn" title="Bật/Tắt âm thanh">🔊</button>
-      <button id="btnFullscreen" class="icon-btn" title="Toàn màn hình (Phím F)">⛶</button>
+      <button id="btnSettings" class="icon-btn" title="Danh sách lớp & Cài đặt">⚙️</button>
+      <button id="btnFullscreen" class="icon-btn" title="Toàn màn hình (F)">⛶</button>
     </div>
   </header>
 
   <main class="container">
     <!-- ==================== TAB 1: GỌI TÊN ==================== -->
     <section id="viewPick">
-      <div class="panel toolbar">
-        <div class="toolbar-group">
+      <div class="subbar">
+        <div class="subbar-group">
           <div class="pill-group">
             <button id="modeGridBtn" class="pill active">Loại trực tiếp</button>
             <button id="modeReelBtn" class="pill">Cuộn dọc</button>
           </div>
           <div class="pill-group">
-            <button id="qty1Btn" class="pill active">1 học sinh</button>
-            <button id="qty2Btn" class="pill">Cặp 2 bạn</button>
+            <button id="qty1Btn" class="pill active">1 bạn</button>
+            <button id="qty2Btn" class="pill">2 bạn</button>
           </div>
-          <select id="pairTypeSelect" class="class-select hidden" style="font-size:14px;padding:6px 10px;">
-            <option value="random">Cặp: Tự random (Cộng tác / Đối kháng)</option>
-            <option value="coop">Cặp: Cộng tác (&)</option>
-            <option value="versus">Cặp: Đối kháng (VS)</option>
-          </select>
         </div>
 
-        <div class="toolbar-group">
-          <label class="toggle-label">
-            <input type="checkbox" id="privToggle" />
-            <span>Thẻ đặc quyền (Random)</span>
-          </label>
-          <label class="toggle-label">
-            <input type="checkbox" id="noRepeatToggle" checked />
-            <span>Chống gọi trùng</span>
-          </label>
+        <div class="popover-wrap">
+          <button id="btnPickOptions" class="btn-outline">Tùy chọn ▾</button>
+          <div id="pickOptionsMenu" class="popover-menu hidden">
+            <label class="pop-row" style="cursor:pointer;">
+              <span>Chống gọi trùng</span>
+              <input type="checkbox" id="noRepeatToggle" checked />
+            </label>
+            <div class="pop-row">
+              <span>Kiểu gọi cặp</span>
+              <select id="pairTypeSelect" class="class-select" style="font-size:13px;padding:5px 8px;">
+                <option value="random">Tự random</option>
+                <option value="coop">Cộng tác (&)</option>
+                <option value="versus">Đối kháng (VS)</option>
+              </select>
+            </div>
+            <button id="btnResetHistory" class="btn-outline" style="width:100%;padding:8px;">Làm mới lượt gọi</button>
+          </div>
         </div>
       </div>
 
@@ -604,122 +552,84 @@
         </div>
 
         <div class="pick-actions">
-          <button id="btnSpin" class="btn-spin-big">Bắt đầu quay (Space)</button>
-          <button id="btnSkip" class="btn-outline hidden">Bỏ qua hiệu ứng</button>
+          <button id="btnSpin" class="btn-spin-big">Quay (Space)</button>
+          <button id="btnSkip" class="btn-outline hidden">Bỏ qua</button>
         </div>
-      </div>
-
-      <div class="panel history-bar">
-        <div class="toolbar-group">
-          <strong>Đã gọi trong tiết:</strong>
-          <div id="historyChips" class="history-chips"></div>
-        </div>
-        <button id="btnResetHistory" class="btn-outline" style="padding:6px 12px;font-size:13px;">Đặt lại lượt gọi</button>
       </div>
     </section>
 
     <!-- ==================== TAB 2: CHIA NHÓM ==================== -->
     <section id="viewGroup" class="hidden">
-      <!-- GIAI ĐOẠN 1: CHỐT ĐỘI HÌNH -->
+      <!-- GIAI ĐOẠN 1: CHỌN / CHIA NHÓM -->
       <div id="groupStage1">
-        <div class="panel toolbar">
-          <div class="toolbar-group">
+        <div class="subbar">
+          <div class="subbar-group">
             <div class="pill-group">
-              <button id="gModeRandomBtn" class="pill active">Random ngẫu nhiên</button>
-              <button id="gModeLiveBtn" class="pill">Học sinh tự chọn (Live)</button>
+              <button id="gModeRandomBtn" class="pill active">Random</button>
+              <button id="gModeLiveBtn" class="pill">HS tự chọn</button>
             </div>
-
-            <label class="toggle-label" style="gap:6px;">
-              <span>Số nhóm:</span>
-              <input id="groupCountInput" type="number" min="2" max="12" value="4" style="width:52px;text-align:center;border:1px solid #cbd5e1;border-radius:6px;padding:3px;font-weight:700;" />
-            </label>
-
-            <label class="toggle-label" style="gap:6px;">
-              <span>Tối đa/nhóm:</span>
-              <input id="maxPerGroupInput" type="number" min="2" max="25" value="10" style="width:54px;text-align:center;border:1px solid #cbd5e1;border-radius:6px;padding:3px;font-weight:700;" />
-            </label>
-
-            <label class="toggle-label">
-              <input type="checkbox" id="autoLeaderChk" checked />
-              <span>Chọn Nhóm trưởng</span>
+            <label class="num-pill">
+              <span>Số nhóm</span>
+              <input id="groupCountInput" type="number" min="2" max="12" value="4" />
             </label>
           </div>
 
-          <div class="toolbar-group">
-            <button id="btnRandomGroups" class="btn-primary">Xáo trộn & Chia nhóm</button>
-            <button id="btnOpenLiveRoom" class="btn-teal hidden">Mở phòng chọn nhóm</button>
-            <button id="btnCloseLiveRoom" class="btn-danger hidden">Đóng phòng</button>
-            <button id="btnStartSession" class="btn-amber hidden">Chốt đội hình → Vào tiết học</button>
+          <div class="subbar-group">
+            <button id="btnRandomGroups" class="btn-primary">Chia nhóm</button>
+            <button id="btnOpenLiveRoom" class="btn-teal hidden">Mở phòng</button>
+            <button id="btnStartSession" class="btn-amber hidden">Chốt & Vào tiết →</button>
           </div>
         </div>
 
-        <!-- Banner phòng chọn nhóm Live -->
-        <div id="liveBanner" class="live-banner hidden">
-          <div>
-            <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px;">MÃ PHÒNG HỌC SINH</div>
-            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <!-- Khung mã phòng Live -->
+        <div id="liveBanner" class="live-card hidden">
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:4px;">MÃ PHÒNG HỌC SINH</div>
               <div id="livePinDisplay" class="pin-box">0000</div>
-              <div>
-                <div id="liveModeHint" style="font-size:14px;font-weight:700;color:var(--teal);margin-bottom:6px;">Đang đồng bộ trực tiếp qua Firebase</div>
-                <div class="link-copy-row">
-                  <input id="liveLinkInput" class="link-input" readonly />
-                  <button id="btnCopyLiveLink" class="btn-outline" style="padding:8px 12px;">Sao chép link</button>
-                  <button id="btnOpenTestStudent" class="btn-outline" style="padding:8px 12px;">Mở tab thử HS</button>
-                </div>
+            </div>
+            <div>
+              <div id="liveProgressText" style="font-size:20px;font-weight:900;color:var(--accent-dark);">0 / 0 đã vào</div>
+              <div class="live-link-line">
+                <div id="liveLinkText" class="live-link-text"></div>
+                <button id="btnCopyLiveLink" class="btn-outline" style="padding:7px 12px;">Chép link</button>
               </div>
             </div>
           </div>
-          <div style="text-align:right;">
-            <div id="liveProgressText" style="font-size:20px;font-weight:900;color:var(--accent-dark);">0 / 0 đã vào nhóm</div>
-            <div style="font-size:13px;color:var(--muted);">Học sinh vào nhóm sẽ tự tính là Có mặt</div>
-          </div>
+          <button id="btnCloseLiveRoom" class="btn-outline" style="color:var(--danger);border-color:#fecaca;">Đóng phòng</button>
         </div>
 
-        <!-- Danh sách chưa vào nhóm (dùng để xếp tay nếu máy HS lỗi) -->
+        <!-- Danh sách chưa vào nhóm (xếp tay nếu máy HS lỗi) -->
         <div id="waitlistBox" class="panel waitlist-box hidden">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <strong id="waitlistTitle">Chưa có nhóm (bấm vào tên để xếp tay vào nhóm):</strong>
+            <strong id="waitlistTitle" style="font-size:14px;">Chưa vào nhóm (bấm tên để xếp tay):</strong>
             <select id="manualTargetGroup" class="class-select" style="font-size:13px;padding:5px 10px;"></select>
           </div>
           <div id="waitlistChips" class="waitlist-chips"></div>
         </div>
 
-        <div id="groupPreviewInfo" style="margin-bottom:10px;font-size:14px;color:var(--muted);font-weight:600;"></div>
         <div id="groupPreviewGrid" class="groups-grid"></div>
       </div>
 
-      <!-- GIAI ĐOẠN 2: BẢNG ĐIỀU HÀNH TIẾT HỌC (100% MÁY GIÁO VIÊN) -->
+      <!-- GIAI ĐOẠN 2: BẢNG ĐIỀU HÀNH TIẾT HỌC -->
       <div id="groupStage2" class="hidden">
-        <div class="panel toolbar">
-          <div class="toolbar-group">
-            <button id="btnBackToSetup" class="btn-outline">← Đổi đội hình</button>
-            <button id="btnTriggerPriv" class="btn-amber">👑 Kích hoạt Đặc quyền chỉ định</button>
-            <button id="btnResetShields" class="btn-outline" title="Gỡ khiên bảo vệ để mọi bạn có thể được chọn lại">🛡️ Đặt lại lượt bảo vệ</button>
+        <div class="subbar">
+          <div class="subbar-group">
+            <button id="btnBackToSetup" class="btn-outline">← Đổi nhóm</button>
+            <button id="btnTriggerPriv" class="btn-amber">👑 Đặc quyền chỉ định</button>
           </div>
-
-          <div class="toolbar-group">
-            <div id="timerWidget" class="timer-pill">
-              <span>⏱️</span>
-              <span id="timerDisplay">05:00</span>
-              <button id="btnTimerToggle" class="btn-mini">Chạy</button>
-              <button id="btnTimer3" class="pill" style="padding:3px 7px;font-size:12px;">3p</button>
-              <button id="btnTimer5" class="pill" style="padding:3px 7px;font-size:12px;">5p</button>
-              <button id="btnTimer10" class="pill" style="padding:3px 7px;font-size:12px;">10p</button>
-            </div>
-            <button id="btnOpenExport" class="btn-primary">📊 Xuất bảng điểm</button>
-          </div>
+          <button id="btnOpenExport" class="btn-primary">📊 Xuất điểm</button>
         </div>
 
-        <!-- Thanh trạng thái Đặc quyền -->
         <div id="privBanner" class="priv-banner hidden">
-          <div id="privBannerText">👑 Nhóm dẫn đầu đang chọn đối thủ — Bấm vào tên 1 học sinh ở nhóm khác!</div>
-          <div class="toolbar-group">
-            <select id="privChooserSelect" class="class-select" style="font-size:14px;padding:6px 10px;"></select>
-            <label class="toggle-label" style="font-size:13px;">
-              <input type="checkbox" id="ignoreShieldChk" />
-              <span>Bỏ qua khiên 🛡️</span>
+          <div id="privBannerText">👑 Chọn 1 học sinh ở nhóm khác để trả lời</div>
+          <div class="subbar-group">
+            <select id="privChooserSelect" class="class-select" style="font-size:13px;padding:6px 10px;"></select>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;">
+              <input type="checkbox" id="ignoreShieldChk" /> Bỏ qua 🛡️
             </label>
-            <button id="btnCancelPriv" class="btn-outline" style="padding:6px 12px;">Hủy</button>
+            <button id="btnResetShields" class="btn-outline" style="padding:6px 10px;font-size:13px;">Gỡ hết 🛡️</button>
+            <button id="btnCancelPriv" class="btn-outline" style="padding:6px 12px;font-size:13px;">Hủy</button>
           </div>
         </div>
 
@@ -730,55 +640,48 @@
 </div>
 
 <!-- =========================================================
-     GIAO DIỆN HỌC SINH (Chỉ dùng 2-3 phút tự chọn nhóm)
+     MÀN HÌNH HỌC SINH (CHỈ CHỌN PHÒNG & CHỌN NHÓM)
 ========================================================= -->
 <div id="studentApp" class="student-shell hidden">
   <div class="panel student-card">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;">
-      <h2 style="font-size:22px;font-weight:900;color:var(--accent-dark);">🎓 Cổng Tự Chọn Nhóm</h2>
-      <button id="btnBackTeacher" class="btn-outline" style="padding:6px 12px;font-size:13px;">Về trang Giáo viên</button>
-    </div>
-
-    <!-- Bước 1: Nhập PIN -->
-    <div id="stStepPin" style="text-align:center;padding:24px 0;">
-      <p style="font-size:16px;color:var(--muted);margin-bottom:16px;">Nhập mã phòng 4 số hiển thị trên màn hình máy chiếu của thầy/cô</p>
+    <!-- Bước 1: Nhập mã phòng -->
+    <div id="stStepPin" style="text-align:center;padding:18px 0;">
+      <h2 class="student-title">Chọn Nhóm Học Tập</h2>
+      <p class="student-sub">Nhập mã phòng 4 số hiển thị trên bảng</p>
       <input id="stPinInput" class="pin-input-big" maxlength="4" placeholder="0000" inputmode="numeric" />
-      <div style="margin-top:18px;">
-        <button id="btnStJoinPin" class="btn-primary" style="padding:12px 32px;font-size:16px;">Vào phòng</button>
+      <div style="margin-top:20px;">
+        <button id="btnStJoinPin" class="btn-primary" style="padding:12px 38px;font-size:16px;">Vào phòng</button>
       </div>
       <div id="stPinError" style="margin-top:12px;color:var(--danger);font-weight:700;font-size:14px;"></div>
     </div>
 
-    <!-- Bước 2: Chọn tên của mình -->
+    <!-- Bước 2: Chọn tên -->
     <div id="stStepName" class="hidden">
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <div>
-          <span id="stClassBadge" class="badge">Lớp</span>
-          <span style="font-size:15px;font-weight:700;margin-left:8px;">Bước 1: Chọn đúng tên của em</span>
-        </div>
-        <input id="stNameSearch" class="input-box" style="width:220px;padding:7px 10px;" placeholder="Tìm nhanh tên..." />
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:6px;">
+        <h2 id="stClassTitle" style="font-size:20px;font-weight:900;">Chọn tên của em</h2>
+        <input id="stNameSearch" class="input-box" style="width:210px;padding:7px 11px;" placeholder="Tìm tên..." />
       </div>
       <div id="stNameGrid" class="st-pick-grid"></div>
     </div>
 
     <!-- Bước 3: Chọn nhóm -->
     <div id="stStepGroup" class="hidden">
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 14px;background:var(--accent-soft);border-radius:14px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 16px;background:var(--accent-soft);border-radius:14px;">
         <div>
-          <div style="font-size:13px;color:var(--muted);font-weight:600;">Đang chọn nhóm cho:</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:700;">HỌC SINH</div>
           <div id="stMyNameDisplay" style="font-size:20px;font-weight:900;color:var(--accent-dark);"></div>
         </div>
-        <button id="btnStChangeName" class="btn-outline" style="padding:6px 12px;font-size:13px;">Chọn lại tên</button>
+        <button id="btnStChangeName" class="btn-outline" style="padding:6px 12px;font-size:13px;">Đổi tên</button>
       </div>
       <div id="stGroupMsg" style="margin-top:10px;font-weight:700;color:var(--danger);font-size:14px;"></div>
       <div id="stGroupGrid" class="st-group-grid"></div>
     </div>
 
-    <!-- Bước 4: Đã chốt / Đóng phòng -->
+    <!-- Bước 4: Đã chốt -->
     <div id="stStepClosed" class="hidden" style="text-align:center;padding:28px 10px;">
       <div style="font-size:48px;margin-bottom:10px;">✅</div>
-      <h3 id="stClosedTitle" style="font-size:24px;font-weight:900;margin-bottom:8px;">Đã vào nhóm thành công!</h3>
-      <p id="stClosedDesc" style="font-size:16px;color:var(--muted);">Em có thể theo dõi tiếp trên màn hình máy chiếu của lớp.</p>
+      <h3 id="stClosedTitle" style="font-size:24px;font-weight:900;margin-bottom:8px;">Đã vào nhóm!</h3>
+      <p id="stClosedDesc" style="font-size:15px;color:var(--muted);">Em hãy nhìn lên màn hình máy chiếu của lớp nhé.</p>
     </div>
   </div>
 </div>
@@ -786,26 +689,14 @@
 <!-- =========================================================
      MODALS
 ========================================================= -->
-<!-- 1. Modal Kết quả Gọi tên -->
+<!-- 1. Kết quả Gọi tên -->
 <div id="resultModal" class="modal-backdrop hidden">
   <div class="modal-box">
     <div class="winner-center">
       <div id="resTag" class="winner-tag">Học sinh được chọn</div>
       <div id="resName" class="winner-name"></div>
-
-      <!-- Thẻ đặc quyền 3D -->
-      <div id="privCardScene" class="priv-card-scene hidden" title="Bấm để lật thẻ đặc quyền">
-        <div class="priv-card-inner">
-          <div class="priv-face priv-front">✨ BẤM LẬT THẺ ĐẶC QUYỀN ✨</div>
-          <div class="priv-face priv-back">
-            <div id="privCardTitle" class="priv-back-title"></div>
-            <div id="privCardDesc" class="priv-back-desc"></div>
-          </div>
-        </div>
-      </div>
-
-      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px;">
-        <button id="btnResUndo" class="btn-outline">Hoàn tác (Vắng mặt)</button>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button id="btnResUndo" class="btn-outline">Vắng mặt</button>
         <button id="btnResClose" class="btn-outline">Đóng</button>
         <button id="btnResAgain" class="btn-primary">Quay tiếp</button>
       </div>
@@ -813,17 +704,17 @@
   </div>
 </div>
 
-<!-- 2. Modal Kết quả Hoạt động nhóm (Random trong nhóm / Khóa mục tiêu) -->
+<!-- 2. Kết quả Hoạt động nhóm (Chấm 2 cột điểm riêng) -->
 <div id="actionModal" class="modal-backdrop hidden">
   <div class="modal-box">
     <div class="winner-center">
-      <div id="actTag" class="winner-tag">🎯 ĐẠI DIỆN NHÓM TRẢ LỜI</div>
+      <div id="actTag" class="winner-tag">Đại diện nhóm</div>
       <div id="actName" class="winner-name"></div>
-      <div id="actSub" style="font-size:15px;font-weight:700;color:var(--muted);margin-top:-10px;margin-bottom:10px;"></div>
+      <div id="actSub" style="font-size:15px;font-weight:700;color:var(--muted);margin-top:-12px;margin-bottom:8px;"></div>
 
       <div class="dual-score-grid">
         <div class="score-card">
-          <div class="score-card-label">Điểm Cá Nhân (Ghi sổ riêng)</div>
+          <div class="score-card-label">Điểm cá nhân</div>
           <div id="actIndScore" class="score-card-big">0</div>
           <div class="score-card-btns">
             <button class="sc-btn minus" onclick="adjustActionScore('ind', -1)">−1</button>
@@ -832,7 +723,7 @@
           </div>
         </div>
         <div class="score-card">
-          <div id="actGroupScoreLabel" class="score-card-label">Điểm Nhóm (Thi đua)</div>
+          <div id="actGroupScoreLabel" class="score-card-label">Điểm nhóm</div>
           <div id="actGrpScore" class="score-card-big">0</div>
           <div class="score-card-btns">
             <button class="sc-btn minus" onclick="adjustActionScore('grp', -1)">−1</button>
@@ -843,19 +734,19 @@
       </div>
 
       <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-        <button id="btnActAbsent" class="btn-outline">Báo vắng & Chọn lại</button>
-        <button id="btnActDone" class="btn-primary">Xong (Gắn khiên 🛡️)</button>
+        <button id="btnActAbsent" class="btn-outline">Vắng & Chọn lại</button>
+        <button id="btnActDone" class="btn-primary">Xong</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- 3. Modal Chỉnh nhanh 1 học sinh trong Bảng điều hành -->
+<!-- 3. Chỉnh nhanh học sinh trên Bảng điều hành -->
 <div id="studentEditModal" class="modal-backdrop hidden">
-  <div class="modal-box" style="width:min(480px,100%);">
+  <div class="modal-box" style="width:min(460px,100%);">
     <div class="modal-head">
       <div>
-        <div id="editStName" class="modal-title">Tên học sinh</div>
+        <div id="editStName" class="modal-title"></div>
         <div id="editStGroup" style="font-size:13px;color:var(--muted);font-weight:600;"></div>
       </div>
       <button class="close-btn" onclick="closeModal('studentEditModal')">×</button>
@@ -881,80 +772,81 @@
     </div>
 
     <div class="field">
-      <label>Chuyển sang nhóm khác:</label>
+      <label>Đổi nhóm:</label>
       <select id="editMoveGroupSelect" class="input-box"></select>
     </div>
 
-    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:16px;">
-      <button id="btnEditToggleAbsent" class="btn-outline">Đánh dấu Vắng mặt</button>
-      <button id="btnEditToggleLeader" class="btn-outline">Đặt làm Nhóm trưởng</button>
-      <button id="btnEditToggleShield" class="btn-outline">Bật/Tắt khiên 🛡️</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:14px;">
+      <button id="btnEditToggleAbsent" class="btn-outline">Báo vắng</button>
+      <button id="btnEditToggleLeader" class="btn-outline">Nhóm trưởng</button>
+      <button id="btnEditToggleShield" class="btn-outline">Khiên 🛡️</button>
     </div>
   </div>
 </div>
 
-<!-- 4. Modal Danh sách & Cài đặt -->
+<!-- 4. Cài đặt & Danh sách lớp -->
 <div id="settingsModal" class="modal-backdrop hidden">
   <div class="modal-box modal-wide">
     <div class="modal-head">
-      <div class="modal-title">Quản lý Lớp & Cài đặt</div>
+      <div class="modal-title">Danh sách & Cài đặt</div>
       <button class="close-btn" onclick="closeModal('settingsModal')">×</button>
     </div>
 
     <div class="tabs-bar">
-      <button class="tab-btn active" data-tab="tabClasses">1. Danh sách lớp & Điểm danh</button>
-      <button class="tab-btn" data-tab="tabFirebase">2. Kết nối Firebase</button>
-      <button class="tab-btn" data-tab="tabBackup">3. Sao lưu & Nhập file</button>
+      <button class="tab-btn active" data-tab="tabClasses">Danh sách lớp & Điểm danh</button>
+      <button class="tab-btn" data-tab="tabGeneral">Âm thanh & Firebase</button>
+      <button class="tab-btn" data-tab="tabBackup">Sao lưu</button>
     </div>
 
-    <!-- Tab 1: Classes -->
     <div id="tabClasses">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
         <select id="setClassSelect" class="class-select" style="flex:1;"></select>
-        <button id="btnNewClass" class="btn-outline">+ Thêm lớp mới</button>
+        <button id="btnNewClass" class="btn-outline">+ Lớp mới</button>
         <button id="btnRenameClass" class="btn-outline">Đổi tên</button>
-        <button id="btnDeleteClass" class="btn-outline" style="color:var(--danger);">Xóa lớp</button>
+        <button id="btnDeleteClass" class="btn-outline" style="color:var(--danger);">Xóa</button>
       </div>
 
       <div class="field">
-        <label>Danh sách học sinh (mỗi dòng 1 tên — có thể dán trực tiếp từ Excel / Google Sheets):</label>
-        <textarea id="studentListText" class="textarea-box" placeholder="Nguyễn Văn An&#10;Trần Thị Bình..."></textarea>
+        <label>Danh sách học sinh (mỗi dòng 1 tên, dán trực tiếp từ Excel):</label>
+        <textarea id="studentListText" class="textarea-box"></textarea>
         <div style="margin-top:8px;display:flex;justify-content:flex-end;">
-          <button id="btnSaveClassList" class="btn-primary">Lưu danh sách lớp</button>
+          <button id="btnSaveClassList" class="btn-primary">Lưu danh sách</button>
         </div>
       </div>
 
       <div class="field">
-        <label>Điểm danh nhanh (bỏ tích học sinh vắng mặt để loại khỏi lượt quay & chia nhóm):</label>
+        <label id="attSummaryLabel">Điểm danh nhanh:</label>
         <div id="attendanceGrid" class="attendance-grid"></div>
       </div>
     </div>
 
-    <!-- Tab 2: Firebase -->
-    <div id="tabFirebase" class="hidden">
-      <p style="font-size:14px;color:var(--muted);margin-bottom:12px;line-height:1.5;">
-        Để dùng ổn định trên GitHub Pages cho 40 máy học sinh, bạn dán <code>firebaseConfig</code> trực tiếp vào biến <strong>USER_FIREBASE_CONFIG</strong> ở đầu thẻ <code>&lt;script&gt;</code> trong file <code>index.html</code>. Ngoài ra, bạn cũng có thể dán nhanh đoạn JSON cấu hình tại đây để lưu tạm trên trình duyệt này:
-      </p>
-      <div class="field">
-        <label>Dán đối tượng firebaseConfig (hoặc JSON):</label>
-        <textarea id="fbConfigTextarea" class="textarea-box" style="min-height:130px;font-family:monospace;" placeholder='{\n  "apiKey": "AIza...",\n  "authDomain": "...",\n  "projectId": "...",\n  "appId": "..."\n}'></textarea>
+    <div id="tabGeneral" class="hidden">
+      <div class="field" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#f8fafc;border-radius:12px;">
+        <span style="font-weight:700;">Âm thanh hiệu ứng</span>
+        <input type="checkbox" id="soundToggleChk" style="width:20px;height:20px;accent-color:var(--accent);" />
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <span id="fbModalStatus" style="font-size:14px;font-weight:700;"></span>
-        <div style="display:flex;gap:8px;">
-          <button id="btnClearFb" class="btn-outline">Xóa cấu hình tạm</button>
-          <button id="btnSaveFb" class="btn-primary">Kết nối ngay</button>
+
+      <div class="field" style="padding:12px 14px;background:#f8fafc;border-radius:12px;">
+        <div style="font-size:14px;font-weight:700;margin-bottom:4px;">Trạng thái Firebase</div>
+        <div id="fbModalStatus" style="font-size:14px;font-weight:700;color:var(--muted);">Chưa kết nối</div>
+      </div>
+
+      <div class="field">
+        <label>Cấu hình Firebase tạm trên trình duyệt (khuyên dán thẳng vào file index.html):</label>
+        <textarea id="fbConfigTextarea" class="textarea-box" style="min-height:110px;font-family:monospace;"></textarea>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+          <button id="btnClearFb" class="btn-outline">Xóa tạm</button>
+          <button id="btnSaveFb" class="btn-primary">Lưu cấu hình</button>
         </div>
       </div>
     </div>
 
-    <!-- Tab 3: Backup -->
     <div id="tabBackup" class="hidden">
-      <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">Xuất toàn bộ danh sách các lớp ra file <code>.json</code> để chuyển sang máy tính phòng học khác.</p>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">Xuất toàn bộ danh sách lớp ra file <code>.json</code> để mở trên máy tính phòng học khác.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button id="btnExportJson" class="btn-primary">Tải file sao lưu (.json)</button>
         <label class="btn-outline" style="cursor:pointer;">
-          Nhập từ file (.json)
+          Nhập file (.json)
           <input id="importJsonInput" type="file" accept=".json" class="hidden" />
         </label>
       </div>
@@ -962,11 +854,11 @@
   </div>
 </div>
 
-<!-- 5. Modal Xuất Bảng Điểm -->
+<!-- 5. Xuất Bảng Điểm -->
 <div id="exportModal" class="modal-backdrop hidden">
   <div class="modal-box modal-wide">
     <div class="modal-head">
-      <div class="modal-title">Bảng tổng hợp điểm tiết học</div>
+      <div class="modal-title">Bảng điểm tiết học</div>
       <button class="close-btn" onclick="closeModal('exportModal')">×</button>
     </div>
     <div style="max-height:55vh;overflow-y:auto;border:1px solid var(--border);border-radius:12px;margin-bottom:16px;">
@@ -985,18 +877,18 @@
       </table>
     </div>
     <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
-      <button id="btnCopyExcel" class="btn-outline">📋 Sao chép (Dán vào Excel)</button>
-      <button id="btnDownloadCsv" class="btn-primary">⬇️ Tải file .CSV (Excel)</button>
+      <button id="btnCopyExcel" class="btn-outline">📋 Sao chép dán Excel</button>
+      <button id="btnDownloadCsv" class="btn-primary">⬇️ Tải file .CSV</button>
     </div>
   </div>
 </div>
 
 <script>
 /* =========================================================================
-   🔥 DÁN FIREBASE CONFIG CỦA BẠN VÀO ĐÂY (Chỉ cần dán 1 lần trước khi up lên GitHub Pages)
+   🔥 DÁN FIREBASE CONFIG CỦA BẠN VÀO ĐÂY
    ========================================================================= */
 const USER_FIREBASE_CONFIG = {
- apiKey: "AIzaSyCn8gp53nrrRlsSrYmQJPGykO8vfjfe44Q",
+  apiKey: "AIzaSyCn8gp53nrrRlsSrYmQJPGykO8vfjfe44Q",
   authDomain: "random-class.firebaseapp.com",
   projectId: "random-class",
   storageBucket: "random-class.firebasestorage.app",
@@ -1005,18 +897,9 @@ const USER_FIREBASE_CONFIG = {
 };
 /* ========================================================================= */
 
-const STORAGE_KEY = "lop_hoc_random_v2";
+const STORAGE_KEY = "lop_hoc_random_v3";
 const FB_STORAGE_KEY = "lop_hoc_fb_config_v2";
 const LOCAL_ROOM_PREFIX = "lop_hoc_local_room_";
-
-const PRIVILEGE_CARDS = [
-  { title: "+1 Điểm thưởng cá nhân", desc: "Cộng ngay 1 điểm nếu hoàn thành câu hỏi này." },
-  { title: "Gọi 1 đồng đội trợ giúp", desc: "Được chọn 1 bạn bất kỳ trong lớp đứng lên hỗ trợ." },
-  { title: "Quyền đổi câu hỏi", desc: "Được bỏ qua câu hiện tại để bốc 1 câu hỏi khác." },
-  { title: "Nhân đôi điểm lượt này", desc: "Trả lời chính xác sẽ nhận x2 điểm thưởng!" },
-  { title: "Nhường lượt chiến thuật", desc: "Được chỉ định 1 bạn ngồi cạnh trả lời thay (nếu giáo viên đồng ý)." },
-  { title: "Gợi ý 50/50 từ Giáo viên", desc: "Nhận ngay 1 gợi ý quan trọng trước khi trả lời." }
-];
 
 const DEFAULT_CLASSES = [
   {
@@ -1048,21 +931,20 @@ const DEFAULT_CLASSES = [
   }
 ];
 
-/* ----------------- STATE ----------------- */
 let state = {
   classes: [],
   currentClassId: "",
-  absentMap: {},      // { classId: { name: true } }
-  calledMap: {},      // { classId: [name, ...] }
+  absentMap: {},
+  calledMap: {},
   soundOn: true,
-  activeTab: "pick",  // "pick" | "group"
-  pickMode: "grid",   // "grid" | "reel"
-  pickQty: 1,         // 1 | 2
-  groupSetupMode: "random", // "random" | "live"
-  groupStage: 1,      // 1 (Setup) | 2 (Board)
-  groups: [],         // [{ id, name, score, leader, members: [] }]
-  indScores: {},      // { studentName: number }
-  shields: {},        // { studentName: true }
+  activeTab: "pick",
+  pickMode: "grid",
+  pickQty: 1,
+  groupSetupMode: "random",
+  groupStage: 1,
+  groups: [],
+  indScores: {},
+  shields: {},
   swapSelection: null,
   privMode: { active: false, chooserGroupId: null },
   liveRoom: { active: false, pin: null, unsub: null, maxPerGroup: 10, isFirebase: false }
@@ -1071,26 +953,14 @@ let state = {
 let isSpinning = false;
 let skipRequested = false;
 let lastPickWinners = [];
-let activeActionCtx = null; // { name, groupId, source: 'random'|'priv' }
+let activeActionCtx = null;
 let editingStudentCtx = null;
-let timerSec = 300;
-let timerInterval = null;
-
-/* Firebase handles */
 let db = null;
 let fbConnected = false;
 let localSyncChannel = null;
+let stPortal = { pin: null, roomData: null, selectedName: null, unsub: null, isFirebase: false };
 
-/* Student Portal state */
-let stPortal = {
-  pin: null,
-  roomData: null,
-  selectedName: null,
-  unsub: null,
-  isFirebase: false
-};
-
-/* ----------------- AUDIO (Web Audio API) ----------------- */
+/* ----------------- AUDIO ----------------- */
 let audioCtx = null;
 function ensureAudio() {
   if (!state.soundOn) return null;
@@ -1115,24 +985,19 @@ function playTone(freq, dur, type = "sine", vol = 0.16, delay = 0) {
   osc.connect(gain); gain.connect(ctx.destination);
   osc.start(now); osc.stop(now + dur + 0.02);
 }
-function playTick() { playTone(620, 0.045, "triangle", 0.12); }
-function playElimWave() { playTone(280, 0.12, "sawtooth", 0.08); }
-function playHeartbeat(intensity = 1) {
-  const v = Math.min(0.42, 0.22 + intensity * 0.16);
+const playTick = () => playTone(620, 0.045, "triangle", 0.12);
+const playElimWave = () => playTone(280, 0.12, "sawtooth", 0.08);
+const playHeartbeat = (p = 1) => {
+  const v = Math.min(0.42, 0.22 + p * 0.16);
   playTone(72, 0.14, "sine", v, 0);
   playTone(58, 0.16, "sine", v * 0.85, 0.15);
-}
-function playWin() {
-  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.28, "triangle", 0.18, i * 0.08));
-}
-function playLockOn() {
+};
+const playWin = () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.28, "triangle", 0.18, i * 0.08));
+const playLockOn = () => {
   playTone(880, 0.08, "square", 0.1, 0);
   playTone(1174, 0.09, "square", 0.12, 0.1);
   playTone(1568, 0.24, "triangle", 0.18, 0.2);
-}
-function playAlarm() {
-  for (let i = 0; i < 4; i++) playTone(880, 0.18, "sine", 0.22, i * 0.26);
-}
+};
 
 /* ----------------- CONFETTI ----------------- */
 function fireConfetti() {
@@ -1141,7 +1006,7 @@ function fireConfetti() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
   const colors = ["#2563eb", "#0d9488", "#f59e0b", "#ef4444", "#8b5cf6", "#10b981"];
-  const parts = Array.from({ length: 95 }, () => ({
+  const parts = Array.from({ length: 85 }, () => ({
     x: canvas.width * (0.25 + Math.random() * 0.5),
     y: canvas.height * 0.35,
     vx: (Math.random() - 0.5) * 14,
@@ -1152,13 +1017,13 @@ function fireConfetti() {
     vr: (Math.random() - 0.5) * 14,
     life: 1
   }));
-  function frame() {
+  (function frame() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     let alive = false;
     for (const p of parts) {
       if (p.life <= 0) continue;
       alive = true;
-      p.x += p.vx; p.y += p.vy; p.vy += 0.36; p.rot += p.vr; p.life -= 0.014;
+      p.x += p.vx; p.y += p.vy; p.vy += 0.36; p.rot += p.vr; p.life -= 0.015;
       ctx.save();
       ctx.globalAlpha = Math.max(0, p.life);
       ctx.translate(p.x, p.y);
@@ -1169,16 +1034,13 @@ function fireConfetti() {
     }
     if (alive) requestAnimationFrame(frame);
     else ctx.clearRect(0, 0, canvas.width, canvas.height);
-  }
-  requestAnimationFrame(frame);
+  })();
 }
 
-/* ----------------- UTILITIES ----------------- */
+/* ----------------- HELPERS ----------------- */
 const $ = (id) => document.getElementById(id);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-function esc(str) {
-  return String(str).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-}
+const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 function shuffle(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -1187,31 +1049,23 @@ function shuffle(arr) {
   }
   return a;
 }
-function openModal(id) { $(id).classList.remove("hidden"); }
-function closeModal(id) { $(id).classList.add("hidden"); }
+const openModal = (id) => $(id).classList.remove("hidden");
+const closeModal = (id) => $(id).classList.add("hidden");
 
-function getCurrentClass() {
-  return state.classes.find((c) => c.id === state.currentClassId) || state.classes[0];
-}
-function isAbsent(name) {
-  const cls = getCurrentClass();
-  return !!(state.absentMap[cls.id] && state.absentMap[cls.id][name]);
-}
+const getCurrentClass = () => state.classes.find((c) => c.id === state.currentClassId) || state.classes[0];
+const isAbsent = (name) => !!(state.absentMap[getCurrentClass().id]?.[name]);
 function setAbsent(name, val) {
-  const cls = getCurrentClass();
-  if (!state.absentMap[cls.id]) state.absentMap[cls.id] = {};
-  if (val) state.absentMap[cls.id][name] = true;
-  else delete state.absentMap[cls.id][name];
+  const id = getCurrentClass().id;
+  if (!state.absentMap[id]) state.absentMap[id] = {};
+  if (val) state.absentMap[id][name] = true;
+  else delete state.absentMap[id][name];
   saveState();
 }
-function getPresentStudents() {
-  const cls = getCurrentClass();
-  return cls ? cls.students.filter((s) => !isAbsent(s)) : [];
-}
+const getPresentStudents = () => getCurrentClass().students.filter((s) => !isAbsent(s));
 function getCalledList() {
-  const cls = getCurrentClass();
-  if (!state.calledMap[cls.id]) state.calledMap[cls.id] = [];
-  return state.calledMap[cls.id];
+  const id = getCurrentClass().id;
+  if (!state.calledMap[id]) state.calledMap[id] = [];
+  return state.calledMap[id];
 }
 
 function saveState() {
@@ -1227,30 +1081,23 @@ function saveState() {
 }
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("lop_hoc_random_v2");
     if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed.classes) && parsed.classes.length) state.classes = parsed.classes;
-      if (parsed.currentClassId) state.currentClassId = parsed.currentClassId;
-      if (parsed.absentMap) state.absentMap = parsed.absentMap;
-      if (parsed.calledMap) state.calledMap = parsed.calledMap;
-      if (typeof parsed.soundOn === "boolean") state.soundOn = parsed.soundOn;
+      const p = JSON.parse(raw);
+      if (Array.isArray(p.classes) && p.classes.length) state.classes = p.classes;
+      if (p.currentClassId) state.currentClassId = p.currentClassId;
+      if (p.absentMap) state.absentMap = p.absentMap;
+      if (p.calledMap) state.calledMap = p.calledMap;
+      if (typeof p.soundOn === "boolean") state.soundOn = p.soundOn;
     }
   } catch (e) {}
-  if (!state.classes.length) {
-    state.classes = JSON.parse(JSON.stringify(DEFAULT_CLASSES));
-    state.currentClassId = state.classes[0].id;
-  }
-  if (!state.classes.some((c) => c.id === state.currentClassId)) {
-    state.currentClassId = state.classes[0].id;
-  }
+  if (!state.classes.length) state.classes = JSON.parse(JSON.stringify(DEFAULT_CLASSES));
+  if (!state.classes.some((c) => c.id === state.currentClassId)) state.currentClassId = state.classes[0].id;
 }
 
-/* ----------------- FIREBASE INIT ----------------- */
+/* ----------------- FIREBASE ----------------- */
 function getEffectiveFbConfig() {
-  if (USER_FIREBASE_CONFIG && USER_FIREBASE_CONFIG.apiKey && USER_FIREBASE_CONFIG.projectId) {
-    return USER_FIREBASE_CONFIG;
-  }
+  if (USER_FIREBASE_CONFIG?.apiKey && USER_FIREBASE_CONFIG?.projectId) return USER_FIREBASE_CONFIG;
   try {
     const saved = localStorage.getItem(FB_STORAGE_KEY);
     if (saved) {
@@ -1263,28 +1110,20 @@ function getEffectiveFbConfig() {
 
 function initFirebase() {
   const cfg = getEffectiveFbConfig();
-  const badge = $("fbStatusBadge");
-  const modalSt = $("fbModalStatus");
+  const st = $("fbModalStatus");
   if (!cfg) {
-    fbConnected = false;
-    db = null;
-    badge.textContent = "Chế độ cục bộ";
-    badge.className = "badge badge-muted";
-    if (modalSt) { modalSt.textContent = "Chưa có firebaseConfig (vẫn chạy thử được trên cùng trình duyệt)"; modalSt.style.color = "#64748b"; }
+    fbConnected = false; db = null;
+    if (st) { st.textContent = "Chưa dán firebaseConfig (chỉ chạy cục bộ)"; st.style.color = "#64748b"; }
     return;
   }
   try {
     if (!firebase.apps.length) firebase.initializeApp(cfg);
     db = firebase.firestore();
     fbConnected = true;
-    badge.textContent = "Firebase đã sẵn sàng";
-    badge.className = "badge badge-teal";
-    if (modalSt) { modalSt.textContent = "Đã kết nối dự án: " + cfg.projectId; modalSt.style.color = "#0d9488"; }
+    if (st) { st.textContent = "✅ Đã kết nối dự án: " + cfg.projectId; st.style.color = "#0d9488"; }
   } catch (err) {
     fbConnected = false;
-    badge.textContent = "Lỗi Firebase";
-    badge.className = "badge badge-amber";
-    if (modalSt) { modalSt.textContent = "Lỗi cấu hình: " + err.message; modalSt.style.color = "#dc2626"; }
+    if (st) { st.textContent = "Lỗi Firebase: " + err.message; st.style.color = "#dc2626"; }
   }
 }
 
@@ -1298,20 +1137,14 @@ function parseLooseConfig(text) {
   return JSON.parse(cleaned);
 }
 
-/* ----------------- RENDER TOP & TAB 1 (PICKER) ----------------- */
+/* ----------------- RENDER TOP & TAB 1 ----------------- */
 function renderClassSelectors() {
-  const sel = $("classSelect");
-  const setSel = $("setClassSelect");
   const html = state.classes.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
-  sel.innerHTML = html;
-  sel.value = state.currentClassId;
-  setSel.innerHTML = html;
-  setSel.value = state.currentClassId;
-
-  const cls = getCurrentClass();
-  const presentCount = getPresentStudents().length;
-  $("classCountBadge").textContent = `${presentCount}/${cls.students.length} có mặt`;
-  $("btnSound").textContent = state.soundOn ? "🔊" : "🔇";
+  $("classSelect").innerHTML = html;
+  $("classSelect").value = state.currentClassId;
+  $("setClassSelect").innerHTML = html;
+  $("setClassSelect").value = state.currentClassId;
+  $("soundToggleChk").checked = state.soundOn;
 }
 
 function renderPickStage() {
@@ -1319,28 +1152,18 @@ function renderPickStage() {
   const called = getCalledList();
   const noRep = $("noRepeatToggle").checked;
 
-  // Grid cards
-  const grid = $("gridArena");
-  grid.innerHTML = present.map((name, idx) => {
+  $("gridArena").innerHTML = present.map((name) => {
     const isCalled = noRep && called.includes(name);
-    return `<div class="st-card ${isCalled ? "called" : ""}" data-idx="${idx}" data-name="${esc(name)}">${esc(name)}</div>`;
+    return `<div class="st-card ${isCalled ? "called" : ""}" data-name="${esc(name)}">${esc(name)}</div>`;
   }).join("");
 
-  // Reel idle view
   const eligible = noRep ? present.filter((n) => !called.includes(n)) : present;
-  const displayList = eligible.length ? eligible : present;
+  const list = eligible.length ? eligible : present;
   const track = $("reelTrack");
   track.style.transition = "none";
   track.style.transform = "translateY(0px)";
-  const sample = [];
-  for (let i = 0; i < 6; i++) sample.push(displayList[i % Math.max(1, displayList.length)] || "Chưa có học sinh");
+  const sample = Array.from({ length: 6 }, (_, i) => list[i % Math.max(1, list.length)] || "Chưa có học sinh");
   track.innerHTML = sample.map((n, i) => `<div class="reel-item ${i === 2 ? "active-center" : ""}">${esc(n)}</div>`).join("");
-
-  // History chips
-  const chips = $("historyChips");
-  chips.innerHTML = called.length
-    ? called.map((n) => `<span class="chip">${esc(n)}</span>`).join("")
-    : `<span style="color:var(--muted);">Chưa gọi bạn nào</span>`;
 }
 
 async function runSpin() {
@@ -1352,7 +1175,7 @@ async function runSpin() {
 
   if (pool.length < state.pickQty) {
     if (present.length >= state.pickQty && noRep) {
-      if (confirm("Đã gọi hết học sinh trong lớp! Đặt lại danh sách lượt gọi để quay tiếp?")) {
+      if (confirm("Đã gọi hết cả lớp! Làm mới lượt gọi để quay tiếp?")) {
         state.calledMap[getCurrentClass().id] = [];
         saveState();
         renderPickStage();
@@ -1372,18 +1195,12 @@ async function runSpin() {
   const winners = shuffle(pool).slice(0, state.pickQty);
   lastPickWinners = winners;
 
-  if (state.pickMode === "grid") {
-    await animateEliminationGrid(winners, pool);
-  } else {
-    await animateSlotReel(winners, pool);
-  }
+  if (state.pickMode === "grid") await animateEliminationGrid(winners, pool);
+  else await animateSlotReel(winners, pool);
 
-  // Record history
   const clsId = getCurrentClass().id;
   if (!state.calledMap[clsId]) state.calledMap[clsId] = [];
-  winners.forEach((w) => {
-    if (!state.calledMap[clsId].includes(w)) state.calledMap[clsId].push(w);
-  });
+  winners.forEach((w) => { if (!state.calledMap[clsId].includes(w)) state.calledMap[clsId].push(w); });
   saveState();
 
   playWin();
@@ -1402,23 +1219,17 @@ async function animateEliminationGrid(winners, pool) {
   cards.forEach((el) => {
     el.classList.remove("eliminated", "spotlight", "finalist", "winner-lock");
     cardByName[el.dataset.name] = el;
-  });
-
-  // Dim non-pool cards immediately
-  cards.forEach((el) => {
     if (!pool.includes(el.dataset.name)) el.classList.add("eliminated");
   });
 
   let alive = [...pool];
   const targetFinalists = Math.min(alive.length, Math.max(4, winners.length + 3));
 
-  // Wave eliminations
   while (alive.length > targetFinalists && !skipRequested) {
     const candidates = alive.filter((n) => !winners.includes(n));
     const dropCount = Math.max(1, Math.ceil((alive.length - targetFinalists) * 0.45));
     const toDrop = shuffle(candidates).slice(0, Math.min(dropCount, candidates.length));
 
-    // Quick flash scan
     for (let f = 0; f < 4 && !skipRequested; f++) {
       const pick = alive[Math.floor(Math.random() * alive.length)];
       cardByName[pick]?.classList.add("spotlight");
@@ -1429,20 +1240,17 @@ async function animateEliminationGrid(winners, pool) {
     toDrop.forEach((n) => cardByName[n]?.classList.add("eliminated"));
     playElimWave();
     alive = alive.filter((n) => !toDrop.includes(n));
-    await sleep(340);
+    await sleep(330);
   }
 
-  // Highlight finalists
   alive.forEach((n) => cardByName[n]?.classList.add("finalist"));
 
-  // Dramatic random-jump finale with heartbeat + fake-outs
   if (!skipRequested && alive.length > winners.length) {
     const totalJumps = 16;
     let lastPicked = "";
     for (let step = 0; step < totalJumps && !skipRequested; step++) {
       let choices = alive.filter((n) => n !== lastPicked);
       if (!choices.length) choices = alive;
-      // Fake-out near the end on a non-winner
       let nextName;
       if (step === totalJumps - 2) {
         const decoys = choices.filter((n) => !winners.includes(n));
@@ -1456,173 +1264,121 @@ async function animateEliminationGrid(winners, pool) {
       alive.forEach((n) => cardByName[n]?.classList.remove("spotlight"));
       cardByName[nextName]?.classList.add("spotlight");
 
-      const progress = step / totalJumps;
-      if (step % 2 === 0 || progress > 0.65) playHeartbeat(progress);
+      const p = step / totalJumps;
+      if (step % 2 === 0 || p > 0.65) playHeartbeat(p);
       else playTick();
 
-      // Progressive suspense delay + tense pause on fake-out
-      let delay = 110 + Math.pow(progress, 2.2) * 420;
+      let delay = 110 + Math.pow(p, 2.2) * 420;
       if (step === totalJumps - 2) delay = 620;
       await sleep(delay);
     }
   }
 
-  // Lock winners
   cards.forEach((el) => {
     el.classList.remove("spotlight", "finalist");
     if (winners.includes(el.dataset.name)) el.classList.add("winner-lock");
     else el.classList.add("eliminated");
   });
-  await sleep(skipRequested ? 100 : 420);
+  await sleep(skipRequested ? 100 : 400);
 }
 
 async function animateSlotReel(winners, pool) {
   const track = $("reelTrack");
   const itemH = 68;
   const winnerLabel = winners.length === 2 ? `${winners[0]}  •  ${winners[1]}` : winners[0];
-
-  // Build long list of 46 items with winner at index 42
-  const items = [];
-  for (let i = 0; i < 46; i++) {
-    if (i === 42) items.push(winnerLabel);
-    else if (winners.length === 2) {
-      const a = pool[Math.floor(Math.random() * pool.length)];
-      const b = pool[Math.floor(Math.random() * pool.length)];
-      items.push(`${a}  •  ${b}`);
-    } else {
-      items.push(pool[Math.floor(Math.random() * pool.length)]);
+  const items = Array.from({ length: 46 }, (_, i) => {
+    if (i === 42) return winnerLabel;
+    if (winners.length === 2) {
+      return `${pool[Math.floor(Math.random() * pool.length)]}  •  ${pool[Math.floor(Math.random() * pool.length)]}`;
     }
-  }
+    return pool[Math.floor(Math.random() * pool.length)];
+  });
   track.innerHTML = items.map((txt, idx) => `<div class="reel-item" data-ri="${idx}">${esc(txt)}</div>`).join("");
   track.style.transition = "none";
   track.style.transform = "translateY(0px)";
-  track.offsetHeight; // force reflow
+  track.offsetHeight;
 
-  // Center of viewport (340px / 2 - 68px / 2 = 136px -> index 2 is centered when Y=0)
   const targetY = -((42 - 2) * itemH);
-
   if (skipRequested) {
     track.style.transform = `translateY(${targetY}px)`;
   } else {
-    // 4-stage suspense via requestAnimationFrame
-    const duration = 4300;
+    const duration = 4200;
     const start = performance.now();
-    let lastTickIndex = 0;
-
+    let lastIdx = 0;
     await new Promise((resolve) => {
-      function anim(now) {
-        if (skipRequested) {
-          track.style.transform = `translateY(${targetY}px)`;
-          resolve();
-          return;
-        }
+      (function anim(now) {
+        if (skipRequested) { track.style.transform = `translateY(${targetY}px)`; resolve(); return; }
         const t = Math.min(1, (now - start) / duration);
-        // Custom ease-out with slight suspenseful crawl at end
-        const eased = 1 - Math.pow(1 - t, 3.6);
-        const curY = targetY * eased;
+        const curY = targetY * (1 - Math.pow(1 - t, 3.6));
         track.style.transform = `translateY(${curY}px)`;
-
-        const curIdx = Math.floor(Math.abs(curY) / itemH);
-        if (curIdx !== lastTickIndex) {
-          lastTickIndex = curIdx;
-          if (t > 0.72) playHeartbeat(t);
-          else playTick();
+        const idx = Math.floor(Math.abs(curY) / itemH);
+        if (idx !== lastIdx) {
+          lastIdx = idx;
+          if (t > 0.72) playHeartbeat(t); else playTick();
         }
-        if (t < 1) requestAnimationFrame(anim);
-        else resolve();
-      }
-      requestAnimationFrame(anim);
+        if (t < 1) requestAnimationFrame(anim); else resolve();
+      })(performance.now());
     });
   }
-
-  const winEl = track.querySelector('[data-ri="42"]');
-  if (winEl) winEl.classList.add("active-center");
-  await sleep(skipRequested ? 80 : 350);
+  track.querySelector('[data-ri="42"]')?.classList.add("active-center");
+  await sleep(skipRequested ? 80 : 320);
 }
 
 function showPickResultModal(winners) {
   const tag = $("resTag");
   const nameEl = $("resName");
-
   if (winners.length === 2) {
     let pMode = $("pairTypeSelect").value;
     if (pMode === "random") pMode = Math.random() < 0.5 ? "coop" : "versus";
     if (pMode === "coop") {
-      tag.textContent = "🤝 CẶP ĐÔI CỘNG TÁC";
-      tag.style.background = "var(--teal-soft)";
-      tag.style.color = "var(--teal)";
+      tag.textContent = "🤝 CẶP CỘNG TÁC";
+      tag.style.background = "var(--teal-soft)"; tag.style.color = "var(--teal)";
       nameEl.innerHTML = `${esc(winners[0])} <span class="pair-vs pair-coop">&amp;</span> ${esc(winners[1])}`;
     } else {
-      tag.textContent = "⚔️ CẶP ĐÔI ĐỐI KHÁNG";
-      tag.style.background = "var(--danger-soft)";
-      tag.style.color = "var(--danger)";
+      tag.textContent = "⚔️ CẶP ĐỐI KHÁNG";
+      tag.style.background = "var(--danger-soft)"; tag.style.color = "var(--danger)";
       nameEl.innerHTML = `${esc(winners[0])} <span class="pair-vs pair-versus">VS</span> ${esc(winners[1])}`;
     }
   } else {
-    tag.textContent = "✨ HỌC SINH ĐƯỢC CHỌN";
-    tag.style.background = "var(--accent-soft)";
-    tag.style.color = "var(--accent)";
+    tag.textContent = "Học sinh được chọn";
+    tag.style.background = "var(--accent-soft)"; tag.style.color = "var(--accent)";
     nameEl.textContent = winners[0];
-  }
-
-  // Random Privilege Card
-  const privScene = $("privCardScene");
-  privScene.classList.remove("flipped");
-  if ($("privToggle").checked) {
-    const card = PRIVILEGE_CARDS[Math.floor(Math.random() * PRIVILEGE_CARDS.length)];
-    $("privCardTitle").textContent = card.title;
-    $("privCardDesc").textContent = card.desc;
-    privScene.classList.remove("hidden");
-  } else {
-    privScene.classList.add("hidden");
   }
   openModal("resultModal");
 }
 
-/* ----------------- TAB 2: GROUP SETUP & LIVE FIREBASE ----------------- */
+/* ----------------- TAB 2: GROUP SETUP & LIVE ----------------- */
 function setGroupSetupMode(mode) {
   state.groupSetupMode = mode;
   $("gModeRandomBtn").classList.toggle("active", mode === "random");
   $("gModeLiveBtn").classList.toggle("active", mode === "live");
   $("btnRandomGroups").classList.toggle("hidden", mode !== "random");
   $("btnOpenLiveRoom").classList.toggle("hidden", mode !== "live" || state.liveRoom.active);
-  $("btnCloseLiveRoom").classList.toggle("hidden", mode !== "live" || !state.liveRoom.active);
 }
 
 function initEmptyGroups(count) {
   state.groups = Array.from({ length: count }, (_, i) => ({
-    id: `g${i + 1}`,
-    name: `Nhóm ${i + 1}`,
-    score: 0,
-    leader: "",
-    members: []
+    id: `g${i + 1}`, name: `Nhóm ${i + 1}`, score: 0, leader: "", members: []
   }));
 }
 
 async function generateRandomGroups() {
   const count = Math.max(2, Math.min(12, parseInt($("groupCountInput").value, 10) || 4));
   const present = getPresentStudents();
-  if (present.length < count) {
-    alert("Số học sinh có mặt ít hơn số nhóm!");
-    return;
-  }
+  if (present.length < count) { alert("Số học sinh có mặt ít hơn số nhóm!"); return; }
 
-  // Brief shuffle visual
   $("btnRandomGroups").disabled = true;
   for (let i = 0; i < 6; i++) {
     initEmptyGroups(count);
     shuffle(present).forEach((s, idx) => state.groups[idx % count].members.push(s));
     renderGroupPreview();
     playTick();
-    await sleep(90);
+    await sleep(85);
   }
   $("btnRandomGroups").disabled = false;
-
-  if ($("autoLeaderChk").checked) {
-    state.groups.forEach((g) => {
-      g.leader = g.members.length ? g.members[Math.floor(Math.random() * g.members.length)] : "";
-    });
-  }
+  state.groups.forEach((g) => {
+    g.leader = g.members.length ? g.members[Math.floor(Math.random() * g.members.length)] : "";
+  });
   playWin();
   $("btnStartSession").classList.remove("hidden");
   renderGroupPreview();
@@ -1630,43 +1386,33 @@ async function generateRandomGroups() {
 
 function renderGroupPreview() {
   const grid = $("groupPreviewGrid");
-  const info = $("groupPreviewInfo");
-
   if (!state.groups.length) {
-    info.textContent = "Chọn chế độ 'Random ngẫu nhiên' hoặc 'Học sinh tự chọn (Live)' rồi bấm bắt đầu.";
-    grid.innerHTML = "";
+    grid.innerHTML = `<div class="panel" style="grid-column:1/-1;padding:48px 20px;text-align:center;color:var(--muted);font-size:15px;">Chọn <strong>Random</strong> hoặc <strong>HS tự chọn</strong> rồi bấm nút bên trên để bắt đầu chia nhóm.</div>`;
     return;
   }
-
-  const totalAssigned = state.groups.reduce((sum, g) => sum + g.members.length, 0);
-  const maxPer = state.liveRoom.active ? state.liveRoom.maxPerGroup : Math.ceil(totalAssigned / state.groups.length);
-  info.textContent = state.liveRoom.active
-    ? `Đang mở phòng tự chọn • Bấm vào tên học sinh ở danh sách chờ để xếp tay, hoặc bấm ✕ để nhả lại tên bị bấm nhầm.`
-    : `${state.groups.length} nhóm • ${totalAssigned} học sinh • Bấm lần lượt 2 học sinh ở 2 nhóm bất kỳ để hoán đổi chỗ trước khi vào tiết.`;
-
+  const maxPer = state.liveRoom.active ? state.liveRoom.maxPerGroup : null;
   grid.innerHTML = state.groups.map((g) => {
-    const countLabel = state.liveRoom.active ? `${g.members.length}/${maxPer} HS` : `${g.members.length} HS`;
+    const countLabel = maxPer ? `${g.members.length}/${maxPer}` : `${g.members.length} HS`;
     const rows = g.members.length
       ? g.members.map((m) => {
-          const isLead = g.leader === m;
-          const isSwap = state.swapSelection && state.swapSelection.groupId === g.id && state.swapSelection.name === m;
+          const isSwap = state.swapSelection?.groupId === g.id && state.swapSelection?.name === m;
           return `
-            <div class="member-row ${isSwap ? "swap-selected" : ""}" onclick="handlePreviewMemberClick('${g.id}', '${esc(m)}')">
+            <div class="member-row ${isSwap ? "swap-selected" : ""}" data-gid="${g.id}" data-name="${esc(m)}">
               <div class="member-left">
                 <span class="member-name">${esc(m)}</span>
-                ${isLead ? `<span class="leader-tag">Trưởng nhóm</span>` : ""}
+                ${g.leader === m ? `<span class="leader-dot" title="Nhóm trưởng">⭐</span>` : ""}
               </div>
-              ${state.liveRoom.active ? `<button class="kick-btn" onclick="event.stopPropagation(); kickLiveStudent('${esc(m)}')" title="Đẩy khỏi nhóm">✕</button>` : ""}
+              ${state.liveRoom.active ? `<button class="kick-btn" data-kick="${esc(m)}" title="Đẩy ra">✕</button>` : ""}
             </div>
           `;
         }).join("")
-      : `<div style="padding:18px;text-align:center;color:var(--muted);font-size:14px;">Chưa có thành viên</div>`;
+      : `<div style="padding:18px;text-align:center;color:var(--muted);font-size:14px;">Trống</div>`;
 
     return `
       <div class="group-col">
         <div class="group-header">
           <span class="group-title">${esc(g.name)}</span>
-          <span class="badge">${countLabel}</span>
+          <span class="count-tag">${countLabel}</span>
         </div>
         <div class="member-list">${rows}</div>
       </div>
@@ -1674,8 +1420,8 @@ function renderGroupPreview() {
   }).join("");
 }
 
-function handlePreviewMemberClick(groupId, name) {
-  if (state.liveRoom.active) return; // In live room use kick/assign
+function handlePreviewSwap(groupId, name) {
+  if (state.liveRoom.active) return;
   if (!state.swapSelection) {
     state.swapSelection = { groupId, name };
     renderGroupPreview();
@@ -1683,42 +1429,33 @@ function handlePreviewMemberClick(groupId, name) {
   }
   const prev = state.swapSelection;
   state.swapSelection = null;
-  if (prev.groupId === groupId && prev.name === name) {
-    renderGroupPreview();
-    return;
-  }
+  if (prev.groupId === groupId && prev.name === name) { renderGroupPreview(); return; }
   const g1 = state.groups.find((g) => g.id === prev.groupId);
   const g2 = state.groups.find((g) => g.id === groupId);
-  if (!g1 || !g2) return;
-  const i1 = g1.members.indexOf(prev.name);
-  const i2 = g2.members.indexOf(name);
-  if (i1 > -1 && i2 > -1) {
-    g1.members[i1] = name;
-    g2.members[i2] = prev.name;
-    if (g1.leader === prev.name) g1.leader = name;
-    if (g2.leader === name) g2.leader = prev.name;
-    playTick();
+  if (g1 && g2) {
+    const i1 = g1.members.indexOf(prev.name);
+    const i2 = g2.members.indexOf(name);
+    if (i1 > -1 && i2 > -1) {
+      g1.members[i1] = name; g2.members[i2] = prev.name;
+      if (g1.leader === prev.name) g1.leader = name;
+      if (g2.leader === name) g2.leader = prev.name;
+      playTick();
+    }
   }
   renderGroupPreview();
 }
 
-/* --- LIVE ROOM (FIREBASE + LOCAL FALLBACK) --- */
+/* --- LIVE ROOM --- */
 async function openLiveRoom() {
   const cls = getCurrentClass();
   const groupCount = Math.max(2, Math.min(12, parseInt($("groupCountInput").value, 10) || 4));
-  const maxPerGroup = Math.max(2, Math.min(30, parseInt($("maxPerGroupInput").value, 10) || 10));
+  const maxPerGroup = Math.max(2, Math.ceil(cls.students.length / groupCount));
   const pin = String(Math.floor(1000 + Math.random() * 9000));
 
   initEmptyGroups(groupCount);
   const roomDoc = {
-    pin,
-    className: cls.name,
-    students: cls.students,
-    groupCount,
-    maxPerGroup,
-    status: "open",
-    assignments: {}, // { studentName: groupIndex (0..n-1) }
-    updatedAt: Date.now()
+    pin, className: cls.name, students: cls.students,
+    groupCount, maxPerGroup, status: "open", assignments: {}, updatedAt: Date.now()
   };
 
   state.liveRoom = { active: true, pin, unsub: null, maxPerGroup, isFirebase: fbConnected };
@@ -1729,14 +1466,12 @@ async function openLiveRoom() {
       state.liveRoom.unsub = db.collection("rooms").doc(pin).onSnapshot((snap) => {
         if (snap.exists) applyLiveRoomSnapshot(snap.data());
       });
-      $("liveModeHint").textContent = "✅ Đang đồng bộ thời gian thực qua Firebase Firestore";
     } catch (err) {
-      alert("Không thể mở phòng trên Firebase (" + err.message + "). Kiểm tra lại Rules Firestore!");
+      alert("Lỗi mở phòng Firebase: " + err.message);
       state.liveRoom.active = false;
       return;
     }
   } else {
-    // Local fallback across tabs on same browser so teacher can preview immediately
     localStorage.setItem(LOCAL_ROOM_PREFIX + pin, JSON.stringify(roomDoc));
     if (typeof BroadcastChannel !== "undefined") {
       localSyncChannel = new BroadcastChannel("lop_hoc_live_" + pin);
@@ -1746,22 +1481,18 @@ async function openLiveRoom() {
       };
     }
     window.addEventListener("storage", handleLocalStorageSync);
-    $("liveModeHint").textContent = "⚠️ Chế độ thử nghiệm cục bộ (chưa dán firebaseConfig — bấm 'Mở tab thử HS' để test)";
     applyLiveRoomSnapshot(roomDoc);
   }
 
   $("livePinDisplay").textContent = pin;
-  const shareUrl = window.location.protocol === "file:"
-    ? `${window.location.href.split("?")[0]}?pin=${pin}`
-    : `${window.location.origin}${window.location.pathname}?pin=${pin}`;
-  $("liveLinkInput").value = shareUrl;
+  const baseUrl = window.location.href.split("?")[0];
+  $("liveLinkText").textContent = `${baseUrl}?pin=${pin}`;
+  $("liveLinkText").dataset.url = `${baseUrl}?pin=${pin}`;
 
   $("liveBanner").classList.remove("hidden");
   $("waitlistBox").classList.remove("hidden");
   $("btnOpenLiveRoom").classList.add("hidden");
-  $("btnCloseLiveRoom").classList.remove("hidden");
   $("btnStartSession").classList.remove("hidden");
-
   $("manualTargetGroup").innerHTML = state.groups.map((g, idx) => `<option value="${idx}">Xếp vào ${esc(g.name)}</option>`).join("");
   renderGroupPreview();
 }
@@ -1773,22 +1504,19 @@ function handleLocalStorageSync(e) {
 }
 
 function applyLiveRoomSnapshot(data) {
-  const assignments = data.assignments || {};
+  const asg = data.assignments || {};
   state.groups.forEach((g) => (g.members = []));
-  Object.entries(assignments).forEach(([name, gIdx]) => {
-    if (state.groups[gIdx]) state.groups[gIdx].members.push(name);
-  });
+  Object.entries(asg).forEach(([name, gIdx]) => { if (state.groups[gIdx]) state.groups[gIdx].members.push(name); });
 
-  const allStudents = data.students || [];
-  const assignedNames = Object.keys(assignments);
-  const unassigned = allStudents.filter((s) => !assignedNames.includes(s));
+  const all = data.students || [];
+  const joined = Object.keys(asg);
+  const unassigned = all.filter((s) => !joined.includes(s));
 
-  $("liveProgressText").textContent = `${assignedNames.length} / ${allStudents.length} đã vào nhóm`;
-  $("waitlistTitle").textContent = `Chưa vào nhóm (${unassigned.length} HS) — bấm tên để xếp tay:`;
+  $("liveProgressText").textContent = `${joined.length} / ${all.length} đã vào`;
+  $("waitlistTitle").textContent = `Chưa vào nhóm (${unassigned.length}) — bấm tên để xếp tay:`;
   $("waitlistChips").innerHTML = unassigned.length
-    ? unassigned.map((n) => `<button class="wait-chip" onclick="manualAssignLive('${esc(n)}')">+ ${esc(n)}</button>`).join("")
-    : `<span style="color:var(--teal);font-weight:700;font-size:14px;">Tất cả học sinh đã vào nhóm!</span>`;
-
+    ? unassigned.map((n) => `<button class="wait-chip" data-assign="${esc(n)}">+ ${esc(n)}</button>`).join("")
+    : `<span style="color:var(--teal);font-weight:700;font-size:14px;">Cả lớp đã vào nhóm đầy đủ!</span>`;
   renderGroupPreview();
 }
 
@@ -1801,9 +1529,7 @@ async function manualAssignLive(name) {
     await db.runTransaction(async (tx) => {
       const doc = await tx.get(ref);
       if (!doc.exists) return;
-      const d = doc.data();
-      const asg = { ...(d.assignments || {}) };
-      asg[name] = gIdx;
+      const asg = { ...(doc.data().assignments || {}), [name]: gIdx };
       tx.update(ref, { assignments: asg, updatedAt: Date.now() });
     });
   } else {
@@ -1812,7 +1538,7 @@ async function manualAssignLive(name) {
     const d = JSON.parse(raw);
     d.assignments[name] = gIdx;
     localStorage.setItem(LOCAL_ROOM_PREFIX + pin, JSON.stringify(d));
-    localSyncChannel?.postMessage("update");
+    localSyncChannel?.postMessage("u");
     applyLiveRoomSnapshot(d);
   }
   playTick();
@@ -1826,8 +1552,7 @@ async function kickLiveStudent(name) {
     await db.runTransaction(async (tx) => {
       const doc = await tx.get(ref);
       if (!doc.exists) return;
-      const d = doc.data();
-      const asg = { ...(d.assignments || {}) };
+      const asg = { ...(doc.data().assignments || {}) };
       delete asg[name];
       tx.update(ref, { assignments: asg, updatedAt: Date.now() });
     });
@@ -1837,69 +1562,48 @@ async function kickLiveStudent(name) {
     const d = JSON.parse(raw);
     delete d.assignments[name];
     localStorage.setItem(LOCAL_ROOM_PREFIX + pin, JSON.stringify(d));
-    localSyncChannel?.postMessage("update");
+    localSyncChannel?.postMessage("u");
     applyLiveRoomSnapshot(d);
   }
 }
 
-async function closeLiveRoom(markUnassignedAbsent = false) {
+async function closeLiveRoom(markMissingAbsent = false) {
   if (!state.liveRoom.active) return;
   const pin = state.liveRoom.pin;
-
-  if (markUnassignedAbsent) {
-    const cls = getCurrentClass();
+  if (markMissingAbsent) {
     const joinedSet = new Set(state.groups.flatMap((g) => g.members));
-    cls.students.forEach((s) => setAbsent(s, !joinedSet.has(s)));
-    renderClassSelectors();
+    getCurrentClass().students.forEach((s) => setAbsent(s, !joinedSet.has(s)));
   }
-
   if (state.liveRoom.isFirebase && db) {
-    try {
-      await db.collection("rooms").doc(pin).update({ status: "closed", updatedAt: Date.now() });
-    } catch (e) {}
-    if (state.liveRoom.unsub) state.liveRoom.unsub();
+    try { await db.collection("rooms").doc(pin).update({ status: "closed", updatedAt: Date.now() }); } catch (e) {}
+    state.liveRoom.unsub?.();
   } else {
     const raw = localStorage.getItem(LOCAL_ROOM_PREFIX + pin);
     if (raw) {
       const d = JSON.parse(raw);
       d.status = "closed";
       localStorage.setItem(LOCAL_ROOM_PREFIX + pin, JSON.stringify(d));
-      localSyncChannel?.postMessage("update");
+      localSyncChannel?.postMessage("u");
     }
-    if (localSyncChannel) { localSyncChannel.close(); localSyncChannel = null; }
+    localSyncChannel?.close(); localSyncChannel = null;
     window.removeEventListener("storage", handleLocalStorageSync);
   }
-
   state.liveRoom = { active: false, pin: null, unsub: null, maxPerGroup: 10, isFirebase: false };
   $("liveBanner").classList.add("hidden");
   $("waitlistBox").classList.add("hidden");
-  $("btnCloseLiveRoom").classList.add("hidden");
   if (state.groupSetupMode === "live") $("btnOpenLiveRoom").classList.remove("hidden");
 }
 
-/* ----------------- STAGE 2: CLASSROOM GROUP BOARD ----------------- */
+/* ----------------- STAGE 2: BẢNG ĐIỀU HÀNH NHÓM ----------------- */
 async function enterGroupBoard() {
-  const wasLive = state.liveRoom.active;
-  if (wasLive) {
-    const cls = getCurrentClass();
-    const joinedCount = state.groups.reduce((s, g) => s + g.members.length, 0);
-    const missing = cls.students.length - joinedCount;
-    let markMissing = false;
-    if (missing > 0) {
-      markMissing = confirm(`Có ${missing} học sinh chưa vào nhóm. Bạn có muốn tự động đánh dấu VẮNG MẶT cho ${missing} em này không?`);
-    }
+  if (state.liveRoom.active) {
+    const missing = getCurrentClass().students.length - state.groups.reduce((s, g) => s + g.members.length, 0);
+    const markMissing = missing > 0 && confirm(`Có ${missing} học sinh chưa vào nhóm. Đánh dấu VẮNG MẶT cho ${missing} bạn này?`);
     await closeLiveRoom(markMissing);
   }
-
-  // Auto-pick leaders if enabled and missing
-  if ($("autoLeaderChk").checked) {
-    state.groups.forEach((g) => {
-      if (!g.leader && g.members.length) {
-        g.leader = g.members[Math.floor(Math.random() * g.members.length)];
-      }
-    });
-  }
-
+  state.groups.forEach((g) => {
+    if (!g.leader && g.members.length) g.leader = g.members[Math.floor(Math.random() * g.members.length)];
+  });
   state.groupStage = 2;
   state.privMode = { active: false, chooserGroupId: null };
   $("groupStage1").classList.add("hidden");
@@ -1909,86 +1613,64 @@ async function enterGroupBoard() {
 
 function getLeadingGroupIds() {
   if (!state.groups.length) return [];
-  const maxScore = Math.max(...state.groups.map((g) => g.score));
-  if (maxScore <= 0) return [];
-  return state.groups.filter((g) => g.score === maxScore).map((g) => g.id);
+  const max = Math.max(...state.groups.map((g) => g.score));
+  return max > 0 ? state.groups.filter((g) => g.score === max).map((g) => g.id) : [];
 }
 
 function renderGroupBoard() {
-  const grid = $("groupBoardGrid");
   const leaders = getLeadingGroupIds();
   const priv = state.privMode;
   const ignoreShield = $("ignoreShieldChk").checked;
 
   $("privBanner").classList.toggle("hidden", !priv.active);
   if (priv.active) {
-    const chGrp = state.groups.find((g) => g.id === priv.chooserGroupId) || state.groups[0];
-    $("privBannerText").textContent = `👑 ${chGrp.name} đang dùng Đặc quyền — Bấm vào tên 1 học sinh ở nhóm khác để chỉ định trả lời!`;
+    const ch = state.groups.find((g) => g.id === priv.chooserGroupId) || state.groups[0];
+    $("privBannerText").textContent = `👑 ${ch.name} chỉ định đối thủ — Bấm vào tên 1 học sinh ở nhóm khác!`;
   }
 
-  grid.innerHTML = state.groups.map((g) => {
+  $("groupBoardGrid").innerHTML = state.groups.map((g) => {
     const isLeading = leaders.includes(g.id);
-    const isChooserLocked = priv.active && priv.chooserGroupId === g.id;
-
+    const isLocked = priv.active && priv.chooserGroupId === g.id;
     const rows = g.members.map((m) => {
       const abs = isAbsent(m);
-      const isLead = g.leader === m;
       const shielded = !!state.shields[m];
       const ind = state.indScores[m] || 0;
       const indCls = ind > 0 ? "pos" : ind < 0 ? "neg" : "";
-      const indText = ind > 0 ? `+${ind}` : `${ind}`;
-
-      let extraCls = "";
-      if (abs) extraCls += " absent";
-      if (priv.active && !isChooserLocked) {
-        if (!abs && (!shielded || ignoreShield)) extraCls += " target-selectable";
-        else if (shielded && !ignoreShield) extraCls += " shielded-lock";
+      let cls = "";
+      if (abs) cls += " absent";
+      if (priv.active && !isLocked) {
+        if (!abs && (!shielded || ignoreShield)) cls += " target-selectable";
+        else if (shielded && !ignoreShield) cls += " shielded-lock";
       }
-
       return `
-        <div class="member-row ${extraCls}" data-g="${g.id}" data-m="${esc(m)}" onclick="handleBoardMemberClick('${g.id}', '${esc(m)}')">
+        <div class="member-row ${cls}" data-bg="${g.id}" data-bm="${esc(m)}">
           <div class="member-left">
             <span class="member-name">${esc(m)}</span>
-            ${isLead ? `<span class="leader-tag">Nhóm trưởng</span>` : ""}
-            ${shielded ? `<span class="shield-tag" title="Đã trả lời / Đang có khiên bảo vệ">🛡️</span>` : ""}
+            ${g.leader === m ? `<span class="leader-dot" title="Nhóm trưởng">⭐</span>` : ""}
+            ${shielded ? `<span class="leader-dot" title="Đã trả lời">🛡️</span>` : ""}
           </div>
-          <div class="member-right">
-            ${abs ? `<span class="badge badge-muted" style="font-size:11px;padding:2px 7px;">Vắng</span>` : `<span class="ind-score ${indCls}" title="Điểm cá nhân">${indText}</span>`}
-          </div>
+          ${abs ? `<span class="count-tag">Vắng</span>` : `<span class="ind-score ${indCls}">${ind > 0 ? "+" + ind : ind}</span>`}
         </div>
       `;
     }).join("");
 
     return `
-      <div class="group-col ${isLeading ? "leading" : ""} ${isChooserLocked ? "priv-locked" : ""}">
+      <div class="group-col ${isLeading ? "leading" : ""} ${isLocked ? "priv-locked" : ""}">
         <div class="group-header">
-          <div class="group-title-wrap">
-            <span class="group-title">${isLeading ? "👑 " : ""}${esc(g.name)}</span>
-          </div>
-          <div class="score-ctrl" title="Điểm thi đua của nhóm">
-            <button class="score-btn" onclick="changeGroupScore('${g.id}', -1)">−</button>
+          <span class="group-title">${isLeading ? "👑 " : ""}${esc(g.name)}</span>
+          <div class="score-ctrl">
+            <button class="score-btn" data-gscore="${g.id}" data-delta="-1">−</button>
             <span class="score-val">${g.score}</span>
-            <button class="score-btn" onclick="changeGroupScore('${g.id}', 1)">+</button>
+            <button class="score-btn" data-gscore="${g.id}" data-delta="1">+</button>
           </div>
         </div>
-
-        <div class="group-tools">
-          <span style="font-size:13px;color:var(--muted);font-weight:600;">${g.members.filter((m) => !isAbsent(m)).length}/${g.members.length} có mặt</span>
-          <button class="btn-mini" onclick="randomPickInGroup('${g.id}')">🎲 Quay 1 bạn</button>
+        <div style="display:flex;justify-content:flex-end;">
+          <button class="btn-mini" data-gpick="${g.id}">🎲 Quay 1 bạn</button>
         </div>
-
         <div class="member-list">${rows}</div>
       </div>
     `;
   }).join("");
-}
-
-function changeGroupScore(groupId, delta) {
-  const g = state.groups.find((x) => x.id === groupId);
-  if (!g) return;
-  g.score += delta;
-  playTick();
-  renderGroupBoard();
 }
 
 async function randomPickInGroup(groupId) {
@@ -1996,99 +1678,76 @@ async function randomPickInGroup(groupId) {
   if (!g) return;
   const available = g.members.filter((m) => !isAbsent(m));
   if (!available.length) { alert("Nhóm này không có học sinh nào có mặt!"); return; }
-
-  // Prefer unshielded students first
   const unshielded = available.filter((m) => !state.shields[m]);
   const pool = unshielded.length ? unshielded : available;
   const winner = pool[Math.floor(Math.random() * pool.length)];
 
-  const rows = Array.from(document.querySelectorAll(`.member-row[data-g="${groupId}"]`));
-  const rowMap = {};
-  rows.forEach((r) => (rowMap[r.dataset.m] = r));
-
-  // Scan animation inside group column
-  for (let i = 0; i < 12; i++) {
+  const rows = Array.from(document.querySelectorAll(`.member-row[data-bg="${groupId}"]`));
+  const rowMap = Object.fromEntries(rows.map((r) => [r.dataset.bm, r]));
+  for (let i = 0; i < 11; i++) {
     const pick = available[Math.floor(Math.random() * available.length)];
     rows.forEach((r) => r.classList.remove("scan-active"));
     rowMap[pick]?.classList.add("scan-active");
     playTick();
-    await sleep(75 + i * 16);
+    await sleep(75 + i * 15);
   }
   rows.forEach((r) => r.classList.remove("scan-active"));
   rowMap[winner]?.classList.add("scan-active");
   playWin();
-  await sleep(320);
+  await sleep(300);
   rowMap[winner]?.classList.remove("scan-active");
-
   openActionModal(winner, groupId, "random");
 }
 
 function activatePrivilegeMode() {
   if (state.groups.length < 2) return;
   const leaders = getLeadingGroupIds();
-  const defaultChooser = leaders.length ? leaders[0] : state.groups[0].id;
-  state.privMode = { active: true, chooserGroupId: defaultChooser };
-
-  $("privChooserSelect").innerHTML = state.groups.map((g) => `<option value="${g.id}">Bên chọn: ${esc(g.name)} (${g.score}đ)</option>`).join("");
-  $("privChooserSelect").value = defaultChooser;
+  const def = leaders.length ? leaders[0] : state.groups[0].id;
+  state.privMode = { active: true, chooserGroupId: def };
+  $("privChooserSelect").innerHTML = state.groups.map((g) => `<option value="${g.id}">${esc(g.name)} (${g.score}đ)</option>`).join("");
+  $("privChooserSelect").value = def;
   playTick();
   renderGroupBoard();
 }
 
 async function handleBoardMemberClick(groupId, name) {
   if (state.privMode.active) {
-    if (groupId === state.privMode.chooserGroupId) return;
-    if (isAbsent(name)) return;
+    if (groupId === state.privMode.chooserGroupId || isAbsent(name)) return;
     if (state.shields[name] && !$("ignoreShieldChk").checked) {
-      alert(`${name} vừa trả lời và đang có khiên bảo vệ 🛡️. Tích "Bỏ qua khiên" nếu bạn vẫn muốn chỉ định bạn này.`);
+      alert(`${name} vừa trả lời (đang có 🛡️). Bấm "Bỏ qua 🛡️" nếu vẫn muốn chọn.`);
       return;
     }
-
-    // Target Lock effect
-    const row = document.querySelector(`.member-row[data-g="${groupId}"][data-m="${CSS.escape(name)}"]`);
+    const chooserId = state.privMode.chooserGroupId;
     state.privMode.active = false;
     renderGroupBoard();
-
-    const rowAfter = document.querySelector(`.member-row[data-g="${groupId}"][data-m="${CSS.escape(name)}"]`);
-    if (rowAfter) {
+    const row = Array.from(document.querySelectorAll(`.member-row[data-bg="${groupId}"]`)).find((r) => r.dataset.bm === name);
+    if (row) {
       for (let i = 0; i < 3; i++) {
-        rowAfter.classList.add("scan-active");
-        playLockOn();
-        await sleep(160);
-        rowAfter.classList.remove("scan-active");
-        await sleep(90);
+        row.classList.add("scan-active"); playLockOn(); await sleep(150);
+        row.classList.remove("scan-active"); await sleep(80);
       }
-      rowAfter.classList.add("scan-active");
-      await sleep(220);
-      rowAfter.classList.remove("scan-active");
     }
-    openActionModal(name, groupId, "priv");
+    openActionModal(name, groupId, "priv", chooserId);
     return;
   }
-
-  // Normal mode: open student quick-edit modal
   openStudentEditModal(groupId, name);
 }
 
-function openActionModal(name, groupId, source) {
+function openActionModal(name, groupId, source, chooserId = null) {
   const g = state.groups.find((x) => x.id === groupId);
   activeActionCtx = { name, groupId, source };
-
   if (source === "priv") {
-    const chooser = state.groups.find((x) => x.id === state.privMode.chooserGroupId);
-    $("actTag").textContent = "🎯 KHÓA MỤC TIÊU (ĐẶC QUYỀN CHỈ ĐỊNH)";
-    $("actTag").style.background = "var(--amber-soft)";
-    $("actTag").style.color = "var(--amber)";
-    $("actSub").textContent = `${g.name} • Được chỉ định bởi ${chooser ? chooser.name : "nhóm dẫn đầu"}`;
+    const ch = state.groups.find((x) => x.id === chooserId);
+    $("actTag").textContent = "🎯 KHÓA MỤC TIÊU";
+    $("actTag").style.background = "var(--amber-soft)"; $("actTag").style.color = "var(--amber)";
+    $("actSub").textContent = `${g.name} • Chỉ định bởi ${ch ? ch.name : "nhóm dẫn đầu"}`;
   } else {
-    $("actTag").textContent = "🎲 ĐẠI DIỆN NHÓM TRẢ LỜI";
-    $("actTag").style.background = "var(--accent-soft)";
-    $("actTag").style.color = "var(--accent)";
-    $("actSub").textContent = `Thành viên của ${g.name}`;
+    $("actTag").textContent = "🎲 ĐẠI DIỆN NHÓM";
+    $("actTag").style.background = "var(--accent-soft)"; $("actTag").style.color = "var(--accent)";
+    $("actSub").textContent = g.name;
   }
-
   $("actName").textContent = name;
-  $("actGroupScoreLabel").textContent = `Điểm ${g.name} (Thi đua)`;
+  $("actGroupScoreLabel").textContent = `Điểm ${g.name}`;
   syncActionModalScores();
   openModal("actionModal");
 }
@@ -2103,9 +1762,8 @@ function syncActionModalScores() {
 
 function adjustActionScore(type, delta) {
   if (!activeActionCtx) return;
-  if (type === "ind") {
-    state.indScores[activeActionCtx.name] = (state.indScores[activeActionCtx.name] || 0) + delta;
-  } else {
+  if (type === "ind") state.indScores[activeActionCtx.name] = (state.indScores[activeActionCtx.name] || 0) + delta;
+  else {
     const g = state.groups.find((x) => x.id === activeActionCtx.groupId);
     if (g) g.score += delta;
   }
@@ -2132,8 +1790,8 @@ function syncEditModal() {
   const ind = state.indScores[name] || 0;
   $("editIndVal").textContent = ind > 0 ? `+${ind}` : `${ind}`;
   $("editGrpVal").textContent = g ? g.score : 0;
-  $("btnEditToggleAbsent").textContent = isAbsent(name) ? "Đánh dấu Có mặt" : "Đánh dấu Vắng mặt";
-  $("btnEditToggleLeader").textContent = g && g.leader === name ? "Bỏ Nhóm trưởng" : "Đặt làm Nhóm trưởng";
+  $("btnEditToggleAbsent").textContent = isAbsent(name) ? "Đánh dấu Có mặt" : "Báo vắng";
+  $("btnEditToggleLeader").textContent = g?.leader === name ? "Bỏ Nhóm trưởng" : "Đặt Nhóm trưởng";
   $("btnEditToggleShield").textContent = state.shields[name] ? "Gỡ khiên 🛡️" : "Gắn khiên 🛡️";
 }
 
@@ -2150,62 +1808,21 @@ function editAdjustScore(type, delta) {
   renderGroupBoard();
 }
 
-/* ----------------- TIMER ----------------- */
-function renderTimer() {
-  const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
-  const s = String(timerSec % 60).padStart(2, "0");
-  $("timerDisplay").textContent = `${m}:${s}`;
-  $("timerWidget").classList.toggle("running", !!timerInterval);
-  $("timerWidget").classList.toggle("danger", timerSec <= 15 && timerSec > 0 && !!timerInterval);
-  $("btnTimerToggle").textContent = timerInterval ? "Dừng" : "Chạy";
-}
-function setTimerMinutes(min) {
-  clearInterval(timerInterval); timerInterval = null;
-  timerSec = min * 60;
-  renderTimer();
-}
-function toggleTimer() {
-  if (timerInterval) {
-    clearInterval(timerInterval); timerInterval = null;
-  } else {
-    if (timerSec <= 0) timerSec = 300;
-    timerInterval = setInterval(() => {
-      timerSec--;
-      renderTimer();
-      if (timerSec <= 0) {
-        clearInterval(timerInterval); timerInterval = null;
-        playAlarm();
-        renderTimer();
-      }
-    }, 1000);
-  }
-  renderTimer();
-}
-
-/* ----------------- EXPORT SCORES (EXCEL / CSV) ----------------- */
+/* ----------------- EXPORT ----------------- */
 function getExportRows() {
-  const cls = getCurrentClass();
-  const groupOf = {};
-  const groupScoreOf = {};
-  state.groups.forEach((g) => {
-    g.members.forEach((m) => {
-      groupOf[m] = g.name;
-      groupScoreOf[m] = g.score;
-    });
-  });
-  return cls.students.map((name, idx) => ({
-    stt: idx + 1,
-    name,
+  const groupOf = {}, groupScoreOf = {};
+  state.groups.forEach((g) => g.members.forEach((m) => { groupOf[m] = g.name; groupScoreOf[m] = g.score; }));
+  return getCurrentClass().students.map((name, idx) => ({
+    stt: idx + 1, name,
     group: groupOf[name] || "Chưa xếp",
     status: isAbsent(name) ? "Vắng" : "Có mặt",
     ind: state.indScores[name] || 0,
-    grp: groupScoreOf[name] !== undefined ? groupScoreOf[name] : 0
+    grp: groupScoreOf[name] ?? 0
   }));
 }
 
 function openExportModal() {
-  const rows = getExportRows();
-  $("exportTableBody").innerHTML = rows.map((r) => `
+  $("exportTableBody").innerHTML = getExportRows().map((r) => `
     <tr>
       <td>${r.stt}</td>
       <td><strong>${esc(r.name)}</strong></td>
@@ -2218,7 +1835,7 @@ function openExportModal() {
   openModal("exportModal");
 }
 
-/* ----------------- STUDENT PORTAL LOGIC ----------------- */
+/* ----------------- STUDENT PORTAL (HOÀN TOÀN ĐỘC LẬP) ----------------- */
 function showStudentPortal(autoPin = "") {
   $("teacherApp").classList.add("hidden");
   $("studentApp").classList.remove("hidden");
@@ -2235,52 +1852,30 @@ function showStudentPortal(autoPin = "") {
   }
 }
 
-function exitStudentPortal() {
-  if (stPortal.unsub) { stPortal.unsub(); stPortal.unsub = null; }
-  window.removeEventListener("storage", handleStudentLocalSync);
-  $("studentApp").classList.add("hidden");
-  $("teacherApp").classList.remove("hidden");
-}
-
 async function studentJoinByPin() {
   const pin = $("stPinInput").value.trim();
-  if (!/^\d{4}$/.test(pin)) {
-    $("stPinError").textContent = "Vui lòng nhập đúng mã phòng gồm 4 chữ số.";
-    return;
-  }
-  $("stPinError").textContent = "Đang tìm phòng...";
+  if (!/^\d{4}$/.test(pin)) { $("stPinError").textContent = "Nhập đúng mã phòng gồm 4 số."; return; }
+  $("stPinError").textContent = "Đang vào phòng...";
   stPortal.pin = pin;
 
   if (fbConnected && db) {
     try {
       const ref = db.collection("rooms").doc(pin);
       const doc = await ref.get();
-      if (!doc.exists) {
-        $("stPinError").textContent = "Không tìm thấy phòng này. Kiểm tra lại mã 4 số!";
-        return;
-      }
+      if (!doc.exists) { $("stPinError").textContent = "Không tìm thấy phòng này."; return; }
       stPortal.isFirebase = true;
-      stPortal.unsub = ref.onSnapshot((snap) => {
-        if (snap.exists) handleStudentRoomUpdate(snap.data());
-      });
+      stPortal.unsub = ref.onSnapshot((snap) => { if (snap.exists) handleStudentRoomUpdate(snap.data()); });
     } catch (err) {
-      $("stPinError").textContent = "Lỗi kết nối Firebase: " + err.message;
+      $("stPinError").textContent = "Lỗi kết nối: " + err.message;
     }
   } else {
     const raw = localStorage.getItem(LOCAL_ROOM_PREFIX + pin);
-    if (!raw) {
-      $("stPinError").textContent = "Không tìm thấy phòng cục bộ (chưa dán firebaseConfig).";
-      return;
-    }
+    if (!raw) { $("stPinError").textContent = "Không tìm thấy phòng."; return; }
     stPortal.isFirebase = false;
-    window.addEventListener("storage", handleStudentLocalSync);
+    window.addEventListener("storage", (e) => {
+      if (e.key === LOCAL_ROOM_PREFIX + pin && e.newValue) handleStudentRoomUpdate(JSON.parse(e.newValue));
+    });
     handleStudentRoomUpdate(JSON.parse(raw));
-  }
-}
-
-function handleStudentLocalSync(e) {
-  if (stPortal.pin && e.key === LOCAL_ROOM_PREFIX + stPortal.pin && e.newValue) {
-    handleStudentRoomUpdate(JSON.parse(e.newValue));
   }
 }
 
@@ -2293,19 +1888,13 @@ function handleStudentRoomUpdate(data) {
     $("stStepName").classList.add("hidden");
     $("stStepGroup").classList.add("hidden");
     $("stStepClosed").classList.remove("hidden");
-    const myGrpIdx = stPortal.selectedName ? data.assignments?.[stPortal.selectedName] : undefined;
-    if (myGrpIdx !== undefined) {
-      $("stClosedTitle").textContent = `Chốt đội hình: Em thuộc Nhóm ${myGrpIdx + 1}`;
-      $("stClosedDesc").textContent = "Phòng chọn nhóm đã đóng. Hãy theo dõi màn hình máy chiếu của lớp nhé!";
-    } else {
-      $("stClosedTitle").textContent = "Phòng chọn nhóm đã đóng";
-      $("stClosedDesc").textContent = "Thầy/cô đã chốt đội hình trên máy chiếu.";
-    }
+    const gIdx = stPortal.selectedName ? data.assignments?.[stPortal.selectedName] : undefined;
+    $("stClosedTitle").textContent = gIdx !== undefined ? `Em thuộc Nhóm ${gIdx + 1}` : "Phòng chọn nhóm đã đóng";
     return;
   }
 
   $("stStepClosed").classList.add("hidden");
-  $("stClassBadge").textContent = data.className || "Lớp học";
+  $("stClassTitle").textContent = `${data.className || "Lớp học"} — Chọn tên của em`;
 
   if (!stPortal.selectedName) {
     $("stStepName").classList.remove("hidden");
@@ -2325,17 +1914,10 @@ function renderStudentNameGrid() {
   const q = $("stNameSearch").value.trim().toLowerCase();
   const taken = data.assignments || {};
   const list = (data.students || []).filter((n) => n.toLowerCase().includes(q));
-
   $("stNameGrid").innerHTML = list.map((n) => {
     const isTaken = taken[n] !== undefined;
-    return `<button class="st-name-btn ${isTaken ? "taken" : ""}" ${isTaken ? "disabled" : ""} onclick="studentPickName('${esc(n)}')">${esc(n)}${isTaken ? " (Đã vào)" : ""}</button>`;
+    return `<button class="st-name-btn ${isTaken ? "taken" : ""}" ${isTaken ? "disabled" : ""} data-stname="${esc(n)}">${esc(n)}</button>`;
   }).join("");
-}
-
-function studentPickName(name) {
-  stPortal.selectedName = name;
-  $("stGroupMsg").textContent = "";
-  handleStudentRoomUpdate(stPortal.roomData);
 }
 
 function renderStudentGroupGrid() {
@@ -2353,12 +1935,12 @@ function renderStudentGroupGrid() {
       <div class="st-group-card ${isFull ? "full" : ""}" style="${isMine ? "border-color:var(--teal);background:var(--teal-soft);" : ""}">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <strong style="font-size:18px;color:var(--accent-dark);">Nhóm ${idx + 1}</strong>
-          <span class="badge">${members.length}/${data.maxPerGroup}</span>
+          <span class="count-tag">${members.length}/${data.maxPerGroup}</span>
         </div>
-        <div style="font-size:13px;color:var(--muted);min-height:42px;line-height:1.5;">
-          ${members.length ? members.map((m) => esc(m)).join(", ") : "Chưa có thành viên"}
+        <div style="font-size:13px;color:var(--muted);min-height:38px;line-height:1.5;">
+          ${members.length ? members.map((m) => esc(m)).join(", ") : "Chưa có ai"}
         </div>
-        <button class="${isMine ? "btn-teal" : "btn-primary"}" ${isFull || isMine ? "disabled" : ""} onclick="studentChooseGroup(${idx})">
+        <button class="${isMine ? "btn-teal" : "btn-primary"}" ${isFull || isMine ? "disabled" : ""} data-stgrp="${idx}">
           ${isMine ? "✓ Đang ở nhóm này" : isFull ? "Đã đủ người" : "Vào Nhóm " + (idx + 1)}
         </button>
       </div>
@@ -2370,7 +1952,6 @@ async function studentChooseGroup(gIdx) {
   const name = stPortal.selectedName;
   const pin = stPortal.pin;
   $("stGroupMsg").textContent = "";
-
   if (stPortal.isFirebase && db) {
     try {
       const ref = db.collection("rooms").doc(pin);
@@ -2380,170 +1961,111 @@ async function studentChooseGroup(gIdx) {
         const d = doc.data();
         if (d.status !== "open") throw new Error("Phòng đã đóng.");
         const asg = { ...(d.assignments || {}) };
-        const curCount = Object.values(asg).filter((v) => v === gIdx).length;
-        if (asg[name] !== gIdx && curCount >= d.maxPerGroup) {
-          throw new Error(`Nhóm ${gIdx + 1} vừa đầy, em hãy chọn nhóm khác nhé!`);
-        }
+        const count = Object.values(asg).filter((v) => v === gIdx).length;
+        if (asg[name] !== gIdx && count >= d.maxPerGroup) throw new Error(`Nhóm ${gIdx + 1} vừa đầy, chọn nhóm khác nhé!`);
         asg[name] = gIdx;
         tx.update(ref, { assignments: asg, updatedAt: Date.now() });
       });
-    } catch (err) {
-      $("stGroupMsg").textContent = err.message;
-    }
+    } catch (err) { $("stGroupMsg").textContent = err.message; }
   } else {
     const raw = localStorage.getItem(LOCAL_ROOM_PREFIX + pin);
     if (!raw) return;
     const d = JSON.parse(raw);
     if (d.status !== "open") return;
-    const curCount = Object.values(d.assignments).filter((v) => v === gIdx).length;
-    if (d.assignments[name] !== gIdx && curCount >= d.maxPerGroup) {
-      $("stGroupMsg").textContent = `Nhóm ${gIdx + 1} đã đủ người!`;
-      return;
-    }
+    const count = Object.values(d.assignments).filter((v) => v === gIdx).length;
+    if (d.assignments[name] !== gIdx && count >= d.maxPerGroup) { $("stGroupMsg").textContent = `Nhóm ${gIdx + 1} đã đủ!`; return; }
     d.assignments[name] = gIdx;
     localStorage.setItem(LOCAL_ROOM_PREFIX + pin, JSON.stringify(d));
-    const ch = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("lop_hoc_live_" + pin) : null;
-    ch?.postMessage("update");
-    ch?.close();
+    if (typeof BroadcastChannel !== "undefined") {
+      const ch = new BroadcastChannel("lop_hoc_live_" + pin); ch.postMessage("u"); ch.close();
+    }
     handleStudentRoomUpdate(d);
   }
 }
 
-/* ----------------- SETTINGS MODAL LOGIC ----------------- */
+/* ----------------- SETTINGS ----------------- */
 function renderSettingsClassTab() {
   const cls = getCurrentClass();
   $("setClassSelect").value = cls.id;
   $("studentListText").value = cls.students.join("\n");
+  $("attSummaryLabel").textContent = `Điểm danh nhanh (${getPresentStudents().length}/${cls.students.length} có mặt):`;
   $("attendanceGrid").innerHTML = cls.students.map((n) => `
     <label class="att-item">
-      <input type="checkbox" ${!isAbsent(n) ? "checked" : ""} onchange="toggleAttendanceFromSettings('${esc(n)}', this.checked)" />
+      <input type="checkbox" data-att="${esc(n)}" ${!isAbsent(n) ? "checked" : ""} />
       <span>${esc(n)}</span>
     </label>
   `).join("");
 }
 
-function toggleAttendanceFromSettings(name, present) {
-  setAbsent(name, !present);
-  renderClassSelectors();
-  renderPickStage();
-  if (state.groupStage === 2) renderGroupBoard();
-}
-
-/* ----------------- EVENT BINDINGS ----------------- */
+/* ----------------- EVENTS ----------------- */
 function bindEvents() {
-  // Class switch
   $("classSelect").onchange = (e) => {
     state.currentClassId = e.target.value;
-    state.groups = [];
-    state.indScores = {};
-    state.shields = {};
-    state.groupStage = 1;
-    $("groupStage1").classList.remove("hidden");
-    $("groupStage2").classList.add("hidden");
+    state.groups = []; state.indScores = {}; state.shields = {}; state.groupStage = 1;
+    $("groupStage1").classList.remove("hidden"); $("groupStage2").classList.add("hidden");
     $("btnStartSession").classList.add("hidden");
-    saveState();
-    renderClassSelectors();
-    renderPickStage();
-    renderGroupPreview();
+    saveState(); renderClassSelectors(); renderPickStage(); renderGroupPreview();
   };
 
-  // Main Tabs
   $("navPick").onclick = () => {
     state.activeTab = "pick";
-    $("navPick").classList.add("active");
-    $("navGroup").classList.remove("active");
-    $("viewPick").classList.remove("hidden");
-    $("viewGroup").classList.add("hidden");
+    $("navPick").classList.add("active"); $("navGroup").classList.remove("active");
+    $("viewPick").classList.remove("hidden"); $("viewGroup").classList.add("hidden");
   };
   $("navGroup").onclick = () => {
     state.activeTab = "group";
-    $("navGroup").classList.add("active");
-    $("navPick").classList.remove("active");
-    $("viewGroup").classList.remove("hidden");
-    $("viewPick").classList.add("hidden");
-  };
-
-  // Sound & Fullscreen
-  $("btnSound").onclick = () => {
-    state.soundOn = !state.soundOn;
-    saveState();
-    renderClassSelectors();
-    if (state.soundOn) playTick();
+    $("navGroup").classList.add("active"); $("navPick").classList.remove("active");
+    $("viewGroup").classList.remove("hidden"); $("viewPick").classList.add("hidden");
   };
   $("btnFullscreen").onclick = () => {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
     else document.exitFullscreen?.();
   };
 
-  // Student Portal switch
-  $("btnStudentSwitch").onclick = () => showStudentPortal();
-  $("btnBackTeacher").onclick = () => exitStudentPortal();
-  $("btnStJoinPin").onclick = () => studentJoinByPin();
-  $("stPinInput").onkeydown = (e) => { if (e.key === "Enter") studentJoinByPin(); };
-  $("stNameSearch").oninput = () => renderStudentNameGrid();
-  $("btnStChangeName").onclick = () => {
-    stPortal.selectedName = null;
-    handleStudentRoomUpdate(stPortal.roomData);
+  // Picker options popover
+  $("btnPickOptions").onclick = (e) => {
+    e.stopPropagation();
+    $("pickOptionsMenu").classList.toggle("hidden");
   };
+  document.addEventListener("click", (e) => {
+    if (!$("pickOptionsMenu").contains(e.target) && e.target !== $("btnPickOptions")) {
+      $("pickOptionsMenu").classList.add("hidden");
+    }
+  });
 
-  // Picker controls
   $("modeGridBtn").onclick = () => {
     state.pickMode = "grid";
-    $("modeGridBtn").classList.add("active");
-    $("modeReelBtn").classList.remove("active");
-    $("gridArena").classList.remove("hidden");
-    $("reelArena").classList.add("hidden");
+    $("modeGridBtn").classList.add("active"); $("modeReelBtn").classList.remove("active");
+    $("gridArena").classList.remove("hidden"); $("reelArena").classList.add("hidden");
   };
   $("modeReelBtn").onclick = () => {
     state.pickMode = "reel";
-    $("modeReelBtn").classList.add("active");
-    $("modeGridBtn").classList.remove("active");
-    $("reelArena").classList.remove("hidden");
-    $("gridArena").classList.add("hidden");
+    $("modeReelBtn").classList.add("active"); $("modeGridBtn").classList.remove("active");
+    $("reelArena").classList.remove("hidden"); $("gridArena").classList.add("hidden");
   };
-  $("qty1Btn").onclick = () => {
-    state.pickQty = 1;
-    $("qty1Btn").classList.add("active");
-    $("qty2Btn").classList.remove("active");
-    $("pairTypeSelect").classList.add("hidden");
-  };
-  $("qty2Btn").onclick = () => {
-    state.pickQty = 2;
-    $("qty2Btn").classList.add("active");
-    $("qty1Btn").classList.remove("active");
-    $("pairTypeSelect").classList.remove("hidden");
-  };
+  $("qty1Btn").onclick = () => { state.pickQty = 1; $("qty1Btn").classList.add("active"); $("qty2Btn").classList.remove("active"); };
+  $("qty2Btn").onclick = () => { state.pickQty = 2; $("qty2Btn").classList.add("active"); $("qty1Btn").classList.remove("active"); };
   $("noRepeatToggle").onchange = () => renderPickStage();
   $("btnSpin").onclick = () => runSpin();
   $("btnSkip").onclick = () => { skipRequested = true; };
   $("btnResetHistory").onclick = () => {
-    state.calledMap[getCurrentClass().id] = [];
-    saveState();
-    renderPickStage();
+    state.calledMap[getCurrentClass().id] = []; saveState(); renderPickStage();
+    $("pickOptionsMenu").classList.add("hidden");
   };
 
   // Result modal
-  $("privCardScene").onclick = () => {
-    $("privCardScene").classList.toggle("flipped");
-    playTick();
-  };
   $("btnResClose").onclick = () => closeModal("resultModal");
   $("btnResAgain").onclick = () => { closeModal("resultModal"); runSpin(); };
   $("btnResUndo").onclick = () => {
-    const clsId = getCurrentClass().id;
-    const called = state.calledMap[clsId] || [];
+    const called = state.calledMap[getCurrentClass().id] || [];
     lastPickWinners.forEach((w) => {
       setAbsent(w, true);
-      const idx = called.indexOf(w);
-      if (idx > -1) called.splice(idx, 1);
+      const i = called.indexOf(w); if (i > -1) called.splice(i, 1);
     });
-    saveState();
-    closeModal("resultModal");
-    renderClassSelectors();
-    renderPickStage();
+    saveState(); closeModal("resultModal"); renderPickStage();
   };
 
-  // Group Setup controls
+  // Group Stage 1
   $("gModeRandomBtn").onclick = () => setGroupSetupMode("random");
   $("gModeLiveBtn").onclick = () => setGroupSetupMode("live");
   $("btnRandomGroups").onclick = () => generateRandomGroups();
@@ -2551,232 +2073,204 @@ function bindEvents() {
   $("btnCloseLiveRoom").onclick = () => closeLiveRoom(false);
   $("btnStartSession").onclick = () => enterGroupBoard();
   $("btnCopyLiveLink").onclick = () => {
-    navigator.clipboard?.writeText($("liveLinkInput").value);
+    navigator.clipboard?.writeText($("liveLinkText").dataset.url || "");
     $("btnCopyLiveLink").textContent = "Đã chép!";
-    setTimeout(() => ($("btnCopyLiveLink").textContent = "Sao chép link"), 1500);
-  };
-  $("btnOpenTestStudent").onclick = () => {
-    window.open($("liveLinkInput").value, "_blank");
+    setTimeout(() => ($("btnCopyLiveLink").textContent = "Chép link"), 1400);
   };
 
-  // Stage 2 controls
+  // Event delegation for Group Preview & Waitlist
+  $("groupPreviewGrid").onclick = (e) => {
+    const kickBtn = e.target.closest("[data-kick]");
+    if (kickBtn) { kickLiveStudent(kickBtn.dataset.kick); return; }
+    const row = e.target.closest("[data-gid]");
+    if (row) handlePreviewSwap(row.dataset.gid, row.dataset.name);
+  };
+  $("waitlistChips").onclick = (e) => {
+    const chip = e.target.closest("[data-assign]");
+    if (chip) manualAssignLive(chip.dataset.assign);
+  };
+
+  // Group Stage 2
   $("btnBackToSetup").onclick = () => {
-    state.groupStage = 1;
-    state.privMode.active = false;
-    $("groupStage2").classList.add("hidden");
-    $("groupStage1").classList.remove("hidden");
+    state.groupStage = 1; state.privMode.active = false;
+    $("groupStage2").classList.add("hidden"); $("groupStage1").classList.remove("hidden");
     renderGroupPreview();
   };
   $("btnTriggerPriv").onclick = () => activatePrivilegeMode();
   $("btnCancelPriv").onclick = () => { state.privMode.active = false; renderGroupBoard(); };
-  $("privChooserSelect").onchange = (e) => {
-    state.privMode.chooserGroupId = e.target.value;
-    renderGroupBoard();
-  };
+  $("privChooserSelect").onchange = (e) => { state.privMode.chooserGroupId = e.target.value; renderGroupBoard(); };
   $("ignoreShieldChk").onchange = () => renderGroupBoard();
-  $("btnResetShields").onclick = () => {
-    state.shields = {};
-    playTick();
-    renderGroupBoard();
+  $("btnResetShields").onclick = () => { state.shields = {}; playTick(); renderGroupBoard(); };
+
+  $("groupBoardGrid").onclick = (e) => {
+    const scBtn = e.target.closest("[data-gscore]");
+    if (scBtn) {
+      const g = state.groups.find((x) => x.id === scBtn.dataset.gscore);
+      if (g) { g.score += Number(scBtn.dataset.delta); playTick(); renderGroupBoard(); }
+      return;
+    }
+    const pickBtn = e.target.closest("[data-gpick]");
+    if (pickBtn) { randomPickInGroup(pickBtn.dataset.gpick); return; }
+    const row = e.target.closest("[data-bg]");
+    if (row) handleBoardMemberClick(row.dataset.bg, row.dataset.bm);
   };
 
   // Action modal
   $("btnActDone").onclick = () => {
     if (activeActionCtx) state.shields[activeActionCtx.name] = true;
-    closeModal("actionModal");
-    renderGroupBoard();
+    closeModal("actionModal"); renderGroupBoard();
   };
   $("btnActAbsent").onclick = () => {
     if (!activeActionCtx) return;
     const { name, groupId, source } = activeActionCtx;
-    setAbsent(name, true);
-    closeModal("actionModal");
-    renderClassSelectors();
-    renderGroupBoard();
-    if (source === "random") randomPickInGroup(groupId);
-    else activatePrivilegeMode();
+    setAbsent(name, true); closeModal("actionModal"); renderGroupBoard();
+    if (source === "random") randomPickInGroup(groupId); else activatePrivilegeMode();
   };
 
-  // Student quick-edit modal
+  // Quick edit modal
   $("editMoveGroupSelect").onchange = (e) => {
     if (!editingStudentCtx) return;
-    const targetGId = e.target.value;
     const { groupId, name } = editingStudentCtx;
-    if (targetGId === groupId) return;
+    const toId = e.target.value;
+    if (toId === groupId) return;
     const fromG = state.groups.find((g) => g.id === groupId);
-    const toG = state.groups.find((g) => g.id === targetGId);
+    const toG = state.groups.find((g) => g.id === toId);
     if (!fromG || !toG) return;
     fromG.members = fromG.members.filter((m) => m !== name);
     if (fromG.leader === name) fromG.leader = "";
     toG.members.push(name);
-    editingStudentCtx.groupId = targetGId;
+    editingStudentCtx.groupId = toId;
     $("editStGroup").textContent = toG.name;
-    syncEditModal();
-    renderGroupBoard();
+    syncEditModal(); renderGroupBoard();
   };
   $("btnEditToggleAbsent").onclick = () => {
     if (!editingStudentCtx) return;
     setAbsent(editingStudentCtx.name, !isAbsent(editingStudentCtx.name));
-    renderClassSelectors();
-    syncEditModal();
-    renderGroupBoard();
+    syncEditModal(); renderGroupBoard();
   };
   $("btnEditToggleLeader").onclick = () => {
     if (!editingStudentCtx) return;
     const g = state.groups.find((x) => x.id === editingStudentCtx.groupId);
-    if (!g) return;
-    g.leader = g.leader === editingStudentCtx.name ? "" : editingStudentCtx.name;
-    syncEditModal();
-    renderGroupBoard();
+    if (g) g.leader = g.leader === editingStudentCtx.name ? "" : editingStudentCtx.name;
+    syncEditModal(); renderGroupBoard();
   };
   $("btnEditToggleShield").onclick = () => {
     if (!editingStudentCtx) return;
     const n = editingStudentCtx.name;
-    if (state.shields[n]) delete state.shields[n];
-    else state.shields[n] = true;
-    syncEditModal();
-    renderGroupBoard();
+    if (state.shields[n]) delete state.shields[n]; else state.shields[n] = true;
+    syncEditModal(); renderGroupBoard();
   };
-
-  // Timer
-  $("btnTimerToggle").onclick = () => toggleTimer();
-  $("btnTimer3").onclick = () => setTimerMinutes(3);
-  $("btnTimer5").onclick = () => setTimerMinutes(5);
-  $("btnTimer10").onclick = () => setTimerMinutes(10);
 
   // Export
   $("btnOpenExport").onclick = () => openExportModal();
   $("btnCopyExcel").onclick = () => {
-    const rows = getExportRows();
     const tsv = ["STT\tHọ và tên\tNhóm\tĐiểm danh\tĐiểm cá nhân\tĐiểm nhóm"]
-      .concat(rows.map((r) => `${r.stt}\t${r.name}\t${r.group}\t${r.status}\t${r.ind}\t${r.grp}`))
+      .concat(getExportRows().map((r) => `${r.stt}\t${r.name}\t${r.group}\t${r.status}\t${r.ind}\t${r.grp}`))
       .join("\n");
     navigator.clipboard?.writeText(tsv);
-    $("btnCopyExcel").textContent = "✓ Đã sao chép (Ctrl+V vào Excel)";
-    setTimeout(() => ($("btnCopyExcel").textContent = "📋 Sao chép (Dán vào Excel)"), 1800);
+    $("btnCopyExcel").textContent = "✓ Đã sao chép";
+    setTimeout(() => ($("btnCopyExcel").textContent = "📋 Sao chép dán Excel"), 1500);
   };
   $("btnDownloadCsv").onclick = () => {
-    const rows = getExportRows();
     const csv = "\uFEFF" + ["STT,Họ và tên,Nhóm,Điểm danh,Điểm cá nhân,Điểm nhóm"]
-      .concat(rows.map((r) => `${r.stt},"${r.name.replace(/"/g, '""')}","${r.group}","${r.status}",${r.ind},${r.grp}`))
+      .concat(getExportRows().map((r) => `${r.stt},"${r.name.replace(/"/g, '""')}","${r.group}","${r.status}",${r.ind},${r.grp}`))
       .join("\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
     a.download = `bang-diem-${getCurrentClass().name.replace(/\s+/g, "-")}.csv`;
     a.click();
   };
 
-  // Settings Modal
-  $("btnSettings").onclick = () => {
-    renderSettingsClassTab();
-    openModal("settingsModal");
-  };
+  // Settings
+  $("btnSettings").onclick = () => { renderSettingsClassTab(); openModal("settingsModal"); };
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.onclick = () => {
       document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      ["tabClasses", "tabFirebase", "tabBackup"].forEach((id) => $(id).classList.add("hidden"));
+      ["tabClasses", "tabGeneral", "tabBackup"].forEach((id) => $(id).classList.add("hidden"));
       $(btn.dataset.tab).classList.remove("hidden");
     };
   });
   $("setClassSelect").onchange = (e) => {
-    state.currentClassId = e.target.value;
-    saveState();
-    renderClassSelectors();
-    renderSettingsClassTab();
-    renderPickStage();
+    state.currentClassId = e.target.value; saveState();
+    renderClassSelectors(); renderSettingsClassTab(); renderPickStage();
+  };
+  $("attendanceGrid").onchange = (e) => {
+    const cb = e.target.closest("[data-att]");
+    if (!cb) return;
+    setAbsent(cb.dataset.att, !cb.checked);
+    renderSettingsClassTab(); renderPickStage();
+    if (state.groupStage === 2) renderGroupBoard();
   };
   $("btnNewClass").onclick = () => {
-    const name = prompt("Nhập tên lớp mới (ví dụ: Lớp 7A3):");
-    if (!name || !name.trim()) return;
+    const name = prompt("Tên lớp mới:");
+    if (!name?.trim()) return;
     const id = "c" + Date.now();
     state.classes.push({ id, name: name.trim(), students: [] });
-    state.currentClassId = id;
-    saveState();
-    renderClassSelectors();
-    renderSettingsClassTab();
-    renderPickStage();
+    state.currentClassId = id; saveState();
+    renderClassSelectors(); renderSettingsClassTab(); renderPickStage();
   };
   $("btnRenameClass").onclick = () => {
     const cls = getCurrentClass();
     const name = prompt("Đổi tên lớp:", cls.name);
-    if (!name || !name.trim()) return;
-    cls.name = name.trim();
-    saveState();
-    renderClassSelectors();
+    if (!name?.trim()) return;
+    cls.name = name.trim(); saveState(); renderClassSelectors();
   };
   $("btnDeleteClass").onclick = () => {
-    if (state.classes.length <= 1) { alert("Cần giữ lại ít nhất 1 lớp."); return; }
+    if (state.classes.length <= 1) { alert("Cần giữ ít nhất 1 lớp."); return; }
     const cls = getCurrentClass();
     if (!confirm(`Xóa "${cls.name}"?`)) return;
     state.classes = state.classes.filter((c) => c.id !== cls.id);
-    state.currentClassId = state.classes[0].id;
-    saveState();
-    renderClassSelectors();
-    renderSettingsClassTab();
-    renderPickStage();
+    state.currentClassId = state.classes[0].id; saveState();
+    renderClassSelectors(); renderSettingsClassTab(); renderPickStage();
   };
   $("btnSaveClassList").onclick = () => {
     const cls = getCurrentClass();
-    const names = $("studentListText").value
-      .split(/\r?\n/)
-      .map((s) => s.trim())
-      .filter(Boolean);
-    cls.students = [...new Set(names)];
-    saveState();
-    renderClassSelectors();
-    renderSettingsClassTab();
-    renderPickStage();
+    cls.students = [...new Set($("studentListText").value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean))];
+    saveState(); renderSettingsClassTab(); renderPickStage();
     alert(`Đã lưu ${cls.students.length} học sinh cho ${cls.name}!`);
   };
-
-  // Firebase tab
+  $("soundToggleChk").onchange = (e) => { state.soundOn = e.target.checked; saveState(); };
   $("btnSaveFb").onclick = () => {
     try {
       const cfg = parseLooseConfig($("fbConfigTextarea").value);
       if (!cfg.apiKey || !cfg.projectId) throw new Error("Thiếu apiKey hoặc projectId.");
       localStorage.setItem(FB_STORAGE_KEY, JSON.stringify(cfg));
-      initFirebase();
-      alert("Đã lưu cấu hình Firebase thành công! Tải lại trang nếu bạn đổi sang dự án khác.");
-    } catch (err) {
-      alert("Không đọc được cấu hình: " + err.message);
-    }
+      initFirebase(); alert("Đã lưu cấu hình Firebase!");
+    } catch (err) { alert("Lỗi cấu hình: " + err.message); }
   };
-  $("btnClearFb").onclick = () => {
-    localStorage.removeItem(FB_STORAGE_KEY);
-    $("fbConfigTextarea").value = "";
-    initFirebase();
-  };
-
-  // Backup tab
+  $("btnClearFb").onclick = () => { localStorage.removeItem(FB_STORAGE_KEY); $("fbConfigTextarea").value = ""; initFirebase(); };
   $("btnExportJson").onclick = () => {
-    const blob = new Blob([JSON.stringify({ classes: state.classes }, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "danh-sach-lop-backup.json";
-    a.click();
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ classes: state.classes }, null, 2)], { type: "application/json" }));
+    a.download = "danh-sach-lop-backup.json"; a.click();
   };
   $("importJsonInput").onchange = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
+    const f = e.target.files?.[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
       try {
-        const data = JSON.parse(reader.result);
-        if (!Array.isArray(data.classes) || !data.classes.length) throw new Error("File không hợp lệ.");
-        state.classes = data.classes;
-        state.currentClassId = state.classes[0].id;
-        saveState();
-        renderClassSelectors();
-        renderSettingsClassTab();
-        renderPickStage();
-        alert("Nhập danh sách lớp thành công!");
-      } catch (err) {
-        alert("Lỗi đọc file: " + err.message);
-      }
+        const d = JSON.parse(r.result);
+        if (!Array.isArray(d.classes) || !d.classes.length) throw new Error("File không hợp lệ.");
+        state.classes = d.classes; state.currentClassId = d.classes[0].id; saveState();
+        renderClassSelectors(); renderSettingsClassTab(); renderPickStage(); alert("Nhập thành công!");
+      } catch (err) { alert("Lỗi đọc file: " + err.message); }
     };
-    reader.readAsText(file);
+    r.readAsText(f);
+  };
+
+  // Student Portal events
+  $("btnStJoinPin").onclick = () => studentJoinByPin();
+  $("stPinInput").onkeydown = (e) => { if (e.key === "Enter") studentJoinByPin(); };
+  $("stNameSearch").oninput = () => renderStudentNameGrid();
+  $("btnStChangeName").onclick = () => { stPortal.selectedName = null; handleStudentRoomUpdate(stPortal.roomData); };
+  $("stNameGrid").onclick = (e) => {
+    const btn = e.target.closest("[data-stname]");
+    if (btn && !btn.disabled) { stPortal.selectedName = btn.dataset.stname; $("stGroupMsg").textContent = ""; handleStudentRoomUpdate(stPortal.roomData); }
+  };
+  $("stGroupGrid").onclick = (e) => {
+    const btn = e.target.closest("[data-stgrp]");
+    if (btn && !btn.disabled) studentChooseGroup(Number(btn.dataset.stgrp));
   };
 
   // Keyboard shortcuts
@@ -2784,13 +2278,10 @@ function bindEvents() {
     if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
     if (!$("studentApp").classList.contains("hidden")) return;
     if (e.code === "Space" && state.activeTab === "pick") {
-      if (!$("resultModal").classList.contains("hidden")) {
-        e.preventDefault(); closeModal("resultModal"); runSpin();
-      } else {
-        e.preventDefault();
-        if (isSpinning) skipRequested = true;
-        else runSpin();
-      }
+      e.preventDefault();
+      if (!$("resultModal").classList.contains("hidden")) { closeModal("resultModal"); runSpin(); }
+      else if (isSpinning) skipRequested = true;
+      else runSpin();
     } else if (e.key.toLowerCase() === "f" && !e.ctrlKey && !e.metaKey) {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
       else document.exitFullscreen?.();
@@ -2799,20 +2290,22 @@ function bindEvents() {
 }
 
 /* ----------------- BOOT ----------------- */
-function boot() {
+(function boot() {
   loadState();
   initFirebase();
   bindEvents();
   renderClassSelectors();
   renderPickStage();
   renderGroupPreview();
-  renderTimer();
 
   const params = new URLSearchParams(window.location.search);
   const pin = params.get("pin");
-  if (pin) showStudentPortal(pin);
-}
-boot();
+  if (pin) {
+    showStudentPortal(pin);
+  } else if (params.has("hs")) {
+    showStudentPortal("");
+  }
+})();
 </script>
 </body>
 </html>
