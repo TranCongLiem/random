@@ -275,6 +275,14 @@
     .wait-chip { padding: 6px 11px; border-radius: 9px; background: #fff; border: 1px solid #cbd5e1; font-size: 13px; font-weight: 600; }
     .wait-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
 
+    .wager-banner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding: 12px 18px; margin-bottom: 16px;
+      background: linear-gradient(135deg, #fffbeb, #fef2f2);
+      border: 2px solid #f59e0b; border-radius: 16px;
+      font-size: 15px; font-weight: 800; color: #92400e;
+    }
+
     .groups-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
     .group-col {
       background: var(--glass-strong); border: 2px solid var(--border); border-radius: 18px;
@@ -295,6 +303,10 @@
     .streak-badge {
       font-size: 12px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
       background: #ffedd5; color: #ea580c; flex-shrink: 0;
+    }
+    .wager-tag {
+      font-size: 12px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+      background: var(--amber-soft); color: var(--amber); border: 1px solid #fcd34d; flex-shrink: 0;
     }
     .count-tag { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; color: #475569; }
 
@@ -373,6 +385,19 @@
     .sc-btn.plus { background: var(--success-soft); color: var(--success); border-color: #bbf7d0; }
     .sc-btn.minus { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
 
+    /* Wager Modal */
+    .wager-presets { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .wager-list { display: flex; flex-direction: column; gap: 9px; margin: 12px 0 18px; }
+    .wager-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 14px; border-radius: 14px; background: #f8fafc; border: 1.5px solid #e2e8f0;
+    }
+    .wager-row.active { background: #fffbeb; border-color: #f59e0b; }
+    .wager-stake-input {
+      width: 68px; text-align: center; padding: 6px; border-radius: 9px;
+      border: 1.5px solid #cbd5e1; font-weight: 800; font-size: 15px;
+    }
+
     /* Counter-attack Banner */
     .counter-box {
       margin: 0 0 18px; padding: 12px 14px; border-radius: 14px;
@@ -388,15 +413,8 @@
     .btn-counter:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
 
     /* All-teams Simultaneous Pick Modal */
-    .all-teams-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px; margin: 14px 0 20px;
-    }
-    .at-card {
-      background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px;
-      padding: 15px; text-align: center;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-    }
+    .all-teams-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0 20px; }
+    .at-card { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 15px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
     .at-group { font-size: 13px; font-weight: 800; color: var(--accent-dark); text-transform: uppercase; }
     .at-name { font-size: 22px; font-weight: 900; color: var(--text); line-height: 1.25; }
     .at-btns { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
@@ -408,31 +426,19 @@
     .sd-card-b { background: #fef2f2; border: 2px solid #fca5a5; }
     .sd-group-tag { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
     .sd-name { font-size: 26px; font-weight: 900; color: var(--text); line-height: 1.25; }
-    .sd-vs-badge {
-      align-self: center; width: 48px; height: 48px; border-radius: 50%;
-      background: #0f172a; color: #fff; font-size: 17px; font-weight: 900;
-      display: flex; align-items: center; justify-content: center;
-    }
+    .sd-vs-badge { align-self: center; width: 48px; height: 48px; border-radius: 50%; background: #0f172a; color: #fff; font-size: 17px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
 
     /* Podium & MVP */
     .podium-stage { display: grid; grid-template-columns: 1fr 1.15fr 1fr; align-items: end; gap: 12px; margin: 14px 0 22px; min-height: 230px; }
     .pod-col { display: flex; flex-direction: column; align-items: center; text-align: center; }
     .pod-name { font-size: 18px; font-weight: 900; color: var(--text); margin-bottom: 4px; }
     .pod-score { font-size: 14px; font-weight: 800; color: var(--muted); margin-bottom: 10px; }
-    .pod-bar {
-      width: 100%; border-radius: 16px 16px 8px 8px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-size: 28px; font-weight: 900; color: #fff; padding: 12px;
-    }
+    .pod-bar { width: 100%; border-radius: 16px 16px 8px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; color: #fff; padding: 12px; }
     .pod-1 { height: 155px; background: linear-gradient(180deg, #f59e0b, #d97706); box-shadow: 0 12px 28px rgba(245,158,11,0.34); }
     .pod-2 { height: 115px; background: linear-gradient(180deg, #64748b, #475569); }
     .pod-3 { height: 90px; background: linear-gradient(180deg, #c2410c, #9a3412); }
 
-    .mvp-banner {
-      padding: 16px 20px; border-radius: 16px;
-      background: linear-gradient(135deg, #eff6ff, #f0fdfa);
-      border: 2px solid #93c5fd; text-align: center;
-    }
+    .mvp-banner { padding: 16px 20px; border-radius: 16px; background: linear-gradient(135deg, #eff6ff, #f0fdfa); border: 2px solid #93c5fd; text-align: center; }
     .mvp-label { font-size: 13px; font-weight: 800; color: var(--teal); text-transform: uppercase; letter-spacing: 0.05em; }
     .mvp-names { font-size: 24px; font-weight: 900; color: var(--accent-dark); margin: 4px 0; }
     .mvp-sub { font-size: 14px; font-weight: 600; color: var(--muted); }
@@ -440,10 +446,7 @@
     /* Presentation Order */
     .order-list { display: flex; flex-direction: column; gap: 10px; margin: 12px 0 20px; }
     .order-row { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 14px; background: #f8fafc; border: 1.5px solid #e2e8f0; }
-    .order-num {
-      width: 38px; height: 38px; border-radius: 11px; background: var(--accent); color: #fff;
-      font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
+    .order-num { width: 38px; height: 38px; border-radius: 11px; background: var(--accent); color: #fff; font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .order-group-name { font-size: 21px; font-weight: 800; color: var(--text); }
 
     /* Forms & Tables */
@@ -454,11 +457,7 @@
     .textarea-box { min-height: 170px; resize: vertical; line-height: 1.5; }
     .field-row-2 { display: grid; grid-template-columns: 1fr 170px; gap: 10px; }
 
-    .attendance-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 7px; max-height: 210px; overflow-y: auto; padding: 8px;
-      background: #f8fafc; border-radius: 12px; border: 1px solid var(--border);
-    }
+    .attendance-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 7px; max-height: 210px; overflow-y: auto; padding: 8px; background: #f8fafc; border-radius: 12px; border: 1px solid var(--border); }
     .att-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: #fff; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
 
     .pin-change-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; background: #f8fafc; border-radius: 12px; flex-wrap: wrap; }
@@ -682,7 +681,8 @@
             <button id="btnBackToSetup" class="btn-outline">← Đổi nhóm</button>
             <button id="btnPickRotate" class="btn-primary" title="Quay luân phiên từng đội, mỗi lượt 1 thành viên mới">🔄 Luân phiên</button>
             <button id="btnPickAllTeams" class="btn-teal" title="Quay đồng loạt mỗi đội 1 đại diện mới">⚡ Đồng loạt</button>
-            <button id="btnTriggerPriv" class="btn-amber">👑 Đặc quyền</button>
+            <button id="btnOpenWager" class="btn-amber" title="Cược điểm lội ngược dòng">🎲 Cược điểm</button>
+            <button id="btnTriggerPriv" class="btn-outline" style="color:var(--amber);border-color:#fcd34d;">👑 Đặc quyền</button>
             <button id="btnOpenShowdown" class="btn-danger">⚔️ 1v1</button>
             <button id="btnOpenOrder" class="btn-outline">📋 Thứ tự</button>
           </div>
@@ -690,6 +690,14 @@
             <button id="btnOpenPodium" class="btn-outline" style="color:var(--teal);border-color:#99f6e4;">🏆 Vinh danh</button>
             <button id="btnOpenExport" class="btn-outline" style="color:var(--accent);border-color:#bfdbfe;">📊 Xuất điểm</button>
             <button id="btnResetScores" class="btn-outline" title="Đặt điểm nhóm, điểm cá nhân & khiên về 0">↺ Reset điểm</button>
+          </div>
+        </div>
+
+        <div id="wagerBanner" class="wager-banner hidden">
+          <div id="wagerBannerText">🎲 Vòng cược đang mở</div>
+          <div class="subbar-group">
+            <button id="btnSettleWager" class="btn-primary" style="padding:7px 14px;font-size:13px;">Chốt cược</button>
+            <button id="btnCancelWager" class="btn-outline" style="padding:7px 12px;font-size:13px;">Hủy cược</button>
           </div>
         </div>
 
@@ -757,6 +765,45 @@
 <!-- =========================================================
      MODALS
 ========================================================= -->
+<!-- Modal Cược điểm -->
+<div id="wagerModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title">🎲 Cược điểm lội ngược dòng</div>
+      <button class="close-btn" onclick="closeModal('wagerModal')">×</button>
+    </div>
+
+    <div class="wager-presets">
+      <span style="font-size:13px;font-weight:700;color:var(--muted);">Mức nhanh:</span>
+      <button class="btn-mini" onclick="applyWagerPreset(1)">Tất cả 1đ</button>
+      <button class="btn-mini" onclick="applyWagerPreset(2)">Tất cả 2đ</button>
+      <button class="btn-mini" onclick="applyWagerPreset(3)">Tất cả 3đ</button>
+      <button class="btn-outline" style="padding:5px 10px;font-size:12px;" onclick="toggleAllWagerGroups()">Bật/Tắt hết</button>
+    </div>
+
+    <div id="wagerList" class="wager-list"></div>
+
+    <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
+      <button class="btn-outline" onclick="closeModal('wagerModal')">Đóng</button>
+      <button id="btnStartWager" class="btn-amber">Bắt đầu cược</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Chốt cược -->
+<div id="wagerSettleModal" class="modal-backdrop hidden">
+  <div class="modal-box modal-wide">
+    <div class="modal-head">
+      <div class="modal-title">⚖️ Chốt kết quả vòng cược</div>
+      <button class="close-btn" onclick="closeModal('wagerSettleModal')">×</button>
+    </div>
+    <div id="wagerSettleList" class="wager-list"></div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button id="btnFinishWagerRound" class="btn-primary">Hoàn tất vòng cược</button>
+    </div>
+  </div>
+</div>
+
 <!-- Modal Thêm / Sửa lớp -->
 <div id="classEditorModal" class="modal-backdrop hidden">
   <div class="modal-box">
@@ -865,7 +912,7 @@
       <button class="close-btn" onclick="closeModal('allTeamsModal')">×</button>
     </div>
     <div id="allTeamsGrid" class="all-teams-grid"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap:wrap;gap:10px;">
       <span style="font-size:13px;color:var(--muted);font-weight:600;">Bấm Xong sẽ gắn khiên 🛡️ để lượt sau bốc người mới hoàn toàn.</span>
       <button id="btnAllTeamsDone" class="btn-primary">Xong (Gắn khiên 🛡️)</button>
     </div>
@@ -1109,7 +1156,7 @@ const USER_FIREBASE_CONFIG = {
 const DEFAULT_TEACHER_PIN = "2026";
 /* ========================================================================= */
 
-const STORAGE_KEY = "lop_hoc_random_v7";
+const STORAGE_KEY = "lop_hoc_random_v8";
 const UNLOCK_KEY = "lop_hoc_teacher_unlock_v5";
 const CLOUD_CLASSES_DOC = "__classes_sync__";
 const GRADE_ORDER = ["Khối 6", "Khối 7", "Khối 8", "Khối 9", "Khác"];
@@ -1154,7 +1201,8 @@ let state = {
   groups: [],         // [{ id, name, score, streak, leader, members }]
   indScores: {},
   shields: {},
-  rotationQueue: [],  // Danh sách groupId chưa lên trong vòng xoay luân phiên hiện tại
+  rotationQueue: [],
+  wagerRound: null,   // { active: true, stakes: { [groupId]: number }, settled: { [groupId]: "win"|"lose" } }
   swapSelection: null,
   privMode: { active: false, chooserGroupId: null },
   liveRoom: { active: false, pin: null, unsub: null, maxPerGroup: 10 },
@@ -1164,9 +1212,10 @@ let state = {
 let isSpinning = false;
 let skipRequested = false;
 let lastPickWinners = [];
-let activeActionCtx = null;   // { name, groupId, source, chooserId, countered }
-let showdownCtx = null;       // { groupAId, groupBId, nameA, nameB, winnerPicked }
-let allTeamsCtx = [];         // [{ groupId, name }]
+let activeActionCtx = null;
+let showdownCtx = null;
+let allTeamsCtx = [];
+let wagerDraft = {};
 let editingStudentCtx = null;
 let editingClassId = null;
 let lastScoredTrack = { groupId: null, time: 0 };
@@ -1306,6 +1355,7 @@ function saveCurrentSession() {
       indScores: state.indScores,
       shields: state.shields,
       rotationQueue: state.rotationQueue,
+      wagerRound: state.wagerRound,
       groupStage: state.groupStage,
       activeTab: state.activeTab,
       pickMode: state.pickMode,
@@ -1329,6 +1379,7 @@ function loadSessionForClass(classId) {
     state.indScores = s.indScores ? { ...s.indScores } : {};
     state.shields = s.shields ? { ...s.shields } : {};
     state.rotationQueue = Array.isArray(s.rotationQueue) ? [...s.rotationQueue] : [];
+    state.wagerRound = s.wagerRound ? JSON.parse(JSON.stringify(s.wagerRound)) : null;
     state.groupStage = s.groupStage === 2 && state.groups.length ? 2 : 1;
     state.activeTab = s.activeTab === "group" ? "group" : "pick";
     state.pickMode = s.pickMode === "reel" ? "reel" : "grid";
@@ -1341,6 +1392,7 @@ function loadSessionForClass(classId) {
   state.indScores = {};
   state.shields = {};
   state.rotationQueue = [];
+  state.wagerRound = null;
   state.groupStage = 1;
   state.activeTab = "pick";
   state.pickMode = "grid";
@@ -1369,6 +1421,7 @@ function loadLocalState() {
   try {
     const raw =
       localStorage.getItem(STORAGE_KEY) ||
+      localStorage.getItem("lop_hoc_random_v7") ||
       localStorage.getItem("lop_hoc_random_v6") ||
       localStorage.getItem("lop_hoc_random_v5") ||
       localStorage.getItem("lop_hoc_random_v4") ||
@@ -1846,6 +1899,7 @@ function initEmptyGroups(count) {
     id: `g${i + 1}`, name: `Nhóm ${i + 1}`, score: 0, streak: 0, leader: "", members: []
   }));
   state.rotationQueue = [];
+  state.wagerRound = null;
 }
 
 async function generateRandomGroups() {
@@ -2118,6 +2172,13 @@ function renderGroupBoard() {
   const leaders = getLeadingGroupIds();
   const priv = state.privMode;
   const ignoreShield = $("ignoreShieldChk").checked;
+  const wager = state.wagerRound?.active ? state.wagerRound : null;
+
+  $("wagerBanner").classList.toggle("hidden", !wager);
+  if (wager) {
+    const count = Object.keys(wager.stakes || {}).length;
+    $("wagerBannerText").textContent = `🎲 Vòng cược đang mở (${count} nhóm tham gia — Đúng cộng đúng mức cược, Sai trừ đúng mức cược)`;
+  }
 
   $("privBanner").classList.toggle("hidden", !priv.active);
   if (priv.active) {
@@ -2129,6 +2190,8 @@ function renderGroupBoard() {
     const isLeading = leaders.includes(g.id);
     const isLocked = priv.active && priv.chooserGroupId === g.id;
     const streakHtml = (g.streak || 0) >= 3 ? `<span class="streak-badge" title="Chuỗi ghi điểm liên tiếp">🔥 x${g.streak}</span>` : "";
+    const stake = wager?.stakes?.[g.id];
+    const wagerHtml = stake ? `<span class="wager-tag">🎲 ${stake}đ</span>` : "";
 
     const rows = g.members.map((m) => {
       const abs = isAbsent(m);
@@ -2157,6 +2220,7 @@ function renderGroupBoard() {
         <div class="group-header">
           <div class="group-title-box">
             <span class="group-title" data-rename-group="${g.id}" title="Bấm để đổi tên nhóm">${isLeading ? "👑 " : ""}${esc(g.name)}</span>
+            ${wagerHtml}
             ${streakHtml}
           </div>
           <div class="score-ctrl">
@@ -2173,13 +2237,142 @@ function renderGroupBoard() {
   }).join("");
 }
 
+/* ----------------- TÍNH NĂNG CƯỢC ĐIỂM ----------------- */
+function openWagerModal() {
+  if (!state.groups.length) return;
+  wagerDraft = {};
+  state.groups.forEach((g) => {
+    const existing = state.wagerRound?.active ? state.wagerRound.stakes?.[g.id] : null;
+    wagerDraft[g.id] = { enabled: !!existing, stake: existing || 1 };
+  });
+  renderWagerDraftList();
+  openModal("wagerModal");
+}
+
+function renderWagerDraftList() {
+  $("wagerList").innerHTML = state.groups.map((g) => {
+    const item = wagerDraft[g.id] || { enabled: false, stake: 1 };
+    return `
+      <div class="wager-row ${item.enabled ? "active" : ""}">
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:800;font-size:15px;">
+          <input type="checkbox" ${item.enabled ? "checked" : ""} onchange="toggleWagerGroup('${g.id}', this.checked)" style="width:18px;height:18px;accent-color:var(--amber);" />
+          <span>${esc(g.name)}</span>
+          <span class="count-tag">${g.score}đ</span>
+        </label>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="font-size:13px;color:var(--muted);font-weight:700;">Cược:</span>
+          <input type="number" min="1" max="10" class="wager-stake-input" value="${item.stake}" onchange="setWagerGroupStake('${g.id}', this.value)" />
+          <span style="font-size:13px;font-weight:700;">đ</span>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function toggleWagerGroup(groupId, checked) {
+  if (!wagerDraft[groupId]) wagerDraft[groupId] = { enabled: false, stake: 1 };
+  wagerDraft[groupId].enabled = checked;
+  renderWagerDraftList();
+}
+
+function setWagerGroupStake(groupId, val) {
+  const n = Math.max(1, Math.min(10, parseInt(val, 10) || 1));
+  if (!wagerDraft[groupId]) wagerDraft[groupId] = { enabled: true, stake: n };
+  wagerDraft[groupId].stake = n;
+  wagerDraft[groupId].enabled = true;
+  renderWagerDraftList();
+}
+
+function applyWagerPreset(stake) {
+  state.groups.forEach((g) => { wagerDraft[g.id] = { enabled: true, stake }; });
+  renderWagerDraftList();
+  playTick();
+}
+
+function toggleAllWagerGroups() {
+  const allOn = state.groups.every((g) => wagerDraft[g.id]?.enabled);
+  state.groups.forEach((g) => {
+    wagerDraft[g.id] = { enabled: !allOn, stake: wagerDraft[g.id]?.stake || 1 };
+  });
+  renderWagerDraftList();
+}
+
+function startWagerRound() {
+  const stakes = {};
+  Object.entries(wagerDraft).forEach(([gid, item]) => {
+    if (item.enabled) stakes[gid] = Math.max(1, Math.min(10, parseInt(item.stake, 10) || 1));
+  });
+  if (!Object.keys(stakes).length) { alert("Hãy chọn ít nhất 1 nhóm để cược điểm!"); return; }
+  state.wagerRound = { active: true, stakes, settled: {} };
+  saveCurrentSession();
+  closeModal("wagerModal");
+  playLockOn();
+  renderGroupBoard();
+}
+
+function cancelWagerRound() {
+  state.wagerRound = null;
+  saveCurrentSession();
+  renderGroupBoard();
+}
+
+function openWagerSettleModal() {
+  if (!state.wagerRound?.active) return;
+  renderWagerSettleList();
+  openModal("wagerSettleModal");
+}
+
+function renderWagerSettleList() {
+  const wager = state.wagerRound;
+  if (!wager) return;
+  const entries = Object.entries(wager.stakes || {});
+  $("wagerSettleList").innerHTML = entries.map(([gid, stake]) => {
+    const g = state.groups.find((x) => x.id === gid);
+    if (!g) return "";
+    const done = wager.settled?.[gid];
+    return `
+      <div class="wager-row ${done ? "active" : ""}">
+        <div>
+          <strong style="font-size:16px;">${esc(g.name)}</strong>
+          <span class="count-tag" style="margin-left:6px;">${g.score}đ</span>
+          <span class="wager-tag" style="margin-left:6px;">Cược ${stake}đ</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          ${done
+            ? `<span class="saved-dot">${done === "win" ? "✓ Đã cộng +" + stake + "đ" : "✕ Đã trừ −" + stake + "đ"}</span>`
+            : `
+              <button class="sc-btn plus" onclick="settleWagerGroup('${gid}', 'win')">✓ Đúng (+${stake})</button>
+              <button class="sc-btn minus" onclick="settleWagerGroup('${gid}', 'lose')">✕ Sai (−${stake})</button>
+            `
+          }
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function settleWagerGroup(groupId, outcome) {
+  const wager = state.wagerRound;
+  if (!wager?.active || wager.settled?.[groupId]) return;
+  const stake = wager.stakes[groupId] || 1;
+  wager.settled[groupId] = outcome;
+  applyGroupScoreDelta(groupId, outcome === "win" ? stake : -stake);
+  if (outcome === "win") fireConfetti(50);
+  renderWagerSettleList();
+  renderGroupBoard();
+}
+
+function finishWagerRound() {
+  state.wagerRound = null;
+  saveCurrentSession();
+  closeModal("wagerSettleModal");
+  renderGroupBoard();
+}
+
 function pickRandomMemberOfGroup(groupId, excludeName = null) {
   const g = state.groups.find((x) => x.id === groupId);
   if (!g) return null;
   const available = g.members.filter((m) => !isAbsent(m) && m !== excludeName);
   if (!available.length) return null;
   const unshielded = available.filter((m) => !state.shields[m]);
-  // Nếu tất cả thành viên trong nhóm đều đã có khiên 🛡️, tự động mở vòng mới cho nhóm đó
   let pool = unshielded;
   if (!pool.length) {
     g.members.forEach((m) => delete state.shields[m]);
@@ -2208,29 +2401,23 @@ async function randomPickInGroup(groupId, source = "random") {
   openActionModal(winner, groupId, source);
 }
 
-/* ----------------- TÍNH NĂNG 1: QUAY LUÂN PHIÊN TỪNG ĐỘI ----------------- */
+/* ----------------- QUAY LUÂN PHIÊN & ĐỒNG LOẠT ----------------- */
 async function pickRotatingTeam() {
   const validGroups = state.groups.filter((g) => g.members.some((m) => !isAbsent(m)));
   if (!validGroups.length) { alert("Không có học sinh nào có mặt trong các nhóm!"); return; }
 
-  // Lọc các đội hợp lệ còn trong hàng đợi vòng xoay hiện tại
   state.rotationQueue = state.rotationQueue.filter((id) => validGroups.some((g) => g.id === id));
-  if (!state.rotationQueue.length) {
-    // Bắt đầu vòng xoay mới: lấy đúng thứ tự các nhóm (Nhóm 1 -> 2 -> 3 -> 4...)
-    state.rotationQueue = validGroups.map((g) => g.id);
-  }
+  if (!state.rotationQueue.length) state.rotationQueue = validGroups.map((g) => g.id);
   const nextGroupId = state.rotationQueue.shift();
   saveCurrentSession();
   await randomPickInGroup(nextGroupId, "rotate");
 }
 
-/* ----------------- TÍNH NĂNG 2: QUAY ĐỒNG LOẠT CẢ CÁC ĐỘI ----------------- */
 async function pickAllTeamsSimultaneously() {
   const validGroups = state.groups.filter((g) => g.members.some((m) => !isAbsent(m)));
   if (!validGroups.length) { alert("Không có học sinh nào có mặt trong các nhóm!"); return; }
 
-  const picks = [];
-  const maps = [];
+  const picks = [], maps = [];
   for (const g of validGroups) {
     const p = pickRandomMemberOfGroup(g.id);
     if (!p) continue;
@@ -2239,22 +2426,19 @@ async function pickAllTeamsSimultaneously() {
     maps.push({ rows, map: Object.fromEntries(rows.map((r) => [r.dataset.bm, r])) });
   }
 
-  // Quét sáng song song toàn bộ các cột nhóm cùng lúc
   for (let i = 0; i < 12; i++) {
     picks.forEach((p, idx) => {
       const rnd = p.available[Math.floor(Math.random() * p.available.length)];
       maps[idx].rows.forEach((r) => r.classList.remove("scan-active"));
       maps[idx].map[rnd]?.classList.add("scan-active");
     });
-    playTick();
-    await sleep(75 + i * 15);
+    playTick(); await sleep(75 + i * 15);
   }
   picks.forEach((p, idx) => {
     maps[idx].rows.forEach((r) => r.classList.remove("scan-active"));
     maps[idx].map[p.name]?.classList.add("scan-active");
   });
-  playWin();
-  await sleep(340);
+  playWin(); await sleep(340);
   picks.forEach((p, idx) => maps[idx].map[p.name]?.classList.remove("scan-active"));
 
   allTeamsCtx = picks.map((p) => ({ groupId: p.groupId, name: p.name }));
@@ -2266,15 +2450,16 @@ function renderAllTeamsModal() {
   $("allTeamsGrid").innerHTML = allTeamsCtx.map((item, idx) => {
     const g = state.groups.find((x) => x.id === item.groupId);
     const ind = state.indScores[item.name] || 0;
+    const stake = state.wagerRound?.active ? state.wagerRound.stakes?.[item.groupId] : null;
     return `
       <div class="at-card">
         <div>
-          <div class="at-group">${esc(g ? g.name : "")} (${g ? g.score : 0}đ)</div>
+          <div class="at-group">${esc(g ? g.name : "")} (${g ? g.score : 0}đ)${stake ? ` • 🎲 ${stake}đ` : ""}</div>
           <div class="at-name">${esc(item.name)}</div>
           <div style="font-size:13px;font-weight:700;color:var(--muted);margin-top:4px;">Điểm cá nhân: ${ind > 0 ? "+" + ind : ind}</div>
         </div>
         <div class="at-btns">
-          <button class="sc-btn plus" onclick="scoreAllTeamsItem(${idx}, 'grp', 1)">+1 Nhóm</button>
+          <button class="sc-btn plus" onclick="scoreAllTeamsItem(${idx}, 'grp', ${stake || 1})">+${stake || 1} Nhóm</button>
           <button class="sc-btn plus" onclick="scoreAllTeamsItem(${idx}, 'ind', 1)">+1 CN</button>
           <button class="sc-btn" style="font-size:13px;" onclick="repickAllTeamsItem(${idx})">Vắng / Đổi</button>
         </div>
@@ -2285,29 +2470,19 @@ function renderAllTeamsModal() {
 function scoreAllTeamsItem(idx, type, delta) {
   const item = allTeamsCtx[idx];
   if (!item) return;
-  if (type === "ind") {
-    state.indScores[item.name] = (state.indScores[item.name] || 0) + delta;
-    playTick();
-    saveCurrentSession();
-  } else {
-    applyGroupScoreDelta(item.groupId, delta);
-  }
-  renderAllTeamsModal();
-  renderGroupBoard();
+  if (type === "ind") { state.indScores[item.name] = (state.indScores[item.name] || 0) + delta; playTick(); saveCurrentSession(); }
+  else applyGroupScoreDelta(item.groupId, delta);
+  renderAllTeamsModal(); renderGroupBoard();
 }
 
 function repickAllTeamsItem(idx) {
   const item = allTeamsCtx[idx];
   if (!item) return;
-  if (confirm(`Đánh dấu ${item.name} vắng mặt và bốc đại diện khác?`)) {
-    setAbsent(item.name, true);
-  }
+  if (confirm(`Đánh dấu ${item.name} vắng mặt và bốc đại diện khác?`)) setAbsent(item.name, true);
   const picked = pickRandomMemberOfGroup(item.groupId, item.name);
   if (!picked) { alert("Không còn thành viên nào khác trong nhóm này!"); return; }
   item.name = picked.winner;
-  playTick();
-  renderAllTeamsModal();
-  renderGroupBoard();
+  playTick(); renderAllTeamsModal(); renderGroupBoard();
 }
 
 /* ----------------- ĐẶC QUYỀN CHỈ ĐỊNH & PHẢN CÔNG ----------------- */
@@ -2318,8 +2493,7 @@ function activatePrivilegeMode() {
   state.privMode = { active: true, chooserGroupId: def };
   $("privChooserSelect").innerHTML = state.groups.map((g) => `<option value="${g.id}">${esc(g.name)} (${g.score}đ)</option>`).join("");
   $("privChooserSelect").value = def;
-  playTick();
-  renderGroupBoard();
+  playTick(); renderGroupBoard();
 }
 
 async function handleBoardMemberClick(groupId, name) {
@@ -2349,16 +2523,14 @@ function openActionModal(name, groupId, source, chooserId = null) {
   const g = state.groups.find((x) => x.id === groupId);
   activeActionCtx = { name, groupId, source, chooserId, countered: false };
 
-  const counterBox = $("counterBox");
-  const counterBtn = $("btnCounterAttack");
+  const counterBox = $("counterBox"), counterBtn = $("btnCounterAttack");
   if (source === "priv" && chooserId) {
     const ch = state.groups.find((x) => x.id === chooserId);
     $("actTag").textContent = "🎯 KHÓA MỤC TIÊU";
     $("actTag").style.background = "var(--amber-soft)"; $("actTag").style.color = "var(--amber)";
     $("actSub").textContent = `${g.name} • Chỉ định bởi ${ch ? ch.name : "nhóm dẫn đầu"}`;
     $("counterDesc").textContent = `Trả lời đúng: +1đ cho ${g.name} và −1đ của ${ch ? ch.name : "nhóm chỉ định"}`;
-    counterBtn.disabled = false;
-    counterBtn.textContent = "⚡ Phản công!";
+    counterBtn.disabled = false; counterBtn.textContent = "⚡ Phản công!";
     counterBox.classList.remove("hidden");
   } else if (source === "rotate") {
     $("actTag").textContent = "🔄 LƯỢT LUÂN PHIÊN";
@@ -2388,14 +2560,9 @@ function syncActionModalScores() {
 
 function adjustActionScore(type, delta) {
   if (!activeActionCtx) return;
-  if (type === "ind") {
-    state.indScores[activeActionCtx.name] = (state.indScores[activeActionCtx.name] || 0) + delta;
-    playTick(); saveCurrentSession();
-  } else {
-    applyGroupScoreDelta(activeActionCtx.groupId, delta);
-  }
-  syncActionModalScores();
-  renderGroupBoard();
+  if (type === "ind") { state.indScores[activeActionCtx.name] = (state.indScores[activeActionCtx.name] || 0) + delta; playTick(); saveCurrentSession(); }
+  else applyGroupScoreDelta(activeActionCtx.groupId, delta);
+  syncActionModalScores(); renderGroupBoard();
 }
 
 function executeCounterAttack() {
@@ -2410,29 +2577,23 @@ function executeCounterAttack() {
 
   playCounter(); fireConfetti(90);
   showDethroneToast(`⚡ ${targetG.name} phản công thành công! (+1đ / −1đ ${chooserG.name})`);
-
-  $("btnCounterAttack").disabled = true;
-  $("btnCounterAttack").textContent = "✓ Đã phản công!";
-  syncActionModalScores();
-  renderGroupBoard();
+  $("btnCounterAttack").disabled = true; $("btnCounterAttack").textContent = "✓ Đã phản công!";
+  syncActionModalScores(); renderGroupBoard();
 }
 
-/* ----------------- THÁCH ĐẤU 1V1 GIỮA 2 NHÓM ----------------- */
+/* ----------------- THÁCH ĐẤU 1V1 ----------------- */
 function openShowdownPicker() {
   if (state.groups.length < 2) { alert("Cần ít nhất 2 nhóm để thách đấu 1v1!"); return; }
   const opts = state.groups.map((g) => `<option value="${g.id}">${esc(g.name)} (${g.score}đ)</option>`).join("");
-  $("sdGroupASelect").innerHTML = opts;
-  $("sdGroupBSelect").innerHTML = opts;
+  $("sdGroupASelect").innerHTML = opts; $("sdGroupBSelect").innerHTML = opts;
   const sorted = [...state.groups].sort((a, b) => b.score - a.score);
-  $("sdGroupASelect").value = sorted[0].id;
-  $("sdGroupBSelect").value = sorted[1].id;
+  $("sdGroupASelect").value = sorted[0].id; $("sdGroupBSelect").value = sorted[1].id;
   openModal("showdownPickModal");
 }
 
 function randomizeShowdownGroups() {
   const pair = shuffle(state.groups).slice(0, 2);
-  $("sdGroupASelect").value = pair[0].id;
-  $("sdGroupBSelect").value = pair[1].id;
+  $("sdGroupASelect").value = pair[0].id; $("sdGroupBSelect").value = pair[1].id;
   playTick();
 }
 
@@ -2453,17 +2614,14 @@ async function startShowdownBattle() {
     const rB = pickB.available[Math.floor(Math.random() * pickB.available.length)];
     rowsA.forEach((r) => r.classList.remove("scan-active"));
     rowsB.forEach((r) => r.classList.remove("scan-active-b"));
-    mapA[rA]?.classList.add("scan-active");
-    mapB[rB]?.classList.add("scan-active-b");
+    mapA[rA]?.classList.add("scan-active"); mapB[rB]?.classList.add("scan-active-b");
     playTick(); await sleep(75 + i * 16);
   }
   rowsA.forEach((r) => r.classList.remove("scan-active"));
   rowsB.forEach((r) => r.classList.remove("scan-active-b"));
-  mapA[pickA.winner]?.classList.add("scan-active");
-  mapB[pickB.winner]?.classList.add("scan-active-b");
+  mapA[pickA.winner]?.classList.add("scan-active"); mapB[pickB.winner]?.classList.add("scan-active-b");
   playLockOn(); await sleep(360);
-  mapA[pickA.winner]?.classList.remove("scan-active");
-  mapB[pickB.winner]?.classList.remove("scan-active-b");
+  mapA[pickA.winner]?.classList.remove("scan-active"); mapB[pickB.winner]?.classList.remove("scan-active-b");
 
   showdownCtx = { groupAId: gAId, groupBId: gBId, nameA: pickA.winner, nameB: pickB.winner, winnerPicked: false };
   renderShowdownResultModal();
@@ -2474,12 +2632,9 @@ function renderShowdownResultModal() {
   if (!showdownCtx) return;
   const gA = state.groups.find((g) => g.id === showdownCtx.groupAId);
   const gB = state.groups.find((g) => g.id === showdownCtx.groupBId);
-  $("sdResGroupA").textContent = `${gA.name} (${gA.score}đ)`;
-  $("sdResNameA").textContent = showdownCtx.nameA;
-  $("sdResGroupB").textContent = `${gB.name} (${gB.score}đ)`;
-  $("sdResNameB").textContent = showdownCtx.nameB;
-  $("btnSdWinA").disabled = showdownCtx.winnerPicked;
-  $("btnSdWinB").disabled = showdownCtx.winnerPicked;
+  $("sdResGroupA").textContent = `${gA.name} (${gA.score}đ)`; $("sdResNameA").textContent = showdownCtx.nameA;
+  $("sdResGroupB").textContent = `${gB.name} (${gB.score}đ)`; $("sdResNameB").textContent = showdownCtx.nameB;
+  $("btnSdWinA").disabled = showdownCtx.winnerPicked; $("btnSdWinB").disabled = showdownCtx.winnerPicked;
   $("btnSdWinA").textContent = showdownCtx.winnerPicked ? "Đã chấm điểm" : "🏆 Thắng (+1 Nhóm, +1 CN)";
   $("btnSdWinB").textContent = showdownCtx.winnerPicked ? "Đã chấm điểm" : "🏆 Thắng (+1 Nhóm, +1 CN)";
 }
@@ -2491,9 +2646,7 @@ function awardShowdownWinner(side) {
   const name = side === "A" ? showdownCtx.nameA : showdownCtx.nameB;
   state.indScores[name] = (state.indScores[name] || 0) + 1;
   applyGroupScoreDelta(gId, 1, { silentSound: true });
-  playWin(); fireConfetti(90);
-  renderShowdownResultModal();
-  renderGroupBoard();
+  playWin(); fireConfetti(90); renderShowdownResultModal(); renderGroupBoard();
 }
 
 function adjustSdScore(side, type, delta) {
@@ -2513,11 +2666,10 @@ function repickShowdownSide(side) {
   playTick(); renderShowdownResultModal(); renderGroupBoard();
 }
 
-/* ----------------- BỐC THỨ TỰ THUYẾT TRÌNH & VINH DANH ----------------- */
+/* ----------------- THỨ TỰ & VINH DANH ----------------- */
 async function openPresentationOrder() {
   if (!state.groups.length) return;
-  openModal("orderModal");
-  await animatePresentationOrder();
+  openModal("orderModal"); await animatePresentationOrder();
 }
 async function animatePresentationOrder() {
   $("btnShuffleOrder").disabled = true;
@@ -2542,15 +2694,9 @@ function openPodiumModal() {
     <div class="pod-col">
       <div class="pod-name">${esc(g.name)}</div>
       <div class="pod-score">${g.score} điểm</div>
-      <div class="pod-bar ${barCls}">
-        <div>${medal}</div>
-        <div style="font-size:15px;opacity:0.9;margin-top:4px;">Hạng ${rank}</div>
-      </div>
+      <div class="pod-bar ${barCls}"><div>${medal}</div><div style="font-size:15px;opacity:0.9;margin-top:4px;">Hạng ${rank}</div></div>
     </div>`;
-  $("podiumStage").innerHTML =
-    makeCol(sortedGroups[1], 2, "pod-2", "🥈") +
-    makeCol(sortedGroups[0], 1, "pod-1", "👑") +
-    makeCol(sortedGroups[2], 3, "pod-3", "🥉");
+  $("podiumStage").innerHTML = makeCol(sortedGroups[1], 2, "pod-2", "🥈") + makeCol(sortedGroups[0], 1, "pod-1", "👑") + makeCol(sortedGroups[2], 3, "pod-3", "🥉");
 
   const cls = getCurrentClass(), groupOf = {};
   state.groups.forEach((g) => g.members.forEach((m) => (groupOf[m] = g.name)));
@@ -2558,33 +2704,26 @@ function openPodiumModal() {
   cls.students.forEach((s) => { if ((state.indScores[s] || 0) > maxInd) maxInd = state.indScores[s]; });
   if (maxInd > 0) {
     const mvps = cls.students.filter((s) => (state.indScores[s] || 0) === maxInd);
-    $("mvpBanner").innerHTML = `
-      <div class="mvp-label">🌟 MVP Cá nhân xuất sắc nhất tiết</div>
-      <div class="mvp-names">${mvps.map((m) => esc(m)).join(" • ")}</div>
-      <div class="mvp-sub">+${maxInd} điểm cá nhân${mvps.length === 1 && groupOf[mvps[0]] ? " (" + esc(groupOf[mvps[0]]) + ")" : ""}</div>`;
+    $("mvpBanner").innerHTML = `<div class="mvp-label">🌟 MVP Cá nhân xuất sắc nhất tiết</div><div class="mvp-names">${mvps.map((m) => esc(m)).join(" • ")}</div><div class="mvp-sub">+${maxInd} điểm cá nhân${mvps.length === 1 && groupOf[mvps[0]] ? " (" + esc(groupOf[mvps[0]]) + ")" : ""}</div>`;
   } else {
     $("mvpBanner").innerHTML = `<div class="mvp-label">🌟 MVP Cá nhân</div><div class="mvp-sub" style="margin-top:4px;">Chưa có học sinh nào ghi điểm cá nhân trong tiết này.</div>`;
   }
   openModal("podiumModal"); playWin(); fireConfetti(120);
 }
 
-/* ----------------- CHỈNH NHANH 1 HỌC SINH & EXPORT ----------------- */
+/* ----------------- CHỈNH NHANH & EXPORT ----------------- */
 function openStudentEditModal(groupId, name) {
   const g = state.groups.find((x) => x.id === groupId);
   editingStudentCtx = { groupId, name };
-  $("editStName").textContent = name;
-  $("editStGroup").textContent = g ? g.name : "";
+  $("editStName").textContent = name; $("editStGroup").textContent = g ? g.name : "";
   $("editMoveGroupSelect").innerHTML = state.groups.map((grp) => `<option value="${grp.id}">${esc(grp.name)}</option>`).join("");
   $("editMoveGroupSelect").value = groupId;
   syncEditModal(); openModal("studentEditModal");
 }
 function syncEditModal() {
   if (!editingStudentCtx) return;
-  const { groupId, name } = editingStudentCtx;
-  const g = state.groups.find((x) => x.id === groupId);
-  const ind = state.indScores[name] || 0;
-  $("editIndVal").textContent = ind > 0 ? `+${ind}` : `${ind}`;
-  $("editGrpVal").textContent = g ? g.score : 0;
+  const { groupId, name } = editingStudentCtx, g = state.groups.find((x) => x.id === groupId), ind = state.indScores[name] || 0;
+  $("editIndVal").textContent = ind > 0 ? `+${ind}` : `${ind}`; $("editGrpVal").textContent = g ? g.score : 0;
   $("btnEditToggleAbsent").textContent = isAbsent(name) ? "Đánh dấu Có mặt" : "Báo vắng";
   $("btnEditToggleLeader").textContent = g?.leader === name ? "Bỏ Nhóm trưởng" : "Đặt Nhóm trưởng";
   $("btnEditToggleShield").textContent = state.shields[name] ? "Gỡ khiên 🛡️" : "Gắn khiên 🛡️";
@@ -2613,41 +2752,31 @@ function openExportModal() {
 
 /* ----------------- STUDENT PORTAL ----------------- */
 function showStudentPortal(autoPin = "") {
-  $("teacherLockView").classList.add("hidden");
-  $("classHubView").classList.add("hidden");
-  $("teacherApp").classList.add("hidden");
-  $("studentApp").classList.remove("hidden");
-  $("stStepPin").classList.remove("hidden");
-  $("stStepName").classList.add("hidden");
-  $("stStepGroup").classList.add("hidden");
-  $("stStepClosed").classList.add("hidden");
+  $("teacherLockView").classList.add("hidden"); $("classHubView").classList.add("hidden"); $("teacherApp").classList.add("hidden");
+  $("studentApp").classList.remove("hidden"); $("stStepPin").classList.remove("hidden");
+  $("stStepName").classList.add("hidden"); $("stStepGroup").classList.add("hidden"); $("stStepClosed").classList.add("hidden");
   $("stPinError").textContent = "";
-  if (autoPin) { $("stPinInput").value = autoPin; studentJoinByPin(); }
-  else $("stPinInput").focus();
+  if (autoPin) { $("stPinInput").value = autoPin; studentJoinByPin(); } else $("stPinInput").focus();
 }
 async function studentJoinByPin() {
   const pin = $("stPinInput").value.trim();
   if (!/^\d{4}$/.test(pin)) { $("stPinError").textContent = "Nhập đúng mã phòng gồm 4 số."; return; }
-  $("stPinError").textContent = "Đang vào phòng...";
-  stPortal.pin = pin;
+  $("stPinError").textContent = "Đang vào phòng..."; stPortal.pin = pin;
   try {
-    const ref = db.collection("rooms").doc(pin);
-    const doc = await ref.get();
+    const ref = db.collection("rooms").doc(pin), doc = await ref.get();
     if (!doc.exists) { $("stPinError").textContent = "Không tìm thấy phòng này."; return; }
     stPortal.unsub = ref.onSnapshot((snap) => { if (snap.exists) handleStudentRoomUpdate(snap.data()); });
   } catch (err) { $("stPinError").textContent = "Lỗi kết nối: " + err.message; }
 }
 function handleStudentRoomUpdate(data) {
-  stPortal.roomData = data;
-  $("stPinError").textContent = ""; $("stStepPin").classList.add("hidden");
+  stPortal.roomData = data; $("stPinError").textContent = ""; $("stStepPin").classList.add("hidden");
   if (data.status === "closed") {
     $("stStepName").classList.add("hidden"); $("stStepGroup").classList.add("hidden"); $("stStepClosed").classList.remove("hidden");
     const gIdx = stPortal.selectedName ? data.assignments?.[stPortal.selectedName] : undefined;
     $("stClosedTitle").textContent = gIdx !== undefined ? `Em thuộc Nhóm ${gIdx + 1}` : "Phòng chọn nhóm đã đóng";
     return;
   }
-  $("stStepClosed").classList.add("hidden");
-  $("stClassTitle").textContent = `${data.className || "Lớp học"} — Chọn tên của em`;
+  $("stStepClosed").classList.add("hidden"); $("stClassTitle").textContent = `${data.className || "Lớp học"} — Chọn tên của em`;
   if (!stPortal.selectedName) { $("stStepName").classList.remove("hidden"); $("stStepGroup").classList.add("hidden"); renderStudentNameGrid(); }
   else { $("stStepName").classList.add("hidden"); $("stStepGroup").classList.remove("hidden"); $("stMyNameDisplay").textContent = stPortal.selectedName; renderStudentGroupGrid(); }
 }
@@ -2668,32 +2797,23 @@ function renderStudentGroupGrid() {
     const isMine = myGroup === idx, isFull = members.length >= data.maxPerGroup && !isMine;
     return `
       <div class="st-group-card ${isFull ? "full" : ""}" style="${isMine ? "border-color:var(--teal);background:var(--teal-soft);" : ""}">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:18px;color:var(--accent-dark);">Nhóm ${idx + 1}</strong>
-          <span class="count-tag">${members.length}/${data.maxPerGroup}</span>
-        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:18px;color:var(--accent-dark);">Nhóm ${idx + 1}</strong><span class="count-tag">${members.length}/${data.maxPerGroup}</span></div>
         <div style="font-size:13px;color:var(--muted);min-height:38px;line-height:1.5;">${members.length ? members.map((m) => esc(m)).join(", ") : "Chưa có ai"}</div>
-        <button class="${isMine ? "btn-teal" : "btn-primary"}" ${isFull || isMine ? "disabled" : ""} data-stgrp="${idx}">
-          ${isMine ? "✓ Đang ở nhóm này" : isFull ? "Đã đủ người" : "Vào Nhóm " + (idx + 1)}
-        </button>
+        <button class="${isMine ? "btn-teal" : "btn-primary"}" ${isFull || isMine ? "disabled" : ""} data-stgrp="${idx}">${isMine ? "✓ Đang ở nhóm này" : isFull ? "Đã đủ người" : "Vào Nhóm " + (idx + 1)}</button>
       </div>`;
   }).join("");
 }
 async function studentChooseGroup(gIdx) {
-  const name = stPortal.selectedName, pin = stPortal.pin;
-  $("stGroupMsg").textContent = "";
+  const name = stPortal.selectedName, pin = stPortal.pin; $("stGroupMsg").textContent = "";
   try {
     const ref = db.collection("rooms").doc(pin);
     await db.runTransaction(async (tx) => {
-      const doc = await tx.get(ref);
-      if (!doc.exists) throw new Error("Phòng không tồn tại.");
-      const d = doc.data();
-      if (d.status !== "open") throw new Error("Phòng đã đóng.");
+      const doc = await tx.get(ref); if (!doc.exists) throw new Error("Phòng không tồn tại.");
+      const d = doc.data(); if (d.status !== "open") throw new Error("Phòng đã đóng.");
       const asg = { ...(d.assignments || {}) };
       const count = Object.values(asg).filter((v) => v === gIdx).length;
       if (asg[name] !== gIdx && count >= d.maxPerGroup) throw new Error(`Nhóm ${gIdx + 1} vừa đầy, chọn nhóm khác nhé!`);
-      asg[name] = gIdx;
-      tx.update(ref, { assignments: asg, updatedAt: Date.now() });
+      asg[name] = gIdx; tx.update(ref, { assignments: asg, updatedAt: Date.now() });
     });
   } catch (err) { $("stGroupMsg").textContent = err.message; }
 }
@@ -2702,14 +2822,9 @@ async function studentChooseGroup(gIdx) {
 function renderSettingsModal() {
   const cls = getCurrentClass();
   $("settingsClassTitle").textContent = `Cài đặt — ${cls.name}`;
-  $("soundToggleChk").checked = state.soundOn;
-  $("newTeacherPinInput").value = state.teacherPin;
+  $("soundToggleChk").checked = state.soundOn; $("newTeacherPinInput").value = state.teacherPin;
   $("attSummaryLabel").textContent = `Điểm danh nhanh (${getPresentStudents().length}/${cls.students.length} có mặt):`;
-  $("attendanceGrid").innerHTML = cls.students.map((n) => `
-    <label class="att-item">
-      <input type="checkbox" data-att="${esc(n)}" ${!isAbsent(n) ? "checked" : ""} />
-      <span>${esc(n)}</span>
-    </label>`).join("");
+  $("attendanceGrid").innerHTML = cls.students.map((n) => `<label class="att-item"><input type="checkbox" data-att="${esc(n)}" ${!isAbsent(n) ? "checked" : ""} /><span>${esc(n)}</span></label>`).join("");
 }
 
 /* ----------------- EVENTS ----------------- */
@@ -2717,8 +2832,7 @@ function bindEvents() {
   $("btnUnlockTeacher").onclick = () => tryUnlockTeacher();
   $("teacherPinInput").onkeydown = (e) => { if (e.key === "Enter") tryUnlockTeacher(); };
   $("btnGoStudentFromLock").onclick = () => showStudentPortal("");
-  $("btnHubLock").onclick = () => lockTeacherApp();
-  $("btnLockFromSettings").onclick = () => lockTeacherApp();
+  $("btnHubLock").onclick = () => lockTeacherApp(); $("btnLockFromSettings").onclick = () => lockTeacherApp();
 
   $("hubSearchInput").oninput = () => renderClassHub();
   $("btnHubAddClass").onclick = () => openClassEditor(null);
@@ -2730,39 +2844,21 @@ function bindEvents() {
     if (card) enterClass(card.dataset.openClass);
   };
   $("btnOpenHub").onclick = () => openClassHub();
+  $("btnEdSaveClass").onclick = () => saveClassEditor(); $("btnEdDeleteClass").onclick = () => deleteEditingClass();
 
-  $("btnEdSaveClass").onclick = () => saveClassEditor();
-  $("btnEdDeleteClass").onclick = () => deleteEditingClass();
-
-  $("navPick").onclick = () => {
-    state.activeTab = "pick";
-    $("navPick").classList.add("active"); $("navGroup").classList.remove("active");
-    $("viewPick").classList.remove("hidden"); $("viewGroup").classList.add("hidden");
-    saveCurrentSession();
-  };
-  $("navGroup").onclick = () => {
-    state.activeTab = "group";
-    $("navGroup").classList.add("active"); $("navPick").classList.remove("active");
-    $("viewGroup").classList.remove("hidden"); $("viewPick").classList.add("hidden");
-    saveCurrentSession();
-  };
-  $("btnFullscreen").onclick = () => {
-    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-    else document.exitFullscreen?.();
-  };
+  $("navPick").onclick = () => { state.activeTab = "pick"; $("navPick").classList.add("active"); $("navGroup").classList.remove("active"); $("viewPick").classList.remove("hidden"); $("viewGroup").classList.add("hidden"); saveCurrentSession(); };
+  $("navGroup").onclick = () => { state.activeTab = "group"; $("navGroup").classList.add("active"); $("navPick").classList.remove("active"); $("viewGroup").classList.remove("hidden"); $("viewPick").classList.add("hidden"); saveCurrentSession(); };
+  $("btnFullscreen").onclick = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); };
 
   // Picker
   $("btnPickOptions").onclick = (e) => { e.stopPropagation(); $("pickOptionsMenu").classList.toggle("hidden"); };
-  document.addEventListener("click", (e) => {
-    if (!$("pickOptionsMenu").contains(e.target) && e.target !== $("btnPickOptions")) $("pickOptionsMenu").classList.add("hidden");
-  });
+  document.addEventListener("click", (e) => { if (!$("pickOptionsMenu").contains(e.target) && e.target !== $("btnPickOptions")) $("pickOptionsMenu").classList.add("hidden"); });
   $("modeGridBtn").onclick = () => { state.pickMode = "grid"; $("modeGridBtn").classList.add("active"); $("modeReelBtn").classList.remove("active"); $("gridArena").classList.remove("hidden"); $("reelArena").classList.add("hidden"); saveCurrentSession(); };
   $("modeReelBtn").onclick = () => { state.pickMode = "reel"; $("modeReelBtn").classList.add("active"); $("modeGridBtn").classList.remove("active"); $("reelArena").classList.remove("hidden"); $("gridArena").classList.add("hidden"); saveCurrentSession(); };
   $("qty1Btn").onclick = () => { state.pickQty = 1; $("qty1Btn").classList.add("active"); $("qty2Btn").classList.remove("active"); saveCurrentSession(); };
   $("qty2Btn").onclick = () => { state.pickQty = 2; $("qty2Btn").classList.add("active"); $("qty1Btn").classList.remove("active"); saveCurrentSession(); };
   $("noRepeatToggle").onchange = () => renderPickStage();
-  $("btnSpin").onclick = () => runSpin();
-  $("btnSkip").onclick = () => { skipRequested = true; };
+  $("btnSpin").onclick = () => runSpin(); $("btnSkip").onclick = () => { skipRequested = true; };
   $("btnResetHistory").onclick = () => { state.calledMap[getCurrentClass().id] = []; saveCurrentSession(); renderPickStage(); $("pickOptionsMenu").classList.add("hidden"); };
 
   $("btnResClose").onclick = () => closeModal("resultModal");
@@ -2781,134 +2877,88 @@ function bindEvents() {
   $("btnOpenLiveRoom").onclick = () => openLiveRoom();
   $("btnCloseLiveRoom").onclick = () => closeLiveRoom(false);
   $("btnStartSession").onclick = () => enterGroupBoard();
-  $("btnCopyLiveLink").onclick = () => {
-    navigator.clipboard?.writeText($("liveLinkText").dataset.url || "");
-    $("btnCopyLiveLink").textContent = "Đã chép!";
-    setTimeout(() => ($("btnCopyLiveLink").textContent = "Chép link"), 1400);
-  };
-  $("btnToggleWaitlist").onclick = () => {
-    state.waitlistOpen = !state.waitlistOpen;
-    $("waitlistBox").classList.toggle("hidden", !state.waitlistOpen);
-    $("btnToggleWaitlist").textContent = $("btnToggleWaitlist").textContent.replace(/[▴▾]/, state.waitlistOpen ? "▴" : "▾");
-  };
+  $("btnCopyLiveLink").onclick = () => { navigator.clipboard?.writeText($("liveLinkText").dataset.url || ""); $("btnCopyLiveLink").textContent = "Đã chép!"; setTimeout(() => ($("btnCopyLiveLink").textContent = "Chép link"), 1400); };
+  $("btnToggleWaitlist").onclick = () => { state.waitlistOpen = !state.waitlistOpen; $("waitlistBox").classList.toggle("hidden", !state.waitlistOpen); $("btnToggleWaitlist").textContent = $("btnToggleWaitlist").textContent.replace(/[▴▾]/, state.waitlistOpen ? "▴" : "▾"); };
 
   $("groupPreviewGrid").onclick = (e) => {
-    const ren = e.target.closest("[data-rename-group]");
-    if (ren) { renameGroupPrompt(ren.dataset.renameGroup); return; }
-    const kickBtn = e.target.closest("[data-kick]");
-    if (kickBtn) { kickLiveStudent(kickBtn.dataset.kick); return; }
-    const row = e.target.closest("[data-gid]");
-    if (row) handlePreviewSwap(row.dataset.gid, row.dataset.name);
+    const ren = e.target.closest("[data-rename-group]"); if (ren) { renameGroupPrompt(ren.dataset.renameGroup); return; }
+    const kickBtn = e.target.closest("[data-kick]"); if (kickBtn) { kickLiveStudent(kickBtn.dataset.kick); return; }
+    const row = e.target.closest("[data-gid]"); if (row) handlePreviewSwap(row.dataset.gid, row.dataset.name);
   };
-  $("waitlistChips").onclick = (e) => {
-    const chip = e.target.closest("[data-assign]");
-    if (chip) manualAssignLive(chip.dataset.assign);
-  };
+  $("waitlistChips").onclick = (e) => { const chip = e.target.closest("[data-assign]"); if (chip) manualAssignLive(chip.dataset.assign); };
 
   // Group Stage 2
-  $("btnBackToSetup").onclick = () => {
-    state.groupStage = 1; state.privMode.active = false;
-    $("groupStage2").classList.add("hidden"); $("groupStage1").classList.remove("hidden");
-    saveCurrentSession(); renderGroupPreview();
-  };
+  $("btnBackToSetup").onclick = () => { state.groupStage = 1; state.privMode.active = false; $("groupStage2").classList.add("hidden"); $("groupStage1").classList.remove("hidden"); saveCurrentSession(); renderGroupPreview(); };
   $("btnPickRotate").onclick = () => pickRotatingTeam();
   $("btnPickAllTeams").onclick = () => pickAllTeamsSimultaneously();
-  $("btnAllTeamsDone").onclick = () => {
-    allTeamsCtx.forEach((it) => (state.shields[it.name] = true));
-    saveCurrentSession();
-    closeModal("allTeamsModal");
-    renderGroupBoard();
-  };
+  $("btnAllTeamsDone").onclick = () => { allTeamsCtx.forEach((it) => (state.shields[it.name] = true)); saveCurrentSession(); closeModal("allTeamsModal"); renderGroupBoard(); };
+
+  // Wager
+  $("btnOpenWager").onclick = () => openWagerModal();
+  $("btnStartWager").onclick = () => startWagerRound();
+  $("btnSettleWager").onclick = () => openWagerSettleModal();
+  $("btnCancelWager").onclick = () => cancelWagerRound();
+  $("btnFinishWagerRound").onclick = () => finishWagerRound();
+
   $("btnTriggerPriv").onclick = () => activatePrivilegeMode();
   $("btnCancelPriv").onclick = () => { state.privMode.active = false; renderGroupBoard(); };
   $("privChooserSelect").onchange = (e) => { state.privMode.chooserGroupId = e.target.value; renderGroupBoard(); };
   $("ignoreShieldChk").onchange = () => renderGroupBoard();
   $("btnResetShields").onclick = () => { state.shields = {}; state.rotationQueue = []; playTick(); saveCurrentSession(); renderGroupBoard(); };
   $("btnResetScores").onclick = () => {
-    if (!confirm("Đặt toàn bộ Điểm nhóm, Điểm cá nhân, Chuỗi thắng và Khiên về 0?")) return;
+    if (!confirm("Đặt toàn bộ Điểm nhóm, Điểm cá nhân, Cược, Chuỗi thắng và Khiên về 0?")) return;
     state.groups.forEach((g) => { g.score = 0; g.streak = 0; });
-    state.indScores = {}; state.shields = {}; state.rotationQueue = []; lastScoredTrack = { groupId: null, time: 0 };
+    state.indScores = {}; state.shields = {}; state.rotationQueue = []; state.wagerRound = null; lastScoredTrack = { groupId: null, time: 0 };
     playTick(); saveCurrentSession(); renderGroupBoard();
   };
 
-  // Showdown, Order, Podium
   $("btnOpenShowdown").onclick = () => openShowdownPicker();
   $("btnSdRandomPair").onclick = () => randomizeShowdownGroups();
   $("btnSdStart").onclick = () => startShowdownBattle();
   $("btnSdWinA").onclick = () => awardShowdownWinner("A");
   $("btnSdWinB").onclick = () => awardShowdownWinner("B");
-  $("btnSdDone").onclick = () => {
-    if (showdownCtx) { state.shields[showdownCtx.nameA] = true; state.shields[showdownCtx.nameB] = true; saveCurrentSession(); }
-    closeModal("showdownResultModal"); renderGroupBoard();
-  };
+  $("btnSdDone").onclick = () => { if (showdownCtx) { state.shields[showdownCtx.nameA] = true; state.shields[showdownCtx.nameB] = true; saveCurrentSession(); } closeModal("showdownResultModal"); renderGroupBoard(); };
   $("btnOpenOrder").onclick = () => openPresentationOrder();
   $("btnShuffleOrder").onclick = () => animatePresentationOrder();
   $("btnOpenPodium").onclick = () => openPodiumModal();
   $("btnPodiumConfetti").onclick = () => { playWin(); fireConfetti(120); };
 
   $("groupBoardGrid").onclick = (e) => {
-    const ren = e.target.closest("[data-rename-group]");
-    if (ren) { renameGroupPrompt(ren.dataset.renameGroup); return; }
-    const scBtn = e.target.closest("[data-gscore]");
-    if (scBtn) { applyGroupScoreDelta(scBtn.dataset.gscore, Number(scBtn.dataset.delta)); renderGroupBoard(); return; }
-    const pickBtn = e.target.closest("[data-gpick]");
-    if (pickBtn) { randomPickInGroup(pickBtn.dataset.gpick, "random"); return; }
-    const row = e.target.closest("[data-bg]");
-    if (row) handleBoardMemberClick(row.dataset.bg, row.dataset.bm);
+    const ren = e.target.closest("[data-rename-group]"); if (ren) { renameGroupPrompt(ren.dataset.renameGroup); return; }
+    const scBtn = e.target.closest("[data-gscore]"); if (scBtn) { applyGroupScoreDelta(scBtn.dataset.gscore, Number(scBtn.dataset.delta)); renderGroupBoard(); return; }
+    const pickBtn = e.target.closest("[data-gpick]"); if (pickBtn) { randomPickInGroup(pickBtn.dataset.gpick, "random"); return; }
+    const row = e.target.closest("[data-bg]"); if (row) handleBoardMemberClick(row.dataset.bg, row.dataset.bm);
   };
 
-  // Action & Counter-attack & Edit modals
   $("btnCounterAttack").onclick = () => executeCounterAttack();
   $("btnActDone").onclick = () => { if (activeActionCtx) state.shields[activeActionCtx.name] = true; saveCurrentSession(); closeModal("actionModal"); renderGroupBoard(); };
   $("btnActAbsent").onclick = () => {
     if (!activeActionCtx) return;
-    const { name, groupId, source } = activeActionCtx;
-    setAbsent(name, true); closeModal("actionModal"); renderGroupBoard();
+    const { name, groupId, source } = activeActionCtx; setAbsent(name, true); closeModal("actionModal"); renderGroupBoard();
     if (source === "priv") activatePrivilegeMode(); else randomPickInGroup(groupId, source);
   };
   $("editMoveGroupSelect").onchange = (e) => {
     if (!editingStudentCtx) return;
-    const { groupId, name } = editingStudentCtx, toId = e.target.value;
-    if (toId === groupId) return;
+    const { groupId, name } = editingStudentCtx, toId = e.target.value; if (toId === groupId) return;
     const fromG = state.groups.find((g) => g.id === groupId), toG = state.groups.find((g) => g.id === toId);
     if (!fromG || !toG) return;
-    fromG.members = fromG.members.filter((m) => m !== name);
-    if (fromG.leader === name) fromG.leader = "";
-    toG.members.push(name);
-    editingStudentCtx.groupId = toId;
-    $("editStGroup").textContent = toG.name;
+    fromG.members = fromG.members.filter((m) => m !== name); if (fromG.leader === name) fromG.leader = "";
+    toG.members.push(name); editingStudentCtx.groupId = toId; $("editStGroup").textContent = toG.name;
     saveCurrentSession(); syncEditModal(); renderGroupBoard();
   };
   $("btnEditToggleAbsent").onclick = () => { if (!editingStudentCtx) return; setAbsent(editingStudentCtx.name, !isAbsent(editingStudentCtx.name)); syncEditModal(); renderGroupBoard(); };
-  $("btnEditToggleLeader").onclick = () => {
-    if (!editingStudentCtx) return;
-    const g = state.groups.find((x) => x.id === editingStudentCtx.groupId);
-    if (g) g.leader = g.leader === editingStudentCtx.name ? "" : editingStudentCtx.name;
-    saveCurrentSession(); syncEditModal(); renderGroupBoard();
-  };
-  $("btnEditToggleShield").onclick = () => {
-    if (!editingStudentCtx) return;
-    const n = editingStudentCtx.name;
-    if (state.shields[n]) delete state.shields[n]; else state.shields[n] = true;
-    saveCurrentSession(); syncEditModal(); renderGroupBoard();
-  };
+  $("btnEditToggleLeader").onclick = () => { if (!editingStudentCtx) return; const g = state.groups.find((x) => x.id === editingStudentCtx.groupId); if (g) g.leader = g.leader === editingStudentCtx.name ? "" : editingStudentCtx.name; saveCurrentSession(); syncEditModal(); renderGroupBoard(); };
+  $("btnEditToggleShield").onclick = () => { if (!editingStudentCtx) return; const n = editingStudentCtx.name; if (state.shields[n]) delete state.shields[n]; else state.shields[n] = true; saveCurrentSession(); syncEditModal(); renderGroupBoard(); };
 
   // Export
   $("btnOpenExport").onclick = () => openExportModal();
   $("btnCopyExcel").onclick = () => {
-    const tsv = ["STT\tHọ và tên\tNhóm\tĐiểm danh\tĐiểm cá nhân\tĐiểm nhóm"]
-      .concat(getExportRows().map((r) => `${r.stt}\t${r.name}\t${r.group}\t${r.status}\t${r.ind}\t${r.grp}`)).join("\n");
-    navigator.clipboard?.writeText(tsv);
-    $("btnCopyExcel").textContent = "✓ Đã sao chép";
-    setTimeout(() => ($("btnCopyExcel").textContent = "📋 Sao chép dán Excel"), 1500);
+    const tsv = ["STT\tHọ và tên\tNhóm\tĐiểm danh\tĐiểm cá nhân\tĐiểm nhóm"].concat(getExportRows().map((r) => `${r.stt}\t${r.name}\t${r.group}\t${r.status}\t${r.ind}\t${r.grp}`)).join("\n");
+    navigator.clipboard?.writeText(tsv); $("btnCopyExcel").textContent = "✓ Đã sao chép"; setTimeout(() => ($("btnCopyExcel").textContent = "📋 Sao chép dán Excel"), 1500);
   };
   $("btnDownloadCsv").onclick = () => {
-    const csv = "\uFEFF" + ["STT,Họ và tên,Nhóm,Điểm danh,Điểm cá nhân,Điểm nhóm"]
-      .concat(getExportRows().map((r) => `${r.stt},"${r.name.replace(/"/g, '""')}","${r.group}","${r.status}",${r.ind},${r.grp}`)).join("\n");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
-    a.download = `bang-diem-${getCurrentClass().name.replace(/\s+/g, "-")}.csv`;
-    a.click();
+    const csv = "\uFEFF" + ["STT,Họ và tên,Nhóm,Điểm danh,Điểm cá nhân,Điểm nhóm"].concat(getExportRows().map((r) => `${r.stt},"${r.name.replace(/"/g, '""')}","${r.group}","${r.status}",${r.ind},${r.grp}`)).join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = `bang-diem-${getCurrentClass().name.replace(/\s+/g, "-")}.csv`; a.click();
   };
 
   // Settings
@@ -2916,42 +2966,20 @@ function bindEvents() {
   $("btnQuickEditClass").onclick = () => { closeModal("settingsModal"); openClassEditor(getCurrentClass().id); };
   $("soundToggleChk").onchange = (e) => { state.soundOn = e.target.checked; saveLocalState(); };
   $("btnSaveTeacherPin").onclick = async () => {
-    const newPin = $("newTeacherPinInput").value.trim();
-    if (!/^\d{4}$/.test(newPin)) { alert("Mã PIN phải gồm đúng 4 chữ số!"); return; }
-    state.teacherPin = newPin;
-    setTeacherUnlocked(!!localStorage.getItem(UNLOCK_KEY));
-    await pushClassesToCloud();
+    const newPin = $("newTeacherPinInput").value.trim(); if (!/^\d{4}$/.test(newPin)) { alert("Mã PIN phải gồm đúng 4 chữ số!"); return; }
+    state.teacherPin = newPin; setTeacherUnlocked(!!localStorage.getItem(UNLOCK_KEY)); await pushClassesToCloud();
     alert(`Đã đổi mã PIN Giáo viên thành ${newPin} và đồng bộ lên Firebase!`);
   };
-  $("btnMarkAllPresent").onclick = () => {
-    state.absentMap[getCurrentClass().id] = {};
-    saveCurrentSession(); renderSettingsModal(); renderPickStage();
-    if (state.groupStage === 2) renderGroupBoard();
-  };
-  $("attendanceGrid").onchange = (e) => {
-    const cb = e.target.closest("[data-att]");
-    if (!cb) return;
-    setAbsent(cb.dataset.att, !cb.checked);
-    renderSettingsModal(); renderPickStage();
-    if (state.groupStage === 2) renderGroupBoard();
-  };
-  $("btnExportJson").onclick = () => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({ classes: state.classes }, null, 2)], { type: "application/json" }));
-    a.download = "danh-sach-lop-backup.json"; a.click();
-  };
+  $("btnMarkAllPresent").onclick = () => { state.absentMap[getCurrentClass().id] = {}; saveCurrentSession(); renderSettingsModal(); renderPickStage(); if (state.groupStage === 2) renderGroupBoard(); };
+  $("attendanceGrid").onchange = (e) => { const cb = e.target.closest("[data-att]"); if (!cb) return; setAbsent(cb.dataset.att, !cb.checked); renderSettingsModal(); renderPickStage(); if (state.groupStage === 2) renderGroupBoard(); };
+  $("btnExportJson").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ classes: state.classes }, null, 2)], { type: "application/json" })); a.download = "danh-sach-lop-backup.json"; a.click(); };
   $("importJsonInput").onchange = (e) => {
-    const f = e.target.files?.[0]; if (!f) return;
-    const r = new FileReader();
+    const f = e.target.files?.[0]; if (!f) return; const r = new FileReader();
     r.onload = async () => {
       try {
-        const d = JSON.parse(r.result);
-        if (!Array.isArray(d.classes) || !d.classes.length) throw new Error("File không hợp lệ.");
-        state.classes = d.classes.map((c) => ({ ...c, grade: c.grade || inferGrade(c.name) }));
-        state.currentClassId = state.classes[0].id;
-        closeModal("settingsModal"); renderClassHub(); refreshActiveClassUI();
-        await pushClassesToCloud();
-        alert("Nhập & đồng bộ danh sách lớp thành công!");
+        const d = JSON.parse(r.result); if (!Array.isArray(d.classes) || !d.classes.length) throw new Error("File không hợp lệ.");
+        state.classes = d.classes.map((c) => ({ ...c, grade: c.grade || inferGrade(c.name) })); state.currentClassId = state.classes[0].id;
+        closeModal("settingsModal"); renderClassHub(); refreshActiveClassUI(); await pushClassesToCloud(); alert("Nhập & đồng bộ danh sách lớp thành công!");
       } catch (err) { alert("Lỗi đọc file: " + err.message); }
     };
     r.readAsText(f);
@@ -2962,14 +2990,8 @@ function bindEvents() {
   $("stPinInput").onkeydown = (e) => { if (e.key === "Enter") studentJoinByPin(); };
   $("stNameSearch").oninput = () => renderStudentNameGrid();
   $("btnStChangeName").onclick = () => { stPortal.selectedName = null; handleStudentRoomUpdate(stPortal.roomData); };
-  $("stNameGrid").onclick = (e) => {
-    const btn = e.target.closest("[data-stname]");
-    if (btn && !btn.disabled) { stPortal.selectedName = btn.dataset.stname; $("stGroupMsg").textContent = ""; handleStudentRoomUpdate(stPortal.roomData); }
-  };
-  $("stGroupGrid").onclick = (e) => {
-    const btn = e.target.closest("[data-stgrp]");
-    if (btn && !btn.disabled) studentChooseGroup(Number(btn.dataset.stgrp));
-  };
+  $("stNameGrid").onclick = (e) => { const btn = e.target.closest("[data-stname]"); if (btn && !btn.disabled) { stPortal.selectedName = btn.dataset.stname; $("stGroupMsg").textContent = ""; handleStudentRoomUpdate(stPortal.roomData); } };
+  $("stGroupGrid").onclick = (e) => { const btn = e.target.closest("[data-stgrp]"); if (btn && !btn.disabled) studentChooseGroup(Number(btn.dataset.stgrp)); };
 
   // Shortcuts
   document.addEventListener("keydown", (e) => {
@@ -2978,21 +3000,16 @@ function bindEvents() {
     if (e.code === "Space" && state.activeTab === "pick") {
       e.preventDefault();
       if (!$("resultModal").classList.contains("hidden")) { closeModal("resultModal"); runSpin(); }
-      else if (isSpinning) skipRequested = true;
-      else runSpin();
+      else if (isSpinning) skipRequested = true; else runSpin();
     } else if (e.key.toLowerCase() === "f" && !e.ctrlKey && !e.metaKey) {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-      else document.exitFullscreen?.();
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.();
     }
   });
 }
 
 /* ----------------- BOOT ----------------- */
 (async function boot() {
-  loadLocalState();
-  initFirebase();
-  bindEvents();
-
+  loadLocalState(); initFirebase(); bindEvents();
   const params = new URLSearchParams(window.location.search);
   const pin = params.get("pin");
   if (pin) { showStudentPortal(pin); return; }
@@ -3000,10 +3017,7 @@ function bindEvents() {
 
   cloudPullPromise = pullClassesFromCloud(false);
   if (isTeacherUnlocked()) enterSavedTeacherView();
-  else {
-    $("teacherLockView").classList.remove("hidden");
-    $("teacherPinInput").focus();
-  }
+  else { $("teacherLockView").classList.remove("hidden"); $("teacherPinInput").focus(); }
 })();
 </script>
 </body>
